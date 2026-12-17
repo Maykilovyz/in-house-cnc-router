@@ -1,21 +1,57 @@
-# CNC feita em casa para corte de ACM
+<p align="center">
+  <img src="imagens/capa.svg" alt="Desenho animado da CNC: o pórtico anda sobre uma mesa de 6,10 por 2,20 metros e corta as letras A, C e M em uma chapa" width="100%">
+</p>
 
-Documentação da construção, do zero, de uma CNC para cortar chapas de ACM (alumínio composto) usadas em letreiros, logomarcas e fachadas.
+<h1 align="center">CNC de 6 metros feita em casa</h1>
 
-O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são próprios desta máquina. Veja os [créditos](#créditos).
+<p align="center">
+  Uma máquina para cortar e vincar chapas inteiras de ACM, construída do zero.<br>
+  Aqui ficam o projeto, as contas, as peças e também os erros.
+</p>
 
-> **Status:** 🔧 em produção. Os materiais já foram adquiridos. As principais decisões já foram tomadas; **faltam as pendências abaixo**. Os valores calculados são provisórios. O que for decidido e montado de verdade fica registrado no [diário de construção](diario/README.md).
+<p align="center">
+  <a href="#em-que-pé-está"><img src="https://img.shields.io/badge/fase-projeto_e_compras-ff5a36" alt="Fase atual: projeto e compras"></a>
+  <a href="https://github.com/Maykilovyz/in-house-cnc-router/stargazers"><img src="https://img.shields.io/github/stars/Maykilovyz/in-house-cnc-router?label=estrelas&color=0e2a33" alt="Número de estrelas"></a>
+</p>
 
-## As quatro partes da máquina
+<p align="center">
+  <a href="#em-que-pé-está">Andamento</a> ·
+  <a href="#o-que-o-projeto-já-ensinou">Aprendizados</a> ·
+  <a href="#a-máquina">A máquina</a> ·
+  <a href="#guias-passo-a-passo">Guias</a> ·
+  <a href="diario/README.md">Diário</a> ·
+  <a href="#acompanhe-e-participe">Acompanhe</a>
+</p>
 
-| Parte | Conteúdo |
+## O projeto
+
+ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. Esta CNC está sendo feita para receber uma chapa de **1,5 × 5 m** inteira, recortar as peças e abrir os vincos de dobra.
+
+| 6,10 × 2,20 m | 0,2 mm | 3 CV | 18.000 rpm |
+|:---:|:---:|:---:|:---:|
+| tamanho da máquina | erro que buscamos | motor de corte | rotação máxima |
+
+**Nada aqui é projeto pronto.** A máquina ainda não foi montada, os cálculos são provisórios e cada decisão é registrada quando acontece.
+
+## Em que pé está
+
+| Fase | Situação |
 |---|---|
-| ⚙️ [1. Mecânica](maquina/1-mecanica.md) | Estrutura, guias lineares, patins, cremalheira helicoidal com pinhão e fusos |
-| ⚡ [2. Elétrica](maquina/2-eletrica.md) | Quadro elétrico, inversor de frequência e spindle Tecmaf de 3 CV |
-| 🤖 [3. Mecatrônica](maquina/3-mecatronica.md) | Motores de passo, drivers digitais, sensores e DDCS V3.1 |
-| 🛡️ [4. Adequação à NR-12](maquina/4-nr12.md) | Requisitos de segurança, item por item |
+| Projeto e contas | 🔧 Principais decisões tomadas; falta a validação do engenheiro |
+| Compra das peças | 🔧 A maior parte já chegou; [veja o que falta](docs/03-materiais.md#o-que-falta-comprar) |
+| Estrutura soldada | ⬜ A fazer |
+| Guias, cremalheiras e fuso | ⬜ A fazer |
+| Quadro elétrico | ⬜ A fazer |
+| Configuração e calibração | ⬜ A fazer |
+| **Primeiro corte em ACM** | ⬜ A fazer |
+| Proteções da NR-12 | ⬜ A definir com o engenheiro |
 
-## ⚠️ Pendências antes de montar e ligar
+**Próximo passo:** comprar o motor do eixo Z, que precisa ter freio para a ferramenta não descer quando a energia cai.
+
+<details>
+<summary><strong>Ver as pendências técnicas antes de montar e ligar</strong></summary>
+
+<br>
 
 | Pendência | O que fazer |
 |---|---|
@@ -27,51 +63,43 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 | O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
 | Faltam cremalheira do X, metalon e sensores NPN | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
 
-## O caminho
+</details>
 
-```mermaid
-flowchart TD
-    A["Básico<br/>entender e planejar"] --> B["Intermediário<br/>montar e ligar"]
-    B --> C["Operação<br/>calibrar e cortar"]
-    C --> D["Avançado<br/>medir e melhorar"]
-```
+## O que o projeto já ensinou
 
-### 🟢 Básico: entender e planejar
+Antes da primeira solda, as contas já mudaram a máquina:
 
-| Etapa | Guia | Ao terminar você terá |
-|---|---|---|
-| 0 | [Fundamentos](docs/00-fundamentos.md) | Entendido como uma CNC funciona |
-| 1 | [Segurança](docs/01-seguranca.md) | Regras e equipamentos definidos |
-| 2 | [Projeto e decisões](docs/02-projeto.md) | Tamanho, materiais e componentes escolhidos |
-| 3 | [Lista de materiais](docs/03-materiais.md) | Peças e ferramentas para comprar |
-
-### 🟡 Intermediário: montar e ligar
-
-| Etapa | Guia | Ao terminar você terá |
-|---|---|---|
-| 4 | [Estrutura mecânica](docs/04-estrutura.md) | Base, pórtico e eixo Z no esquadro |
-| 5 | [Sistema de movimento](docs/05-movimento.md) | Eixos deslizando livres à mão |
-| 6 | [Elétrica e ligações](docs/06-eletronica.md) | Painel ligado e testado por partes |
-| 7 | [Controle com DDCS V3.1](docs/07-controle.md) | Máquina obedecendo à controladora |
-
-### 🟠 Operação: calibrar e cortar
-
-| Etapa | Guia | Ao terminar você terá |
-|---|---|---|
-| 8 | [Calibração](docs/08-calibracao.md) | Medidas confiáveis |
-| 9 | [Spindle e fresas](docs/09-spindle-e-fresas.md) | Parâmetros de corte calculados |
-| 10 | [Do desenho ao primeiro corte](docs/10-primeiro-corte.md) | Primeira peça pronta |
-| 11 | [Manutenção e problemas](docs/11-manutencao.md) | Rotina de cuidados e diagnóstico |
-
-### 🔴 Avançado: medir e melhorar
-
-| Etapa | Guia | Ao terminar você terá |
-|---|---|---|
-| 12 | [Melhorias avançadas](docs/12-avancado.md) | Um plano de evolução da máquina |
-
-Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
+- **Um tubo não basta na ponte.** Com um só tubo, ela cederia 0,23 mm, mais que o erro permitido. Com dois, um sobre o outro, cai para 0,05 mm. [Ver a conta](docs/02-projeto.md#travessa-do-pórtico)
+- **Mais força pode quebrar a máquina.** O redutor de 10:1 daria ao eixo Z mais que o dobro da força indicada para o fuso. Saiu do projeto. [Ver a conta](docs/02-projeto.md#5-eixo-z-fuso)
+- **Sensor parecido não serve.** Os sensores comprados eram PNP, e a controladora precisa de NPN. Ligados direto, não funcionariam. [Ver o motivo](maquina/3-mecatronica.md#sensores-de-fim-de-curso)
+- **O calor estica a chapa.** Com 10 °C a mais, uma chapa de 5 m cresce 1,1 mm, cinco vezes o erro que buscamos. [Ver a conta](docs/02-projeto.md#base)
+- **Erro também é registro.** Um ajuste publicado aqui nem seria aceito pela controladora. A correção está no [diário](diario/2026-12-16-eixo-z-final.md).
 
 ## A máquina
+
+```mermaid
+flowchart LR
+    A["Desenho<br/>no Aspire"] --> B["Controladora<br/>DDCS V3.1"]
+    B --> C["Drivers"]
+    C --> D["Motores<br/>X, Y e Z"]
+    D --> E["Corte<br/>no ACM"]
+    B --> F["Inversor"]
+    F --> G["Spindle"]
+    G --> E
+```
+
+| Parte | O que você encontra |
+|---|---|
+| ⚙️ [Mecânica](maquina/1-mecanica.md) | Estrutura de metalon, guias, cremalheiras e fuso |
+| ⚡ [Elétrica](maquina/2-eletrica.md) | Quadro, inversor WEG e spindle de 3 CV |
+| 🤖 [Mecatrônica](maquina/3-mecatronica.md) | Motores, drivers, sensores e controladora |
+| 🛡️ [Segurança NR-12](maquina/4-nr12.md) | Os requisitos da norma, item por item |
+| 🔩 [Eixo Z](maquina/eixo-z.md) | Um eixo completo: peças, ligação, parâmetros e testes |
+
+<details>
+<summary><strong>Ver a ficha técnica completa</strong></summary>
+
+<br>
 
 | Item | Escolha |
 |---|---|
@@ -94,26 +122,32 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 | Rede | 220 V trifásica |
 | Segurança | Painel Safety Box, com relé de segurança |
 
-Os cálculos estão na [etapa 2](docs/02-projeto.md).
+Os cálculos estão na [etapa 2](docs/02-projeto.md) e as peças, na [lista de materiais](hardware/lista-de-materiais.csv).
 
-## Progresso da construção
+</details>
 
-- [ ] 0. Fundamentos estudados
-- [ ] 1. Plano de segurança pronto
-- [ ] 2. Projeto definido
-- [x] 3. Materiais comprados
-- [ ] 4. Estrutura montada
-- [ ] 5. Movimento instalado
-- [ ] 6. Quadro e ligações prontos
-- [ ] 7. DDCS configurada
-- [ ] 8. Máquina calibrada
-- [ ] 9. Spindle pronto
-- [ ] 10. Primeiro corte feito
-- [ ] 11. Rotina de manutenção em uso
-- [ ] 12. Primeira melhoria avançada
-- [ ] Adequação à NR-12 concluída
+## Guias passo a passo
 
-## Organização do repositório
+São 13 etapas, do primeiro conceito às melhorias. **Nunca viu uma CNC por dentro?** Comece pelos [fundamentos](docs/00-fundamentos.md) e deixe o [glossário](docs/glossario.md) aberto ao lado.
+
+| Fase | Guias |
+|---|---|
+| 🟢 **Entender e planejar** | 0. [Fundamentos](docs/00-fundamentos.md)<br>1. [Segurança](docs/01-seguranca.md)<br>2. [Projeto e decisões](docs/02-projeto.md)<br>3. [Lista de materiais](docs/03-materiais.md) |
+| 🟡 **Montar e ligar** | 4. [Estrutura mecânica](docs/04-estrutura.md)<br>5. [Sistema de movimento](docs/05-movimento.md)<br>6. [Elétrica e ligações](docs/06-eletronica.md)<br>7. [Controle com DDCS V3.1](docs/07-controle.md) |
+| 🟠 **Calibrar e cortar** | 8. [Calibração](docs/08-calibracao.md)<br>9. [Spindle e fresas](docs/09-spindle-e-fresas.md)<br>10. [Do desenho ao primeiro corte](docs/10-primeiro-corte.md)<br>11. [Manutenção e problemas](docs/11-manutencao.md) |
+| 🔴 **Medir e melhorar** | 12. [Melhorias avançadas](docs/12-avancado.md) |
+
+## Acompanhe e participe
+
+- **Para receber as novidades:** clique em **Watch**, no topo da página.
+- **Para apoiar:** deixe uma ⭐. Ajuda outras pessoas a encontrar o projeto.
+- **Achou um erro ou já fez algo parecido?** [Abra uma issue](https://github.com/Maykilovyz/in-house-cnc-router/issues/new). Correções são muito bem-vindas.
+- **Quer ver os bastidores?** O [diário de construção](diario/README.md) mostra cada decisão, com os problemas encontrados.
+
+<details>
+<summary><strong>Ver como o repositório está organizado</strong></summary>
+
+<br>
 
 | Pasta | Conteúdo |
 |---|---|
@@ -125,10 +159,14 @@ Os cálculos estão na [etapa 2](docs/02-projeto.md).
 | [`gcode/`](gcode/README.md) | Programas de teste |
 | [`imagens/`](imagens/README.md) | Fotos e figuras |
 
-## ⚠️ Aviso
+</details>
 
-Uma CNC tem tensão de rede, partes que esmagam e uma ferramenta em alta rotação. Leia a [etapa de segurança](docs/01-seguranca.md) antes de comprar ou ligar qualquer coisa. A parte ligada à rede elétrica deve ser feita ou revisada por um profissional qualificado.
+## ⚠️ Antes de copiar esta máquina
+
+Uma CNC tem tensão de rede, partes que esmagam e uma ferramenta em alta rotação. Os valores daqui **ainda não foram testados em uma máquina real**. Leia a [etapa de segurança](docs/01-seguranca.md) antes de comprar ou ligar qualquer coisa. A parte elétrica deve ser feita ou revisada por um profissional qualificado.
 
 ## Créditos
 
-Ponto de partida: SILVA, Clenilso Aldir Felipe da. *Desenvolvimento de uma máquina CNC para corte de chapas de ACM*. Trabalho de Conclusão de Curso (Engenharia Mecânica), UNAMA, Belém, 2025.
+O ponto de partida foi este TCC; medidas, peças e cálculos são próprios desta máquina.
+
+> SILVA, Clenilso Aldir Felipe da. *Desenvolvimento de uma máquina CNC para corte de chapas de ACM*. Trabalho de Conclusão de Curso (Engenharia Mecânica), UNAMA, Belém, 2025.

@@ -35,9 +35,9 @@ Tecmaf TMA-FC-1200W-48V-25A
 
 A rede do local é **220 V trifásica**.
 
-**Corrente:** quatro motores de 6 A pedem cerca de 16 A (4 × 6 × 0,67). A fonte de 25 A serve, com folga.
+**Corrente:** três motores de 6 A e o do Z, com até 3 A, pedem cerca de 14 A. A fonte de 25 A serve, com folga.
 
-**Tensão:** o driver aceita de 30 a 110 VCC, então 48 V atendem.
+**Tensão:** o driver aceita de 30 a 110 VCC, então 48 V atendem. O driver do Z é outro e aceita no máximo 50 V: [veja o cuidado](3-mecatronica.md#driver-do-z).
 
 > ⚠️ **Antes de energizar, com a fonte fora da tomada, coloque a chave em 220 V**. Ligada em 220 V com a chave em 110 V, a fonte queima.
 
@@ -165,7 +165,7 @@ Sem carga, no primeiro uso do dia e sempre que o spindle esfriar:
 - [x] Decisão: manter o inversor
 - [ ] Corrente do spindle medida em corte
 - [x] Rede: 220 V trifásica
-- [ ] Foto do quadro, com a corrente de disjuntores e contatoras
+- [ ] Lista do quadro: corrente dos disjuntores e contatoras e modelo do relé de segurança
 
 ## Como montar
 

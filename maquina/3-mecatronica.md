@@ -21,25 +21,24 @@ flowchart LR
 |---|---|---|
 | X | 1 de **12 N·m** | ✅ |
 | Y | 2 de **12 N·m**, um de cada lado | ✅ |
-| Z | 1 de **8 N·m**, ligado ao fuso | ✅ · ⚠️ sem freio |
+| Z | 1 NEMA 23 de **1,5 N·m** com redutor planetário | 🔎 relação, corrente e encoder · ⚠️ sem freio definido |
 
-| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: [TMA-ES-34080](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver) |
+| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: NEMA 23 |
 |---|---|---|
-| Torque | **12 N·m, ou 120 kgf·cm** | **8 N·m, ou 80 kgf·cm** |
-| Corrente | 6 A | 6 A |
-| Bobina | 0,45 Ω e 5,2 mH | 0,45 Ω e 3,7 mH |
-| Peso | 5,7 kg | 4,6 kg |
-| Redutor | Nenhum | Nenhum |
+| Torque | **12 N·m, ou 120 kgf·cm** | **1,5 N·m, ou 15 kgf·cm** |
+| Corrente | 6 A | 🔎 |
+| Encoder | Sim | 🔎 |
+| Redutor | Nenhum | Planetário, 🔎 relação |
 
-Os motores são parecidos por fora: **leia a etiqueta antes de montar**. Trocar um do Y pelo do Z deixaria o pórtico com força desigual.
+O motor 34080, de 8 N·m, fica de **reserva**. Não o use no Y: os dois lados precisam ser iguais.
 
-> ⚠️ **O Z pode descer sem energia.** O fuso de esferas não segura o peso e o motor não tem freio. **Sugestão:** trocar pelo [34120F, com freio](../docs/02-projeto.md#freio-do-z-modelo-sugerido). Nesse caso, o `SW1` do Z também fica em off.
+> ⚠️ **O Z ainda pode descer sem energia.** Redutor planetário não é freio. [Veja a sugestão](../docs/02-projeto.md#5-eixo-z-fuso).
 
 O encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme.
 
 ### Drivers digitais para motor com encoder
 
-Modelo **TMA.DES.HSS86**, um para cada motor. Dados da etiqueta:
+X e Y usam três **TMA.DES.HSS86**. Dados da etiqueta:
 
 | Dado | Valor | Situação |
 |---|---|---|
@@ -52,17 +51,17 @@ Modelo **TMA.DES.HSS86**, um para cada motor. Dados da etiqueta:
 
 Ajuste com o driver **desligado**:
 
-| Chave | Função | X | Y esquerdo | Y direito | Z |
-|---|---|---|---|---|---|
-| `SW1` | Motor: on = 8 N·m; off = 12 N·m | **off** | **off** | **off** | **on** |
-| `SW2` | Sentido: off = anti-horário; on = horário | Testar | off | on | Testar |
-| `SW3` | Pulsos por volta | on | on | on | on |
-| `SW4` | Pulsos por volta | off | off | off | off |
-| `SW5` | Pulsos por volta | on | on | on | on |
-| `SW6` | Pulsos por volta | **off** | **off** | **off** | **on** |
-| | **Resultado** | **4000** | **4000** | **4000** | **1600** |
+| Chave | Função | X | Y esquerdo | Y direito |
+|---|---|---|---|---|
+| `SW1` | Motor: on = 8 N·m; off = 12 N·m | **off** | **off** | **off** |
+| `SW2` | Sentido: off = anti-horário; on = horário | Testar | off | on |
+| `SW3` | Pulsos por volta | on | on | on |
+| `SW4` | Pulsos por volta | off | off | off |
+| `SW5` | Pulsos por volta | on | on | on |
+| `SW6` | Pulsos por volta | off | off | off |
+| | **Resultado** | **4000** | **4000** | **4000** |
 
-- **`SW1` é diferente no Z:** on para o motor 34080; off para os 34120 do X e do Y. Marque cada driver com o nome do eixo.
+- O quarto HSS86 fica de reserva, já ajustado igual.
 - Os dois lados do Y costumam precisar de `SW2` opostos, pois os motores ficam espelhados. Teste com os pinhões desengatados.
 
 | Pulsos | SW3 | SW4 | SW5 | SW6 |
@@ -73,6 +72,19 @@ Ajuste com o driver **desligado**:
 | 4000 | on | off | on | off |
 | 5000 | off | off | on | off |
 | 8000 | on | on | off | off |
+
+#### Driver do Z
+
+> ⚠️ **Não ligue o NEMA 23 no HSS86.** Esse driver foi feito para motores NEMA 34 de 4, 8 ou 12 N·m. A corrente pode queimar o motor menor.
+
+| Motor do Z | Driver indicado | Tensão |
+|---|---|---|
+| Sem encoder, até 3 A | [Tecmaf TMA-DMPE-542](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/driver-motor-de-passo/driver-para-motor-de-passo-4-2) | 18 a 50 VCC |
+| Com encoder | O do mesmo kit do motor | Conforme a etiqueta |
+
+**Cuidado com os 48 V:** a fonte varia ± 5% e pode chegar a 50,4 V, acima dos 50 V desse driver. Meça a saída e, se a fonte tiver ajuste, deixe em 48 V ou um pouco menos.
+
+Ajuste o driver do Z para a corrente da etiqueta do motor e para **1600 pulsos por volta**.
 
 ### Sensores de fim de curso
 
@@ -159,10 +171,11 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 
 - [x] Versão da DDCS: 4 eixos
 - [x] Etiquetas do motor e do driver
-- [x] Motores: 34120 no X e no Y; 34080 no Z
+- [x] Motores: 34120 no X e no Y; NEMA 23 com redutor no Z
 - [x] Decisão: trocar os sensores por NPN NF
 - [ ] Modelo dos sensores novos
-- [ ] Confirmar a troca do motor do Z pelo 34120F, com freio
+- [ ] Motor do Z: relação do redutor, corrente, encoder e eixo duplo
+- [ ] Driver e freio do Z
 - [ ] Versão do firmware
 
 ## Como montar

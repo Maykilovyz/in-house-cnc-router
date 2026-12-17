@@ -20,7 +20,8 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 | Pendência | O que fazer |
 |---|---|
 | O cabo de emergência **não substitui** grade ou cortina de luz | Definir com o engenheiro: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
-| O Z pode descer sem energia | Motor com freio, modelo sugerido: [etapa 2](docs/02-projeto.md#freio-do-z-modelo-sugerido) |
+| O Z pode descer sem energia | Redutor não é freio; sugestão na [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
+| O NEMA 23 do Z **não pode** usar o driver HSS86 | Comprar driver próprio: [parte 3](maquina/3-mecatronica.md#driver-do-z) |
 | O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
 | O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
 | O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
@@ -83,8 +84,8 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 | Guias | HGR20, com patins de aba HGW-20CC |
 | X e Y | Cremalheira helicoidal módulo 1,5 Q8 e pinhão de 24 dentes (120 mm por volta) |
 | Z | Fuso de esferas 1605 de 300 mm, com mancais BK12 e BF12 |
-| Motores | De passo com encoder, NEMA 34, sem redutor: 12 N·m no X (1) e no Y (2); 8 N·m no Z (1) |
-| Drivers | 4 Tecmaf TMA.DES.HSS86 |
+| Motores | X (1) e Y (2): NEMA 34 de 12 N·m com encoder, sem redutor. Z (1): NEMA 23 de 1,5 N·m com redutor planetário |
+| Drivers | 3 Tecmaf TMA.DES.HSS86 no X e no Y; o do Z a definir |
 | Fonte dos drivers | 48 VCC, 25 A |
 | Sensores | 6 indutivos NPN NF, dois por eixo |
 | Controle | DDCS V3.1 de 4 eixos; arquivos do Aspire 12 |

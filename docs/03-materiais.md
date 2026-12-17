@@ -26,14 +26,15 @@ Uma foto nítida da etiqueta costuma bastar.
 - ✅ **Fonte e driver:** o driver aceita de 30 a 110 VCC e a fonte é de 48 V e 25 A.
 - 🛒 **Sensor e DDCS:** os PNP serão trocados por NPN NF. [Detalhes](../maquina/3-mecatronica.md).
 - ⚠️ **Spindle e inversor:** 7,9 A contra 7,3 A. O inversor será mantido, com a corrente limitada e medida. [Detalhes](../maquina/2-eletrica.md).
-- ✅ **Motores e drivers:** 34120 no X e no Y (`SW1` em off) e 34080 no Z (`SW1` em on).
+- ✅ **Motores e drivers do X e do Y:** 34120 com HSS86, `SW1` em off.
+- ❌ **Motor do Z e HSS86:** o NEMA 23 precisa de driver próprio. [Detalhes](../maquina/3-mecatronica.md#driver-do-z).
 - **DDCS:** duas fontes de 24 VCC, separadas da fonte dos drivers.
 
 Para estimar a fonte dos drivers:
 
 ```
-corrente estimada = número de motores × corrente por fase × 0,67
-4 motores de 6 A: 4 × 6 × 0,67 ≈ 16 A
+corrente estimada = soma das correntes por fase × 0,67
+3 motores de 6 A e 1 de até 3 A: (18 + 3) × 0,67 ≈ 14 A
 ```
 
 A fonte de 25 A atende.
@@ -43,7 +44,7 @@ A fonte de 25 A atende.
 - [ ] 1 barra de 2 m da mesma cremalheira, para o X
 - [ ] 1 barra de metalon galvanizado 100 × 100 × 3 mm
 - [ ] 6 sensores indutivos NPN NF
-- [ ] Motor com freio para o Z: sugestão, Tecmaf TMA-ES-34120F
+- [ ] Para o Z, se ainda não tiver: motor NEMA 23, redutor 4:1, driver próprio e freio de 24 V que trave sem energia
 - [ ] Cabo de emergência: 2 chaves WEG CEC-ME31A, 2 kits de 10 m e 2 molas de segurança
 - [ ] Acoplamento e suporte do motor do Z
 - [ ] Barra chata de 8 a 10 mm, para as guias e cremalheiras

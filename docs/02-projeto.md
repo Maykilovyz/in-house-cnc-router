@@ -156,7 +156,7 @@ A força atende, com cerca do triplo do necessário. **O limite pode ser o eixo 
 
 No uso normal, atende; no pico, passa do limite. Comece com aceleração baixa e **apoie o pinhão em um mancal próprio**, se houver espaço. Confirme os limites do 34120 com a Tecmaf.
 
-Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **28 kg**.
+Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **26 kg**, já com o redutor do Z.
 
 **Velocidade com 48 V:** pela estimativa, o motor mantém metade do torque até cerca de 275 rpm, ou 33.000 mm/min. A fonte não limita X e Y.
 
@@ -176,47 +176,46 @@ Monte e meça sem redutor. Se o erro passar de 0,2 mm, o primeiro reforço é um
 
 ## 5. Eixo Z: fuso
 
+**Decisão:** motor **NEMA 23 de 15 kgf·cm (1,5 N·m) com redutor planetário**. Falta informar a relação do redutor; os números abaixo mostram as opções.
+
 ```
-passos/mm = pulsos por volta ÷ avanço do fuso por volta
-fuso 1605, com 5 mm por volta: 1600 ÷ 5 = 320
-menor movimento = 0,003 mm
+passos/mm = pulsos por volta × redução ÷ 5
+com redutor 4:1: 1600 × 4 ÷ 5 = 1280
 ```
+
+| | Sem redutor | **4:1** | 10:1 |
+|---|---|---|---|
+| Passos por mm, com 1600 pulsos | 320 | **1280** | 3200 |
+| Velocidade com o motor a 600 rpm | 3.000 mm/min | **750 mm/min** | 300 mm/min |
+| Força máxima no fuso | 1.700 N | **6.600 N** | 16.500 N |
 
 Peça desta máquina: [fuso de esferas 1605 de 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399), com curso estimado de 160 mm. A conta do curso está na [parte 1](../maquina/1-mecanica.md#curso-real-do-z).
 
-### ⚠️ Motor forte demais para o fuso
+### Qual relação usar
 
-```
-força = 2 × π × torque × eficiência ÷ avanço
-com 8 N·m: 2 × π × 8 × 0,9 ÷ 0,005 ≈ 9.000 N
-```
+- **4:1 é o limite recomendado.** A carga dinâmica de um fuso equivalente é de 7.600 N. Com 10:1, uma batida passaria desse valor, e o Z ficaria lento.
+- **O motor também funcionaria sem redutor:** para subir 20 kg são cerca de 200 N, e ele entrega perto de 850 N com metade do torque.
+- Referência: [redutor Tecmaf NEMA 23 de 4:1](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/redutor-planetario/redutor-planetario-nema-23-reducao-41-de-alta-precisao), folga de até 10 minutos de arco (0,002 mm neste fuso) e 1,4 kg.
 
-A carga dinâmica de um fuso equivalente é de 7.600 N. Em uma batida, o motor pode danificar fuso, mancais ou spindle antes de parar. Para sustentar um conjunto de 15 kg, bastam cerca de **0,13 N·m**.
+### ⚠️ Redutor planetário não é freio
 
-**Decisão:** usar no Z o motor menor, [TMA-ES-34080](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver), de 8 N·m. Ele ainda é forte para o fuso. Então:
+Ele **pode girar ao contrário**. Com 4:1, o peso precisa vencer só cerca de 0,04 N·m no motor. O atrito talvez segure, mas a trepidação, o desgaste e a graxa mudam isso.
 
-1. Acelere devagar e mantenha os limites por software ativos.
-2. Use batentes com amortecimento.
-3. **Trave o Z sem energia.** O motor 34080 não tem freio.
+**O Z continua precisando de freio.** Sugestão para este conjunto:
 
-### Freio do Z: modelo sugerido
-
-**Trocar o motor do Z pelo [Tecmaf TMA-ES-34120F](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-com-freio-eletromagnetico-easy-servo-driver-13)**, com freio eletromagnético de fábrica.
-
-| Dado | Valor |
+| Item | Especificação |
 |---|---|
-| Torque | 12 N·m, 6 A |
-| Freio | 24 VCC; segura quando está **sem energia** |
-| Driver | O mesmo HSS86, com `SW1` em **off** |
-| Peso | 6,3 kg |
+| Motor | NEMA 23 de **eixo duplo**, para montar o freio atrás |
+| Freio | 24 VCC, do tipo que **trava sem energia** |
+| Torque do freio | 0,5 N·m ou mais, já com folga de mais de dez vezes |
 
-**Por que este:** o freio já vem alinhado com o eixo, e o driver que você tem serve. Um freio separado exigiria outra ponta no fuso, porque a do lado do BF12 termina dentro do mancal. O 34080 fica de reserva.
+A [Kalatec](https://www.kalatec.com.br/wp-content/uploads/2019/09/Catalogo-Motores-de-Passo-Kalatec.pdf) cita o eixo duplo justamente para encoder ou freio. Outra saída é comprar o motor já com freio de fábrica. Se o motor que você tem só tem eixo na frente, o freio teria de ficar entre o motor e o redutor ou exigir outro motor.
 
-**Cuidado:** ele é mais forte que o 34080 e aumenta o risco em uma batida. Limites, batentes e aceleração baixa ficam ainda mais importantes.
+Enquanto não houver freio, **ninguém põe a mão sob o Z sem um calço**, mesmo com a máquina desligada.
 
-**Força necessária:** um conjunto de 20 kg pede só cerca de 0,16 N·m no fuso. Confirme com a Tecmaf o torque do freio; 2 N·m já sobram.
+### Com ou sem encoder?
 
-**Alternativa:** motor de 8,8 N·m com freio da [Kalatec](https://kalatec.com.br/motor-de-passo-90kg-cm), indicado por ela para eixo vertical com fuso. Consulte se há versão com freio **e** encoder e se funciona com o HSS86.
+Sem encoder, se o Z perder passos, a máquina **não percebe** e continua cortando na profundidade errada. No vinco, sobram só 0,8 mm de material. Prefira um motor com encoder, como o [Tecmaf de 3 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-3-0-nm-easy-servo-driver-17) com o driver [HSS60](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/driver-para-easy-servo-5-0-amp). Com ele, confirme se o redutor serve: esse motor é NEMA 24.
 
 Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia. Fuso trapezoidal de avanço pequeno costuma segurar, mas tem mais folga. Teste o seu.
 
@@ -226,7 +225,7 @@ Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio qu
 |---|---|---|
 | Transmissão X e Y | Cremalheira helicoidal módulo 1,5 e pinhão de 24 dentes | Esforço lateral no pinhão; conta própria de passo |
 | Transmissão Z | Fuso de esferas 1605 de 300 mm | Precisa de freio; curso estimado de 160 mm |
-| Motores | De passo com encoder, NEMA 34, sem redutor: 12 N·m no X e no Y, 8 N·m no Z | Driver com saída de alarme |
+| Motores | De passo com encoder, X e Y: NEMA 34 de 12 N·m, sem redutor. Z: NEMA 23 de 1,5 N·m, com redutor | Driver com saída de alarme |
 | Controle | DDCS V3.1 | Trabalha sem computador; os dois motores do Y dividem a mesma saída |
 | Spindle | Tecmaf 3 CV, 18.000 rpm, 300 Hz, 7,9 A em 220 V | Inversor mantido; medir a corrente em corte |
 | Inversor | WEG CFW500 de 7,3 A | Mantido após teste; não passar de 7,3 A |

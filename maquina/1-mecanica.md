@@ -54,7 +54,7 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | [Cremalheira helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/cremalheira-helicoidal/cremalheira-helicoidal-furada-modulo-1-5-q8) do Y | 6 barras de 2 m, 3 por lado | ✅ |
 | A mesma cremalheira no X | 1 barra de 2 m | ❌ **falta comprar** |
 | [Pinhão helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/engrenagem-helicoidal/engrenagem-helicoidal-modulo-1-5-24-dentes) | 3: um no X, dois no Y | ✅ modelo · 🔎 quantidade |
-| Redutor | Não usa | ✅ motor direto no pinhão |
+| Redutor no X e no Y | Não usa | ✅ motor direto no pinhão |
 | Suporte ajustável do pinhão | 3 | ➕ |
 
 | Dado | Cremalheira TMA-CHF-M1.5-Q8 | Pinhão TMA-PH-M1.5-Z24 |
@@ -75,8 +75,9 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | [Fuso de esferas 1605, 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399) | Subir e descer o spindle | ✅ |
 | Castanha e suporte | Ligar o fuso ao carro; vêm no conjunto | ✅ |
 | Mancais BK12 (fixo) e BF12 (apoio) | Segurar o fuso; vêm no conjunto | ✅ |
-| Acoplamento | Unir motor e fuso: provavelmente **14 × 10 mm** | ➕ medir os eixos |
-| Suporte do motor NEMA 34 | Alinhar o motor com o BK12 | ➕ |
+| Redutor planetário NEMA 23 | Entre o motor e o fuso; 4:1 recomendado | 🔎 relação |
+| Acoplamento | Unir a saída do redutor à ponta de 10 mm do fuso | ➕ medir o eixo do redutor |
+| Suporte do motor NEMA 23 | Alinhar o conjunto com o BK12 | ➕ |
 
 | Dado | Valor | Situação |
 |---|---|---|
@@ -136,7 +137,7 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
 - [ ] Comprar 1 barra de cremalheira para o X e 1 de metalon
 - [x] Base: longarinas de 5,90 m e fechamentos nas pontas
-- [ ] Peso do pórtico completo, com spindle (6,5 kg) e quatro motores (21,7 kg no total)
+- [ ] Peso do pórtico completo, com spindle (6,5 kg) e motores (cerca de 20 kg no total, com o redutor do Z)
 - [x] Guias e patins: 17 m e 12 un
 - [x] Módulo e número de dentes do pinhão
 - [ ] Hélice direita na cremalheira e 400 dentes por barra

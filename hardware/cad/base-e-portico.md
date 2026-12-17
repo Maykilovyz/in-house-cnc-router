@@ -2,6 +2,8 @@
 
 Primeiro desenho da estrutura, de 2026-12-17. As medidas abaixo foram lidas no arquivo do AutoCAD.
 
+📐 **[Baixar o DWG](conjunto-base-portico-v01.dwg)** (AutoCAD 2013 ou mais novo) · Crédito do desenho: Clenilso Felipe
+
 ![Vista lateral e vista de cima da base e do pórtico, com as cotas de 6100, 2200, 700 e 1164,74 mm](conjunto-base-portico-v01.png)
 
 > ⚠️ **Não corte nem solde por esta versão.** Veja antes as [correções](#o-que-corrigir-antes-de-cortar). A estrutura ainda precisa da validação do engenheiro.
@@ -14,7 +16,8 @@ Primeiro desenho da estrutura, de 2026-12-17. As medidas abaixo foram lidas no a
 | Altura da base | 700 mm, sem pés niveladores |
 | Altura até o topo da placa do Z | 1164,74 mm, sem o motor do Z |
 | Largura com os motores do Y | **2340 mm**: cada suporte sai 70 mm para o lado |
-| Travessas internas | 2, deixando vãos de cerca de 1,87 a 1,92 m |
+| Travessas internas de cima | 2, deixando vãos de cerca de 1,87 a 1,92 m |
+| Travessas internas de baixo | Existem, mas ainda não foram desenhadas |
 | Pés | 4 por lado, de 500 mm, entre o quadro de cima e o de baixo |
 | Ponte | 1 tubo de 100 × 100 mm, sobre laterais de 150 mm |
 | Vão livre sob a ponte | 186 mm acima da base |
@@ -38,7 +41,9 @@ Nessa posição, o pinhão não pode descer abaixo do topo da longarina, ou rasp
 
 ## O que corrigir antes de cortar
 
-| Nº | Problema | Correção proposta |
+**As 6 correções foram aprovadas em 2026-12-17** e entram na versão v02.
+
+| Nº | Problema | Correção aprovada |
 |---|---|---|
 | 1 | **A mesa não tem apoio.** Em um vão de 1,87 m, um MDF de 18 mm cede cerca de 14 mm só com o próprio peso | Um apoio a cada **0,5 m**: mais 9 travessas, por exemplo de 100 × 50 mm em pé |
 | 2 | **A ponte tem um tubo só.** Ela cede cerca de 0,23 mm, mais que o erro de 0,2 mm | **Dois tubos, um sobre o outro:** 0,05 mm. Sobra altura para isso |
@@ -51,6 +56,7 @@ As flexões são estimativas simples e **não incluem torção**.
 
 ### Falta desenhar
 
+- [ ] Travessas do quadro de baixo
 - [ ] Cremalheiras do Y e do X
 - [ ] Barra chata sob as guias, para a rosca
 - [ ] Mesa e apoios
@@ -62,28 +68,31 @@ As flexões são estimativas simples e **não incluem torção**.
 
 ## Quantidade de metalon
 
-Barras de 6 m, com 3 mm por corte:
+Barras de 6 m, com 3 mm por corte, já com as correções aprovadas:
 
-| Peça | Corte | Como desenhado | Com as correções 2 e 3 |
-|---|---|---|---|
-| Longarinas, em cima e embaixo | 5,90 m | 4 | 4 |
-| Fechamentos, em cima e embaixo | 2,20 m | 4 | 4 |
-| Travessas internas de cima | 2,00 m | 2 | 2 |
-| Pés | 0,50 m | 8 | 14 |
-| Ponte | 2,20 m | 1 | 2 |
-| Laterais do pórtico | 0,15 m | 2 | 2 |
-| **Total** | | **42,9 m: 8 barras** | **48,1 m: 9 barras** |
+| Peça | Corte | Quantidade |
+|---|---|---|
+| Longarinas, em cima e embaixo | 5,90 m | 4 |
+| Fechamentos, em cima e embaixo | 2,20 m | 4 |
+| Travessas internas de cima | 2,00 m | 2 |
+| Travessas internas de baixo, quantidade a confirmar | 2,00 m | 2 |
+| Pés | 0,50 m | 14 |
+| Ponte | 2,20 m | 2 |
+| Laterais do pórtico | 0,15 m | 2 |
+| **Total** | | **52,1 m: 9 barras** |
 
-Há 6 barras: **faltam 2 para o desenho atual ou 3 com as correções.** Se o quadro de baixo também tiver travessas, some 2,00 m para cada uma. Os apoios da mesa usam outro tubo: 9 × 2,00 m, ou 3 barras.
+Há 6 barras: **faltam 3.** Os apoios da mesa usam outro tubo: 9 × 2,00 m, ou 3 barras.
 
-### Plano de corte com as correções
+### Plano de corte
 
 | Barra | Cortes | Sobra |
 |---|---|---|
 | 1 a 4 | 5,90 | 0,10 m cada |
 | 5 a 7 | 2,20 + 2,20 + 3 × 0,50 | 0,08 m cada |
 | 8 | 2,00 + 2,00 + 3 × 0,50 + 2 × 0,15 | 0,18 m |
-| 9 | 2 × 0,50 | 5,00 m |
+| 9 | 2,00 + 2,00 + 2 × 0,50 | 0,99 m |
+
+A barra 9 ainda comporta mais um pé. Com mais de 2 travessas embaixo, será preciso outra barra.
 
 ---
 

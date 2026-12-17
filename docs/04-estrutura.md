@@ -2,7 +2,7 @@
 
 **Objetivo:** montar a estrutura de aço carbono rígida, plana e no esquadro.
 
-> O [desenho v01](../hardware/cad/base-e-portico.md) está em revisão. Corte e solde só depois das correções e da validação do engenheiro.
+> O [desenho v01](../hardware/cad/base-e-portico.md) foi revisado e terá uma v02. Corte e solde só depois dela e da validação do engenheiro.
 
 > ⚠️ Esta base tem 2,20 × 6,10 m e é pesada. Use talha, cavaletes adequados e ajuda. Nunca trabalhe sob peça suspensa.
 

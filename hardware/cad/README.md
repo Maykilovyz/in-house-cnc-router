@@ -2,7 +2,8 @@
 
 | Desenho | Data | Situação |
 |---|---|---|
-| [Base e pórtico v01](base-e-portico.md) | 2026-12-17 | Em revisão; não cortar ainda |
+| [Base e pórtico v01](base-e-portico.md) ([DWG](conjunto-base-portico-v01.dwg)) | 2026-12-17 | Revisado; não cortar, aguardar a v02 |
+| Base e pórtico v02 | A fazer | Com as 6 correções aprovadas |
 
 ## Como guardar
 

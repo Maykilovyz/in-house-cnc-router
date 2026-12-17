@@ -13,4 +13,9 @@ Aqui fica o que aconteceu de verdade: decisões, medidas, fotos, gastos e erros.
 
 | Data | Etapa | Assunto |
 |---|---|---|
-| | | Nenhum registro ainda |
+| 2026-12-16 | 3 | [Modelos de seis componentes](2026-12-16-componentes.md) |
+| 2026-12-16 | 6 | [Painel de segurança Safety Box](2026-12-16-painel-seguranca.md) |
+| 2026-12-16 | 2 | [Fuso do eixo Z](2026-12-16-fuso-z.md) |
+| 2026-12-16 | 2 | [Tubo da estrutura](2026-12-16-tubo-estrutura.md) |
+| 2026-12-16 | 6 | [Fonte dos drivers](2026-12-16-fonte-drivers.md) |
+| 2026-12-16 | 2 | [Decisões do projeto](2026-12-16-decisoes.md) |

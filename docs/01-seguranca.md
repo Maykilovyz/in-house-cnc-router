@@ -31,7 +31,7 @@
 - O pórtico percorre quase toda a máquina e pode prender alguém. Demarque a área e use barreiras ou sensores de presença, definidos em uma análise de risco conforme a NR-12.
 - Proteja pinhões e cremalheiras: eles puxam dedos e roupas.
 - Reserve cerca de 1 m livre em volta: uma área de aproximadamente **4,2 × 8,1 m**.
-- Uma chapa de ACM de 1,5 × 5 m com 4 mm pesa cerca de 40 kg e balança. Movimente-a com pelo menos duas pessoas.
+- Uma chapa de ACM de 1,5 × 5 m com 5 mm pesa perto de 50 kg e balança. Planeje carrinho ou ventosas e, no mínimo, duas pessoas.
 
 ## Eletricidade
 

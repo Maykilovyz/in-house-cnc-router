@@ -17,17 +17,17 @@ Não atualize o firmware sem necessidade: a atualização pode substituir toda a
 
 | Eixo | Passos por mm no exemplo | Velocidade inicial | Aceleração inicial |
 |---|---|---|---|
-| X e Y | 80 | 1000 mm/min | 50 mm/s² |
-| Z | 320 | 300 mm/min | 30 mm/s² |
+| X e Y | **33,333** | 1000 mm/min | 50 mm/s² |
+| Z | **320** | 300 mm/min | 30 mm/s² |
 
-Os **80** valem só para cremalheira módulo 1,5 a 19°31′42″, pinhão de 20 dentes, redução 5:1 e 1600 pulsos por volta. Os **320**, só para fuso de 5 mm por volta. Recalcule na [etapa 2](02-projeto.md) com as suas peças.
+X e Y: pinhão de 24 dentes (120 mm por volta) e driver em **4000** pulsos por volta. Z: fuso 1605 (5 mm por volta) e driver em **1600**. Se mudar as chaves do driver, recalcule na [etapa 2](02-projeto.md).
 
 Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digitar o valor.
 
 ## 3. Entradas
 
 1. Acione cada sensor à mão e veja se a entrada certa muda na tela.
-2. Ajuste o nível de acionamento conforme o sensor NF ou NA.
+2. Ajuste o nível de acionamento conforme o sensor NF ou NA. Sensor PNP ligado direto **não muda a entrada**.
 3. Ative os limites físicos **antes** de mover os eixos.
 4. Teste a entrada `ESTOP`.
 
@@ -37,7 +37,7 @@ Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digi
 2. Mova cada eixo 1 mm, devagar.
 3. Confira: X+ direita, Y+ fundo, Z+ para cima.
 4. Marque os dois pinhões do Y e confirme que giram a mesma quantidade e moveriam o pórtico no **mesmo sentido**.
-5. Se só um lado estiver invertido, corrija **no driver daquele lado**. Inverter na controladora mudaria os dois.
+5. Se só um lado estiver invertido, corrija **no driver daquele lado**, pela chave `SW2`. Inverter na controladora mudaria os dois.
 6. Desligue, alinhe o pórtico nos batentes e engate os pinhões.
 
 ## 5. Emergência e alarmes
@@ -51,7 +51,7 @@ Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digi
 1. Referencie o Z **primeiro**, para cima.
 2. Depois, X e Y, em baixa velocidade.
 3. Repita várias vezes e compare a posição.
-4. Configure os limites por software, dentro dos limites físicos.
+4. Configure os limites por software, dentro dos limites físicos. No Z, comece com 150 mm ou menos, conforme o curso medido.
 
 O homing do Y usa um sensor e move os dois lados juntos. Ele **não corrige o esquadro**: confira os batentes regularmente.
 
@@ -59,7 +59,7 @@ O homing do Y usa um sensor e move os dois lados juntos. Ele **não corrige o es
 
 1. Parametrize o inversor pela plaqueta ([etapa 9](09-spindle-e-fresas.md)).
 2. Ligue `M3`, `VSO` e `COM-` conforme a [parte 2](../maquina/2-eletrica.md).
-3. Ajuste a rotação máxima na DDCS, igual à do inversor.
+3. Ajuste a rotação máxima na DDCS para **18.000 rpm**, que equivale a 10 V e a 300 Hz no inversor.
 4. Compare a rotação pedida com a do inversor em três pontos, sem fresa.
 5. Confira o parâmetro `#220`: em `1`, o spindle pode ligar ao iniciar o programa **mesmo sem comando no G-code**.
 

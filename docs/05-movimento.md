@@ -16,17 +16,17 @@ O carro deve correr com a mesma força em todo o curso. Se prender, há desalinh
 
 ### Emendas das guias
 
-1. Junte extremidades preparadas para emenda, na ordem marcada pelo fabricante.
+1. Junte extremidades preparadas para emenda, na ordem marcada pelo fabricante. As guias HGR20 vêm em até 4 m: use 4 + 2 m de um lado e 2 + 4 m do outro, com parafusos M5.
 2. Alinhe a junta com uma barra retificada ou gabarito.
 3. Desencontre as emendas dos lados esquerdo e direito.
 4. Passe o patim devagar: não pode haver degrau nem batida.
 
 ## 2. Cremalheira helicoidal de X e Y
 
-1. Confira se pinhão e cremalheira têm hélices opostas e o mesmo módulo.
+1. Confira se pinhão e cremalheira têm hélices opostas e o mesmo módulo: o pinhão desta máquina é de hélice **esquerda**, então a cremalheira deve ser **direita**.
 2. Instale a primeira peça paralela à guia. Na emenda, use como gabarito um pedaço de cremalheira com a hélice **oposta**, encaixado sobre a junta.
 3. Aperte e siga para a próxima peça.
-4. Trave o pinhão no sentido do eixo: a hélice o empurra de lado. Monte motor, redutor e pinhão em uma placa ajustável.
+4. Trave o pinhão no sentido do eixo: a hélice o empurra de lado. Monte motor e pinhão em uma placa ajustável.
 5. Aproxime o pinhão até quase eliminar a folga, sem forçar. Um conjunto com mola pode manter o contato.
 6. Percorra todo o curso e procure pontos apertados, principalmente nas emendas.
 
@@ -45,9 +45,9 @@ Em uma ponte tão larga, um lado adiantado pode travar ou danificar o conjunto. 
 ## 4. Eixo Z
 
 1. Instale as guias do Z. Use quatro patins, afastados entre si.
-2. Monte o fuso com mancal fixo no lado do motor.
+2. Monte o fuso com o mancal fixo (**BK12**) no lado do motor e o de apoio (**BF12**) no outro. **Não tire a castanha do fuso:** as esferas caem.
 3. Alinhe a castanha nos dois extremos antes de apertar.
-4. Una motor e fuso com o acoplamento, sem esforço lateral.
+4. Una motor e fuso com o acoplamento, sem esforço lateral. Confira os furos: a ponta do fuso costuma ter 10 mm e o eixo do NEMA 34, 14 mm.
 5. **Apoie o Z por baixo** ao instalar o spindle. Desligado, ele pode cair.
 
 > Não mova os eixos rapidamente à mão com os motores ligados aos drivers: o motor funciona como gerador e pode danificá-los.

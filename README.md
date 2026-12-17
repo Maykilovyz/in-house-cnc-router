@@ -4,7 +4,7 @@ Documentação da construção, do zero, de uma CNC para cortar chapas de ACM (a
 
 O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são próprios desta máquina. Veja os [créditos](#créditos).
 
-> **Status:** 🔧 em produção. Os materiais já foram adquiridos. Os principais componentes já foram informados; **modelos e medidas ainda estão sendo confirmados**. Os valores calculados são provisórios. O que for decidido e montado de verdade fica registrado no [diário de construção](diario/README.md).
+> **Status:** 🔧 em produção. Os materiais já foram adquiridos. As principais decisões já foram tomadas; **faltam as pendências abaixo**. Os valores calculados são provisórios. O que for decidido e montado de verdade fica registrado no [diário de construção](diario/README.md).
 
 ## As quatro partes da máquina
 
@@ -14,6 +14,16 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 | ⚡ [2. Elétrica](maquina/2-eletrica.md) | Quadro elétrico, inversor de frequência e spindle Tecmaf de 3 CV |
 | 🤖 [3. Mecatrônica](maquina/3-mecatronica.md) | Motores de passo com encoder, drivers digitais, sensores e DDCS V3.1 |
 | 🛡️ [4. Adequação à NR-12](maquina/4-nr12.md) | Requisitos de segurança, item por item |
+
+## ⚠️ Pendências antes de montar e ligar
+
+| Pendência | O que fazer |
+|---|---|
+| O cabo de emergência **não substitui** grade ou cortina de luz | Definir com o engenheiro: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
+| O Z pode descer sem energia | Acrescentar freio: [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
+| O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
+| O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
+| Faltam cremalheira do X, metalon e sensores NPN | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
 
 ## O caminho
 
@@ -63,19 +73,24 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 
 | Item | Escolha |
 |---|---|
-| **Medidas externas** | **2,20 m de frente × 6,10 m de comprimento × 0,70 m de altura** |
+| **Medidas externas** | **2,20 m de frente × 6,10 m de comprimento**; mesa a 0,70 m e topo do pórtico a 1,50 m |
 | Área útil estimada | 1650 × 5600 mm, a confirmar no CAD |
-| Material | Chapas de ACM |
+| Material | Chapas de ACM de 1,5 × 5 m, com 5 mm; corte e vinco |
+| Erro aceitável | 0,2 mm |
 | Tipo | Pórtico móvel, mesa fixa |
-| Estrutura | Tubos de aço carbono |
-| Guias | Guias lineares com patins |
-| X e Y | Cremalheira helicoidal com pinhão |
-| Z | Fuso |
-| Motores | De passo com encoder: 1 no X, 2 no Y e 1 no Z |
-| Drivers | Digitais, para motor de passo com encoder |
-| Sensores | Fim de curso indutivos e capacitivos |
-| Controle | DDCS V3.1 |
-| Ferramenta | Spindle Tecmaf de 3 CV com inversor de frequência |
+| Estrutura | Metalon galvanizado 100 × 100 × 3 mm, soldado |
+| Guias | HGR20, com patins de aba HGW-20CC |
+| X e Y | Cremalheira helicoidal módulo 1,5 Q8 e pinhão de 24 dentes (120 mm por volta) |
+| Z | Fuso de esferas 1605 de 300 mm, com mancais BK12 e BF12 |
+| Motores | De passo com encoder, NEMA 34, 8 N·m, sem redutor: 1 no X, 2 no Y e 1 no Z |
+| Drivers | 4 Tecmaf TMA.DES.HSS86 |
+| Fonte dos drivers | 48 VCC, 25 A |
+| Sensores | 6 indutivos NPN NF, dois por eixo |
+| Controle | DDCS V3.1 de 4 eixos; arquivos do Aspire 12 |
+| Ferramenta | Spindle Tecmaf de 3 CV, 18.000 rpm, ER20 |
+| Inversor | WEG CFW500, 7,3 A |
+| Rede | 220 V trifásica |
+| Segurança | Painel Safety Box, com relé de segurança |
 
 Os cálculos estão na [etapa 2](docs/02-projeto.md).
 

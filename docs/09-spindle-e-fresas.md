@@ -4,14 +4,14 @@
 
 ## Inversor
 
-1. **Antes de ligar o spindle**, copie para o inversor tensão, frequência e corrente da plaqueta. Veja a [parte 2](../maquina/2-eletrica.md).
+1. **Antes de ligar o spindle**, ajuste o inversor para 220 V e **300 Hz**. A tabela de parâmetros e o aviso sobre a corrente estão na [parte 2](../maquina/2-eletrica.md).
 2. Confira o sentido de rotação, sem fresa.
-3. Confirme a refrigeração: na versão líquida, só ligue com o líquido circulando; na versão a ar, mantenha a ventilação livre.
+3. Confirme que a ventoinha do spindle gira **antes** de ligá-lo e mantenha a ventilação livre.
 4. Configure aceleração suave.
 5. Todo dia, faça o pré-aquecimento sem carga: **50% por 2 min, 75% por 2 min e 100% por 1 min**.
-6. Não passe da rotação máxima da fresa. Para baixas rotações contínuas, consulte a Tecmaf.
+6. Não passe de 18.000 rpm nem da rotação máxima da fresa. Para baixas rotações contínuas, consulte a Tecmaf.
 
-Limpe pinça, porca e eixo antes de montar a fresa.
+O spindle usa pinça **ER20** e vem com as de 3, 4 e 6 mm. Limpe pinça, porca e eixo antes de montar a fresa.
 
 ## Fresas para ACM
 
@@ -39,6 +39,8 @@ Valores para iniciar testes em retalho; a tabela do fabricante da fresa tem prio
 | Corte de ACM | 3 mm, 1 corte | 18.000 | 900 mm/min | 1 mm por passe |
 | Teste em MDF | 6 mm, 2 cortes | 16.000 | 1.600 mm/min | 1 a 2 mm por passe |
 
+Para a chapa de 5 mm, são cerca de seis passes de 1 mm. Use fresa com pelo menos 6 mm de corte.
+
 Entre no material em rampa. No último passe, avance só cerca de 0,2 mm na mesa.
 
 ## Vinco para dobra
@@ -49,10 +51,10 @@ Comece deixando cerca de **0,8 mm** no fundo:
 
 ```
 profundidade = espessura − 0,8
-chapa de 4 mm: 4 − 0,8 = 3,2 mm
+chapa de 5 mm: 5 − 0,8 = 4,2 mm
 ```
 
-Faça o teste em retalho e siga o fabricante da chapa. Como a profundidade é crítica, a mesa precisa estar plana e a chapa bem apoiada.
+Faça o teste em retalho e siga o fabricante da chapa. Um erro de 0,2 mm na altura já muda um quarto do material que sobra. Como a profundidade é crítica, a mesa precisa estar plana e a chapa bem apoiada.
 
 ## Lendo o corte
 

@@ -19,21 +19,62 @@ flowchart LR
 
 | Eixo | Quantidade | Situação |
 |---|---|---|
-| X | 1 | 🔎 modelo, torque e corrente |
-| Y | 2, um de cada lado | 🔎 |
-| Z | 1, com freio que trava sem energia | 🔎 tem freio? |
+| X | 1 | ✅ |
+| Y | 2, um de cada lado | ✅ |
+| Z | 1, ligado ao fuso | ✅ · ⚠️ sem freio |
+
+Etiqueta: **TMA.ES.34080**
+
+| Dado | [Ficha da Tecmaf](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver) |
+|---|---|
+| Torque | **8 N·m, ou 80 kgf·cm** |
+| Corrente | 6 A |
+| Bobina | 0,45 Ω e 3,7 mH |
+| Peso | 4,6 kg |
+| Redutor | Nenhum |
+
+> ⚠️ **Não é o motor de 120 kgf·cm.** Esse tem o código **34120**. Confira a etiqueta dos **quatro** motores. Os dois do Y precisam ser iguais.
+
+> ⚠️ **O Z pode descer sem energia.** O fuso de esferas não segura o peso e o motor não tem freio. [Opções](../docs/02-projeto.md#5-eixo-z-fuso).
 
 O encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme.
 
 ### Drivers digitais para motor com encoder
 
-| Dado | Situação |
-|---|---|
-| Marca, modelo e quantidade (4 esperados) | 🔎 |
-| Tensão de alimentação | 🔎 |
-| Entrada de passo e direção compatível com 5 V | 🔎 |
-| Saída de alarme | 🔎 |
-| Pulsos por volta configurados | 🔎 |
+Modelo **TMA.DES.HSS86**, um para cada motor. Dados da etiqueta:
+
+| Dado | Valor | Situação |
+|---|---|---|
+| Alimentação | 30 a 110 VCC ou 24 a 80 VCA | ✅ a fonte de 48 V serve |
+| Sinais | 5 a 24 V | ✅ aceita os 5 V da DDCS |
+| Saídas | `ALM` (alarme) e `PEND` (posição atingida) | ✅ |
+| Luzes | Verde: ligado. Vermelha: alarme | ✅ |
+
+#### Chaves do driver
+
+Ajuste com o driver **desligado**:
+
+| Chave | Função | X | Y esquerdo | Y direito | Z |
+|---|---|---|---|---|---|
+| `SW1` | Motor: on = 8 N·m; off = 12 N·m | **on** | **on** | **on** | **on** |
+| `SW2` | Sentido: off = anti-horário; on = horário | Testar | off | on | Testar |
+| `SW3` | Pulsos por volta | on | on | on | on |
+| `SW4` | Pulsos por volta | off | off | off | off |
+| `SW5` | Pulsos por volta | on | on | on | on |
+| `SW6` | Pulsos por volta | **off** | **off** | **off** | **on** |
+| | **Resultado** | **4000** | **4000** | **4000** | **1600** |
+
+- `SW1` em on vale para o motor 34080. Se algum for 34120, use off nele.
+- Os dois lados do Y costumam precisar de `SW2` opostos, pois os motores ficam espelhados. Teste com os pinhões desengatados.
+
+| Pulsos | SW3 | SW4 | SW5 | SW6 |
+|---|---|---|---|---|
+| 800 | off | on | on | on |
+| 1600 | on | off | on | on |
+| 3200 | off | off | on | on |
+| 4000 | on | off | on | off |
+| 5000 | off | off | on | off |
+| 8000 | on | on | off | off |
 
 ### Sensores de fim de curso
 
@@ -42,11 +83,22 @@ O encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limi
 | Indutivo | Metal | **Limites e referência** de X, Y e Z |
 | Capacitivo | Metal, plástico, pó, umidade | Detectar material; pode disparar em falso com cavaco |
 
-A entrada da DDCS V3.1 aciona quando é ligada ao `COM-`. Portanto:
+**Decisão:** trocar os sensores PNP por **indutivos NPN, NF, 24 VCC**, com 4 mm (M12) ou 8 mm (M18) de detecção.
 
-- use sensor de 3 fios, **NPN**, para 24 VCC. **PNP não funciona ligado direto**;
-- prefira **NF**: se o fio romper, a máquina entende como limite acionado;
-- confirme que todos os sensores são do mesmo tipo.
+São **6 sensores, dois por eixo**:
+
+| Eixo | Sensor de referência (*home*) | Sensor do outro extremo |
+|---|---|---|
+| X | `XHOME`, também como limite | Limite |
+| Y | `YHOME`, também como limite | Limite |
+| Z | `ZHOME`, em cima, também como limite | Limite de baixo |
+
+- O *home* usa um sensor por eixo; o outro protege o fim do curso.
+- Use os **indutivos** nessas posições. O capacitivo pode disparar com cavaco e pó.
+- Os PNP atuais **não funcionam** ligados direto: a entrada da DDCS aciona ao ser levada ao `COM-`, e o PNP entrega +24 V.
+- Coloque o sensor **ao lado** do alvo, para ele nunca bater.
+
+Ligação de um sensor NPN:
 
 | Fio do sensor | Cor mais comum | Ligar em |
 |---|---|---|
@@ -62,7 +114,7 @@ Confira as cores na etiqueta do sensor.
 
 | Característica | Valor do manual |
 |---|---|
-| Eixos | 3 ou 4, conforme a versão |
+| Eixos | **4** nesta unidade |
 | Pulso e direção | Diferencial, 5 V, até 500 kHz por eixo |
 | Entradas e saídas | 16 entradas e 3 saídas isoladas |
 | Alimentação | Duas fontes de 24 VCC: `24V/GND` e `COM+/COM-` |
@@ -91,7 +143,7 @@ O manual **não descreve** uma função para usar o eixo A como par sincronizado
 
 1. Leve `YP+/YP-` e `YD+/YD-` aos dois drivers.
 2. Confirme se a saída suporta duas entradas; senão, use um distribuidor de sinal.
-3. Inverta o sentido de um dos lados **no próprio driver**, se necessário.
+3. Inverta o sentido de um dos lados **no próprio driver**, pela chave `SW2`.
 4. Configure os dois drivers exatamente iguais.
 
 Consequências:
@@ -107,10 +159,12 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 
 ## Dados para confirmar
 
-- [ ] Versão da DDCS: 3 ou 4 eixos
-- [ ] Modelo dos motores e drivers
-- [ ] Modelo dos sensores: NPN ou PNP, NA ou NF
-- [ ] Se o motor do Z tem freio
+- [x] Versão da DDCS: 4 eixos
+- [x] Etiquetas do motor e do driver
+- [ ] Etiqueta dos outros três motores
+- [x] Decisão: trocar os sensores por NPN NF
+- [ ] Modelo dos sensores novos
+- [ ] Solução para o Z não descer sem energia
 - [ ] Versão do firmware
 
 ## Como montar

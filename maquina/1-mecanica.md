@@ -1,6 +1,6 @@
 # Parte 1: Mecânica
 
-Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m × 6,10 m × 0,70 m**.
+Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de frente × 6,10 m de comprimento**. A mesa fica a **0,70 m** do piso e o topo do pórtico, a **1,50 m**.
 
 ## Componentes
 
@@ -8,43 +8,97 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m ×
 
 | Item | Função | Situação |
 |---|---|---|
-| Base (longarinas, travessas e pés) | Sustentar a mesa e as guias do Y | 🔎 seção dos tubos |
+| Base (longarinas, travessas e pés) | Sustentar a mesa e as guias do Y | ✅ metalon galvanizado 100 × 100 × 3 mm |
+| Barra chata de reforço sob guias e cremalheiras | Dar apoio e rosca, que o tubo fino não oferece | ➕ |
 | Pés niveladores e fixação ao piso | Nivelar e impedir deslocamento | ➕ |
-| Laterais e travessa do pórtico | Levar o carro do X sobre a mesa | 🔎 seção e peso |
+| Laterais e travessa do pórtico | Levar o carro do X sobre a mesa | ✅ mesmo metalon; travessa com **dois tubos** |
 | Carro do X e placa do Z | Unir X, Z e spindle | 🔎 |
 | Mesa e chapa de sacrifício | Apoiar o ACM por inteiro | 🔎 |
 | Batentes mecânicos nos dois fins de cada eixo | Segurar o eixo se o sensor falhar | ➕ |
+
+| Dado do metalon | Valor |
+|---|---|
+| Seção e parede | 100 × 100 mm, **3 mm** |
+| Material | Aço **galvanizado** |
+| Barras | 6, de 6 m; cerca de 55 kg cada, sem contar o zinco |
+
+### Cuidados com este tubo
+
+- **⚠️ Soldar galvanizado solta fumaça de zinco, que faz mal.** Remova o zinco perto da solda, trabalhe com ventilação ou exaustão e use respirador próprio para fumos metálicos.
+- Depois da solda, refaça a proteção com tinta rica em zinco.
+- **Não confie em rosca na parede de 3 mm.** Solde uma barra chata de 8 a 10 mm sob as guias e as cremalheiras e faça a rosca nela.
+- Solde em trechos curtos e alternados, para empenar menos.
+- **Travessa do pórtico:** dois tubos, um sobre o outro. [Veja a conta](../docs/02-projeto.md#travessa-do-pórtico).
 
 ### Guias lineares e patins
 
 | Eixo | Guias | Patins | Situação |
 |---|---|---|---|
-| X | 2, de cerca de 2 m | 4 | 🔎 modelo e comprimento |
-| Y | 2 linhas, de cerca de 6 m | 4 | 🔎 modelo e emendas |
-| Z | 2, conforme o curso | 4 | 🔎 modelo |
+| X | 2, de cerca de 2 m | 4 | ✅ modelo · 🔎 quantidade |
+| Y | 2 linhas de 6 m: 4 m + 2 m cada | 4 | ✅ modelo · 🔎 quantidade |
+| Z | 2, conforme o curso | 4 | 🔎 mesmo modelo? |
 
-As quantidades são as usuais para este tipo de pórtico. Confirme com as peças que você tem.
+| Peça | Dados |
+|---|---|
+| [Guia HGR20](https://loja.tecmaf.com.br/movimentacao-linear/guia-linear-patim/guia-linear-20mm-hgr20-barra-de-4-metros) | 20 mm, barras de até 4 m, parafusos **M5**, 2,21 kg/m |
+| [Patim com aba HGW-20CC](https://loja.tecmaf.com.br/movimentacao-linear/patim-com-aba/patim-com-aba-20mm-blindado) | Blindado, com bico para graxa |
+
+**Para comprar ou conferir:** X e Y pedem cerca de 16 m de guia (4 barras de 4 m) e 8 patins. O Z pede mais 4 patins e dois pedaços de guia.
+
+**Emendas do Y:** monte um lado com 4 + 2 m e o outro com 2 + 4 m, para as emendas não ficarem uma em frente à outra.
 
 ### Cremalheira helicoidal com pinhão
 
 | Item | Quantidade esperada | Situação |
 |---|---|---|
-| Cremalheira helicoidal do Y | Cerca de 12 m, 6 m por lado | 🔎 módulo, ângulo e sentido da hélice |
-| Cremalheira helicoidal do X | Cerca de 2 m | 🔎 idem |
-| Pinhão helicoidal | 3: um no X, dois no Y | 🔎 dentes, módulo e furo |
-| Redutor | 3 | 🔎 existe? Qual a relação? |
+| [Cremalheira helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/cremalheira-helicoidal/cremalheira-helicoidal-furada-modulo-1-5-q8) do Y | 6 barras de 2 m, 3 por lado | ✅ |
+| A mesma cremalheira no X | 1 barra de 2 m | ❌ **falta comprar** |
+| [Pinhão helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/engrenagem-helicoidal/engrenagem-helicoidal-modulo-1-5-24-dentes) | 3: um no X, dois no Y | ✅ modelo · 🔎 quantidade |
+| Redutor | Não usa | ✅ motor direto no pinhão |
 | Suporte ajustável do pinhão | 3 | ➕ |
+
+| Dado | Cremalheira TMA-CHF-M1.5-Q8 | Pinhão TMA-PH-M1.5-Z24 |
+|---|---|---|
+| Módulo | 1,5 | 1,5 |
+| Medidas | 17 × 17 × 2000 mm, furada | 24 dentes, Ø primitivo 38,06 mm, Ø externo 41,07 mm |
+| Hélice | 🔎 não informada; precisa ser **direita** | **Esquerda** |
+| Qualidade e material | Q8, aço 1045 | 🔎 |
+| Furo | Para parafusos de fixação | 10 mm, pode ser aberto até 20 mm |
+| Peso | 4 kg por barra | 210 g |
+
+> O furo de 10 mm do pinhão é menor que o eixo usual de um motor NEMA 34 (14 mm). Meça o eixo antes de mandar usinar furo e chaveta.
 
 ### Fusos
 
 | Item | Função | Situação |
 |---|---|---|
-| Fuso do Z | Subir e descer o spindle | 🔎 tipo, diâmetro e passo |
-| Castanha e suporte | Ligar o fuso ao carro | 🔎 |
-| Mancais fixo e de apoio | Segurar o fuso | 🔎 |
-| Acoplamento | Unir motor e fuso | 🔎 |
+| [Fuso de esferas 1605, 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399) | Subir e descer o spindle | ✅ |
+| Castanha e suporte | Ligar o fuso ao carro; vêm no conjunto | ✅ |
+| Mancais BK12 (fixo) e BF12 (apoio) | Segurar o fuso; vêm no conjunto | ✅ |
+| Acoplamento | Unir motor e fuso: provavelmente **14 × 10 mm** | ➕ medir os eixos |
+| Suporte do motor NEMA 34 | Alinhar o motor com o BK12 | ➕ |
 
-Estamos considerando fuso **só no Z**, com cremalheira no X e no Y. Se houver fuso em outro eixo, as contas mudam.
+| Dado | Valor | Situação |
+|---|---|---|
+| Diâmetro e avanço | 16 mm e 5 mm por volta | ✅ |
+| Comprimento | 300 mm, incluindo as pontas usinadas | 🔎 confirmar |
+| Ponta do lado do motor | 10 mm de diâmetro, 15 mm de comprimento | 🔎 [ficha de fuso equivalente](https://www.upload.sorotec.de/doku/manuals/Datasheet_Ball_Spindles_en_Soro.pdf) |
+| Carga dinâmica | 7,6 kN | 🔎 mesma ficha |
+| Precisão | C7, cerca de 0,05 mm em 300 mm | 🔎 fusos equivalentes |
+
+O fuso de 300 mm confirma o uso no Z. X e Y usam cremalheira.
+
+### Curso real do Z
+
+O curso é bem menor que os 300 mm do fuso:
+
+```
+rosca  = 300 − 15 − 39 − 11 (pontas usinadas) = 235 mm
+curso  = 235 − 50 (castanha) = 185 mm
+na prática, com folga para sensores e batentes: cerca de 160 mm
+```
+
+Uma loja informa [210 mm de deslocamento máximo](https://www.casadomecanico.com.br/fuso-de-esferas-sfu-1605-300mm-com-castanha-22119-p29800) para um fuso parecido. **Meça o seu antes de fechar o projeto do Z.** Para ACM, 160 mm devem bastar, desde que sobre altura para trocar a fresa e passar sobre os grampos.
 
 ### Complementos
 
@@ -58,30 +112,38 @@ Estamos considerando fuso **só no Z**, com cremalheira no X e no Y. Se houver f
 ## Cuidados com a cremalheira helicoidal
 
 1. **Cremalheira e pinhão têm hélices de sentidos opostos**, com o mesmo módulo e o mesmo ângulo. Pinhão de dentes retos não serve.
-2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e os rolamentos do redutor devem suportar esse esforço.
+2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e, sem redutor, o esforço vai para o **eixo do motor**: cerca de 67 N quando o pinhão empurra com 188 N. Confirme com a Tecmaf a carga axial e radial que o motor aceita. Se passar do limite, apoie o pinhão em um mancal próprio.
 3. **Nas emendas**, use um pedaço de cremalheira com a hélice **oposta** como gabarito, encaixado sobre a junta.
 4. **O passo é diferente do de dentes retos** quando o módulo informado é o normal:
 
 ```
 avanço por volta do pinhão = π × módulo × dentes ÷ cos(ângulo da hélice)
+com as peças desta máquina = π × 1,5 × 24 ÷ cos(19°31′42″) = 120,00 mm
 ```
 
 | Exemplo | Conta | Avanço por volta |
 |---|---|---|
-| Dentes retos, módulo 1,5, 20 dentes | π × 1,5 × 20 | 94,25 mm |
-| Helicoidal, mesmos dados, 19°31′42″ | 94,25 ÷ 0,9425 | **100,00 mm** |
+| Se fosse de dentes retos, 24 dentes | π × 1,5 × 24 | 113,10 mm |
+| Helicoidal, 24 dentes, 19°31′42″ | 113,10 ÷ 0,9425 | **120,00 mm** |
 
-Usar a conta errada daria um erro de cerca de 6% nas peças. Confirme no catálogo se o módulo é normal ou transversal.
+Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de outra versão do mesmo pinhão na loja; o anúncio do seu não o informa.
+
+**Para conferir na peça:** conte os dentes da barra. Com esse ângulo, cada dente avança 5 mm e a barra de 2 m tem **400 dentes**.
 
 ## Dados para confirmar
 
-- [ ] Seção dos tubos da base e do pórtico
-- [ ] Peso do pórtico completo
-- [ ] Modelo e comprimento das guias
-- [ ] Módulo, ângulo e número de dentes
-- [ ] Relação do redutor, se houver
-- [ ] Diâmetro e passo do fuso
-- [ ] Se 70 cm é a altura da mesa ou a altura total
+- [x] Tubo da base
+- [x] Quantidade: 6 barras de metalon e 6 de cremalheira
+- [ ] Comprar 1 barra de cremalheira para o X e cerca de 2 de metalon
+- [ ] Confirmar a montagem de 6,10 m sem emenda
+- [ ] Peso do pórtico completo, com spindle (6,5 kg) e quatro motores (4,6 kg cada)
+- [ ] Quantas guias e patins há
+- [x] Módulo e número de dentes do pinhão
+- [ ] Hélice direita na cremalheira e 400 dentes por barra
+- [ ] Diâmetro do eixo do motor, para o furo do pinhão
+- [x] Diâmetro e passo do fuso
+- [ ] Curso real do Z e diâmetro da ponta do fuso
+- [x] Alturas: mesa a 0,70 m e topo a 1,50 m
 
 ## Como montar
 

@@ -39,10 +39,27 @@ O esperado é 100 mm. Compare X com Y e as duas diagonais.
 3. **CAM:** use compensação **externa** no contorno e **interna** nos vazios, como o miolo do "A".
 4. Corte primeiro os vazios e depois o contorno.
 5. Adicione **pontes (tabs)** para a letra e o miolo não se soltarem.
-6. Escolha o pós-processador compatível com a DDCS, em milímetros, e simule. Sem um próprio, teste um pós-processador genérico ou de Mach3 e confira o arquivo com os [cuidados de G-code](07-controle.md).
+6. No Aspire, salve com o pós-processador escolhido abaixo, em milímetros, e simule.
 7. Faça um ensaio com o Z zerado mais alto e o spindle desligado.
 8. Refaça o zero do Z e corte.
 9. Com tudo parado, solte as pontes e remova a rebarba.
+
+## Aspire 12 com a DDCS
+
+O Aspire faz o desenho e o G-code. Não encontramos um pós-processador oficial para a DDCS V3.1, então valide antes de cortar:
+
+1. Trabalhe em **milímetros** desde a criação do arquivo.
+2. Comece com um pós-processador do tipo **Mach2/3 Arcs (mm)**, que gera arquivo `.tap`. Não use a versão com troca automática (ATC).
+3. Crie no Aspire um quadrado de 100 mm, salve e compare com [`02-quadrado-100mm.nc`](../gcode/testes/02-quadrado-100mm.nc).
+4. Abra o arquivo e confira os [cuidados de G-code](07-controle.md): sem `G41`, `G42` ou `G43`, e tempo de espera em milissegundos.
+5. Rode no ar, sem fresa.
+
+| Trabalho | No Aspire |
+|---|---|
+| Contorno da letra | Corte de perfil, por fora |
+| Miolo do "A" | Corte de perfil, por dentro |
+| Vinco para dobra | Perfil **sobre a linha**, com fresa em V de 90° e 4,2 mm de profundidade |
+| Pontes | Opção de *tabs* no perfil |
 
 ## Fixação da chapa
 
@@ -55,8 +72,7 @@ O esperado é 100 mm. Compare X com Y e as duas diagonais.
 
 | Função | Opções |
 |---|---|
-| CAD | FreeCAD, SketchUp, Inkscape |
-| CAM | FreeCAD CAM, Fusion, Vectric |
+| CAD e CAM | **Aspire 12** |
 | Controle | DDCS V3.1, com o arquivo no pendrive |
 
 ## Se algo der errado

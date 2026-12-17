@@ -16,9 +16,9 @@
 
 ### 2. Montar a base
 
-1. Monte o retângulo com os parafusos apenas encostados.
+1. Monte o retângulo só com pontos de solda.
 2. Meça as duas diagonais. **Diagonais iguais e lados opostos iguais = esquadro.**
-3. Ajuste, aperte em cruz e meça de novo.
+3. Ajuste, solde em cruz, aos poucos, e meça de novo.
 4. Nivele pelos pés, do centro para as pontas, com nível de precisão ou laser.
 5. Estique um fio de aço fino ao longo dos 6,10 m para conferir se as laterais estão retas.
 6. Confira de novo após alguns dias: piso e estrutura podem acomodar.
@@ -27,17 +27,19 @@ Num retângulo externo de 2200 × 6100 mm, cada diagonal deve medir cerca de **6
 
 Para conferir um canto, use 3-4-5: marque 1500 mm em um lado e 2000 mm no outro; a distância entre as marcas deve ser 2500 mm.
 
-**Se for soldar:** ponteie, confira o esquadro, alterne os lados dos cordões e deixe esfriar. A solda puxa a estrutura, então monte as guias só depois e corrija a planeza com calços. Use máscara, luvas e ventilação.
+**Soldagem:** o metalon é **galvanizado**. A solda solta fumaça de zinco, que faz mal: remova o zinco perto do cordão, use exaustão e respirador para fumos metálicos. Ponteie, confira o esquadro, alterne os lados dos cordões e deixe esfriar. A solda puxa a estrutura, então monte as guias só depois e corrija a planeza com calços. Use máscara, luvas e ventilação.
 
 Proteja o aço contra ferrugem, mas não pinte as faces de apoio das guias nem os pontos de aterramento.
 
 ### 3. Preparar o apoio das guias
 
-1. Verifique se as duas faces de apoio estão no mesmo plano.
-2. Corrija com calços, nunca forçando a guia com o parafuso.
+1. Solde uma barra chata de 8 a 10 mm ao longo das guias e das cremalheiras. A rosca vai nela, **não na parede do tubo**.
+2. Verifique se as duas faces de apoio estão no mesmo plano. Se puder, usine as barras depois da solda.
+3. Corrija com calços, nunca forçando a guia com o parafuso.
 
 ### 4. Montar o pórtico
 
+1. Solde os dois tubos da travessa, um sobre o outro, em trechos alternados.
 1. Monte laterais e travessa sobre superfície plana.
 2. Compare as alturas das duas laterais.
 3. Confira as diagonais e a perpendicularidade com a base.

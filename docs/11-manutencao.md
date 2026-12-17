@@ -34,7 +34,7 @@ Aspire o pó em vez de soprá-lo para dentro de patins e do painel.
 | Marcas em degraus na superfície | Perpendicularidade do spindle |
 | Alarme falso de fim de curso | Ruído, cabo solto, falta de blindagem |
 | DDCS trava ou não responde com o spindle ligado | Interferência: cabo do spindle, blindagem, aterramento, cabo USB |
-| Entradas não respondem | Segunda fonte de 24 VCC, sensor PNP em vez de NPN |
+| Entradas não respondem | Segunda fonte de 24 VCC, sensor PNP ligado sem relé |
 | Peças com cerca de 6% de erro | Passos por mm calculados como cremalheira reta |
 
 ## Quando a máquina não liga ou para sozinha

@@ -25,12 +25,13 @@
 | Micropasso | Divisão de um passo do motor em partes menores |
 | NF / NA | Contato normalmente fechado / aberto |
 | Módulo | Tamanho do dente; pinhão e cremalheira precisam ter o mesmo |
-| NPN / PNP | Tipo de saída do sensor; a DDCS V3.1 usa NPN |
+| NPN / PNP | Saída do sensor: NPN liga o sinal ao negativo; PNP, ao positivo. A DDCS V3.1 usa NPN |
 | Patim | Bloco que desliza sobre a guia |
 | Pinhão | Engrenagem que anda na cremalheira |
 | Pinça (collet) | Peça que prende a fresa |
 | Pórtico (gantry) | Ponte que atravessa a mesa e leva o eixo X |
 | Spindle | Motor que gira a fresa |
+| STO | Parada segura: corta o torque do motor dentro do inversor |
 | Tabs | Pontes que mantêm a peça presa no corte |
 | Tramming | Ajuste do spindle perpendicular à mesa |
 

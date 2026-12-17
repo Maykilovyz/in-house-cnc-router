@@ -8,7 +8,7 @@
 |---|---|
 | Troca de fresa demorada | Sonda de Z e sensor de ferramenta |
 | Vibração e acabamento ruim | Reforço do pórtico e do Z |
-| Folga na cremalheira | Pinhão com mola, redutor de menor folga |
+| Folga na cremalheira | Pinhão com mola, redutor planetário 4:1 de baixa folga |
 | Motores limitam a produção | Servomotores |
 | Pó em todo lugar | Dust shoe e enclausuramento |
 | Peças longas ou cilíndricas | Quarto eixo |

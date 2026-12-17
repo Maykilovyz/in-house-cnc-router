@@ -20,7 +20,7 @@ flowchart LR
     D --> M["4 motores<br/>com encoder"]
     F2 --> A["DDCS V3.1"]
     A -->|"passo e direção"| D
-    S["Sensores<br/>NPN"] --> A
+    S["6 sensores<br/>NPN NF"] --> A
     D -.->|"alarme"| K
     A -.->|"liga e velocidade"| V
 ```
@@ -46,26 +46,29 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 | `ZP+`, `ZP-`, `ZD+`, `ZD-` | Passo e direção do driver Z |
 | Saídas do eixo A | Livres |
 
-1. Confirme que a entrada dos drivers aceita **5 V**.
-2. Use pares trançados e blindados.
-3. Ajuste 1600 pulsos por volta em todos, como ponto de partida.
-4. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
-5. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
-6. Ligue o freio do Z por relé, de modo que ele trave sem energia.
+1. Coloque a chave da fonte em **220 V** antes de energizar. O driver HSS86 aceita os 48 VCC dela.
+2. Os sinais do driver aceitam de 5 a 24 V: ligue direto nos 5 V da DDCS.
+3. Use pares trançados e blindados.
+4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): `SW1` em on, 4000 pulsos em X e Y e 1600 no Z.
+5. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
+6. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
+7. Ligue o freio do Z por relé, de modo que ele trave sem energia.
 
 > Nunca conecte ou desconecte um motor com o driver energizado.
 
 ## Spindle e inversor
 
-- O circuito do spindle de 3 CV (cerca de 2,2 kW) deve ser dimensionado por profissional, com a corrente de entrada do manual do inversor.
+- ⚠️ O inversor entrega 7,3 A e o spindle pede 7,9 A. Limite e meça a corrente: [parte 2](../maquina/2-eletrica.md).
+- O circuito deve ser dimensionado por profissional. Ligue o inversor em 220 V trifásico, em que ele puxa 8,9 A.
+- Energize o inversor no máximo 10 vezes por hora.
 - Nunca instale chave entre o inversor e o spindle para ligar e desligar em funcionamento.
 - Use cabo blindado e aterre conforme o manual.
 - Comece comandando pelo painel do inversor. Integre à DDCS depois.
 
 ## Sensores
 
-1. Confirme na etiqueta: **NPN, 24 VCC e, de preferência, NF**.
-2. Ligue marrom em `COM+`, azul em `COM-` e preto na entrada. Confira as cores no sensor.
+1. Use os sensores novos, **NPN NF**. Os PNP antigos não ligam direto na DDCS.
+2. Ligue marrom em `COM+`, azul em `COM-` e preto na entrada. Confira as cores na etiqueta.
 3. Use os indutivos em limites e referência, com alvo de aço.
 4. Respeite a distância de detecção do fabricante.
 5. Deixe espaço entre o ponto de acionamento e o batente, para a máquina conseguir parar.
@@ -81,7 +84,7 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 ## Ordem de testes
 
 1. **Fora da tomada:** continuidade do terra, polaridade e ausência de curto.
-2. **Fontes:** meça cada uma sem cargas.
+2. **Fontes:** confira a chave 110/220 V e meça cada uma sem cargas. A dos drivers deve dar entre 45,6 e 50,4 V.
 3. **DDCS:** liga e mostra as entradas corretamente.
 4. **Um driver e um motor:** pinhão desengatado, devagar.
 5. **Demais motores:** um de cada vez.

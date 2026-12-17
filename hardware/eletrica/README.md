@@ -12,7 +12,7 @@ Guarde aqui o esquema real do painel, a tabela de fios e os ajustes dos drivers.
 
 | Eixo | Modelo | Corrente | Pulsos por volta |
 |---|---|---|---|
-| X | | | 1600 |
-| Y esquerdo | | | 1600 |
-| Y direito | | | 1600 |
-| Z | | | 1600 |
+| X | TMA.DES.HSS86 | Motor de 6 A, `SW1` on | 4000 |
+| Y esquerdo | TMA.DES.HSS86 | Motor de 6 A, `SW1` on | 4000 |
+| Y direito | TMA.DES.HSS86 | Motor de 6 A, `SW1` on | 4000 |
+| Z | TMA.DES.HSS86 | Motor de 6 A, `SW1` on | 1600 |

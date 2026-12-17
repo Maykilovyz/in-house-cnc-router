@@ -1,0 +1,7 @@
+*.FCStd1
+*.FCBak
+*.bak
+*~
+.DS_Store
+Thumbs.db
+.env

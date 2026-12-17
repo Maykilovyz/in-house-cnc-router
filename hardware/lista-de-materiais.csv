@@ -1,0 +1,44 @@
+Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situação
+Software,CAD,"FreeCAD, SketchUp ou Fusion",1,un,,,A definir
+Software,CAM,Com pós-processador LinuxCNC,1,un,,,A definir
+Estrutura,Perfis de aço carbono,Seções conforme CAD,1,conjunto,,,A definir
+Estrutura,"Parafusos, porcas e arruelas",Conforme CAD,1,conjunto,,,A definir
+Estrutura,Suportes e cantoneiras,Conforme CAD,1,conjunto,,,A definir
+Estrutura,Pés niveladores,Cerca de um por metro em cada lado,14,un,,,A definir
+Estrutura,Mesa de sacrifício,MDF conforme CAD,1,un,,,A definir
+Movimento,Cremalheira,Módulo 1.5; 6 m por lado do Y e 2 m no X,14,m,,,A definir
+Movimento,Pinhão,Módulo 1.5; 20 dentes,3,un,,,A definir
+Movimento,Placa ajustável do pinhão,Com ou sem mola,3,un,,,A definir
+Movimento,Mancais do fuso Z,Conforme fuso,1,conjunto,,,A definir
+Movimento,Acoplamento do eixo Z,Conforme motor e fuso,1,un,,,A definir
+Movimento,Esteira porta-cabos,Conforme CAD,2,un,,,A definir
+Movimento,Trilho perfilado 20 mm (X),Cerca de 2000 mm,2,un,,,A definir
+Movimento,Trilho perfilado 20 mm (Y),Cerca de 6000 mm por lado; emendas preparadas,2,linha,,,A definir
+Movimento,Trilho perfilado 20 mm (Z),Comprimento conforme CAD,2,un,,,A definir
+Movimento,Patim para trilho 20 mm,"4 em X, 4 em Y e 4 em Z",12,un,,,A definir
+Movimento,Fuso de esferas 1605 com castanha (Z),Comprimento conforme CAD,1,un,,,A definir
+Movimento,Redutor 5:1,Baixa folga; entrada conforme motor,3,un,,,A definir
+Eletrônica,"Cabos de alimentação, sinal e controle",Conforme corrente e curso,1,conjunto,,,A definir
+Eletrônica,Kit motor e driver em malha fechada,4 N·m; com cabos de encoder,3,kit,,,A definir
+Eletrônica,Kit motor com freio e driver em malha fechada (Z),4 N·m; freio trava sem energia,1,kit,,,A definir
+Eletrônica,Placa Mesa 7i96S,Ethernet; 5 saídas de eixo,1,un,,,A definir
+Eletrônica,Computador para LinuxCNC,Ethernet dedicada; aprovado no teste de latência,1,un,,,A definir
+Eletrônica,Fonte dos motores,48 VCC e 15 A; confirmar com o kit,1,un,,,A definir
+Eletrônica,Fonte auxiliar 24 VCC,Para sensores e freio,1,un,,,A definir
+Eletrônica,Fonte 5 VCC,Para a placa Mesa,1,un,,,A definir
+Eletrônica,Fim de curso,Contato NF; 4 de referência e 4 de limite,8,un,,,A definir
+Segurança,Botão de emergência,Cogumelo com trava; contato NF; um em cada ponta,2,un,,,A definir
+Segurança,Contatora e botão de rearme,Dimensionados por profissional,1,conjunto,,,A definir
+Segurança,"Disjuntor, DR e chave geral",Dimensionados por profissional,1,conjunto,,,A definir
+Segurança,Painel com aterramento,Fechado e ventilado,1,un,,,A definir
+Segurança,"Óculos, protetor auricular e respirador",Adequados ao trabalho,1,conjunto,,,A definir
+Segurança,Extintor,Adequado ao local,1,un,,,A definir
+Corte,Inversor de frequência,Compatível com spindle e rede,1,un,,,A definir
+Corte,Fresa de 1 corte,3 mm para ACM,3,un,,,A definir
+Corte,Fresa V 90° para ACM,Só se fizer dobra,1,un,,,A definir
+Corte,Fresa reta 6 mm,2 cortes para testes em MDF,1,un,,,A definir
+Corte,Pinças,3 mm e 6 mm,1,conjunto,,,A definir
+Corte,Grampos de fixação,Compatíveis com a mesa,4,un,,,A definir
+Corte,Aspiração,Adequada para cavaco de alumínio e plástico,1,conjunto,,,A definir
+Corte,"Spindle 2,2 kW a ar",Pinça ER20,1,un,,,A definir
+Corte,Suporte do spindle,Conforme modelo,1,un,,,A definir

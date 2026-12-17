@@ -79,49 +79,52 @@ por lado    = 95 N
 
 Uma GT2 de 6 mm de um fabricante é especificada para cerca de 28 N. Em proporção, 15 mm dariam perto de 70 N, abaixo do necessário. O reforço de aço muda esse valor, mas em 6 m a correia também estica mais e perde posição.
 
-### Cremalheira módulo 1,5, pinhão de 20 dentes, redução 5:1
+### Cremalheira helicoidal
+
+Você já tem a cremalheira, mas ainda faltam o módulo, o ângulo e os dentes. O exemplo abaixo usa **módulo normal 1,5, pinhão de 20 dentes, hélice de 19°31′42″ e redução 5:1**:
 
 ```
-avanço por volta do motor = π × 1,5 × 20 ÷ 5 = 18,85 mm
-passos/mm = (200 × 8) ÷ 18,85 = 84,883
-resolução = 0,012 mm
+avanço do pinhão = π × 1,5 × 20 ÷ cos(19°31′42″) = 100 mm
+avanço por volta do motor = 100 ÷ 5 = 20 mm
+passos/mm = 1600 ÷ 20 = 80
+resolução = 0,0125 mm
 ```
 
-A 10.000 mm/min, o motor gira a cerca de 530 rpm e a placa gera 14.100 pulsos/s.
+A 10.000 mm/min, o motor gira a 500 rpm e a controladora gera cerca de 13.300 pulsos/s. A DDCS chega a 500.000.
+
+**Sem redutor**, no mesmo exemplo, seriam 16 passos/mm e 0,0625 mm por pulso, com um quinto da força. Por isso é importante confirmar se há redutor.
 
 ### Motores de X e Y
 
-Motor em malha fechada de 4 N·m, supondo metade do torque disponível em movimento e 90% de eficiência:
+Exemplo com motor de 4 N·m, metade do torque em movimento e 90% de eficiência. O raio primitivo do pinhão é 15,9 mm:
 
 ```
-força por lado = 2 × 5 × 0,9 ÷ 0,015 = 600 N
-dois lados     = 1.200 N, contra 190 N necessários
+força por lado = 2 × 5 × 0,9 ÷ 0,0159 ≈ 565 N
+dois lados     ≈ 1.130 N, contra 190 N necessários
 ```
 
-É uma margem de cerca de 6 vezes, com folga para um pórtico mais pesado. Antes de comprar, confira o peso no CAD, a curva de torque a 530 rpm e o limite do redutor e da cremalheira. Limite a aceleração: força sobrando também causa mais estrago numa colisão.
+Refaça com o torque dos seus motores a 500 rpm e o peso real do pórtico. Confira também o limite do redutor e da cremalheira.
 
-Malha fechada foi escolhida porque, se um lado do Y atrasar, o driver pode acusar a falha e parar a máquina antes de o pórtico torcer.
-
-## 5. Eixo Z: fuso de esferas 1605
+## 5. Eixo Z: fuso
 
 ```
-passos/mm = (200 × 8) ÷ 5 = 320
+passos/mm = pulsos por volta ÷ avanço do fuso por volta
+fuso com 5 mm por volta: 1600 ÷ 5 = 320
 ```
 
-O fuso de esferas tem pouca folga, o que ajuda no vinco para dobra. Mas ele **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia.
+Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia. Fuso trapezoidal de avanço pequeno costuma segurar, mas tem mais folga. Teste o seu.
 
-## 6. Escolhas e alternativas
+## 6. Componentes definidos
 
-| Item | Escolha | Alternativa | Quando mudar |
-|---|---|---|---|
-| Guias | Trilho perfilado de 20 mm | Eixo redondo apoiado | Menor custo, com menos rigidez |
-| Motores | Passo em malha fechada | Passo comum | Menor custo, sem detectar atraso |
-| | | Servo | Produção intensa e mais velocidade |
-| Controle | LinuxCNC + Mesa 7i96S | Controlador autônomo (DSP) | Se preferir não usar computador |
-| | | Mach3 ou grblHAL | Se você já tiver e conhecer |
-| Spindle | 2,2 kW a ar | 2,2 kW a água | Menos ruído; exige mangueiras longas |
+| Item | Escolha | Consequência no projeto |
+|---|---|---|
+| Transmissão X e Y | Cremalheira helicoidal | Esforço lateral no pinhão; conta própria de passo |
+| Motores | De passo com encoder | Driver com saída de alarme |
+| Controle | DDCS V3.1 | Trabalha sem computador; os dois motores do Y dividem a mesma saída |
+| Spindle | Tecmaf 3 CV | Inversor parametrizado pela plaqueta |
+| Sensores | Indutivos e capacitivos | NPN; indutivos para os limites |
 
-O controle foi escolhido pela comunicação Ethernet, pelas entradas isoladas e pela sincronização dos dois lados do pórtico. O custo é uma configuração mais trabalhosa. A placa pode precisar ser importada: confira preço e prazo.
+Detalhes em [as quatro partes](../maquina/README.md).
 
 ## 7. Regras de desenho
 
@@ -135,7 +138,7 @@ O controle foi escolhido pela comunicação Ethernet, pelas entradas isoladas e 
 - Apoie a chapa inteira: chapa fina sem apoio vibra.
 - Faça a mesa de sacrifício substituível.
 
-## 8. Modele antes de comprar
+## 8. Modele antes de montar
 
 Monte em CAD (FreeCAD, SketchUp ou Fusion) com as medidas reais das peças. Confira colisões nos extremos e guarde os arquivos em [`hardware/cad`](../hardware/cad/README.md).
 

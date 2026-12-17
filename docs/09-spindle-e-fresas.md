@@ -1,14 +1,17 @@
 # Etapa 9: Spindle e fresas
 
-**Objetivo:** colocar o spindle de 2,2 kW para funcionar e calcular o corte de ACM.
+**Objetivo:** colocar o spindle Tecmaf de 3 CV para funcionar e calcular o corte de ACM.
 
 ## Inversor
 
-1. **Antes do primeiro acionamento**, configure tensão, corrente, frequência e rotação conforme a placa do spindle e os manuais.
-2. Defina a rotação mínima indicada: rotação baixa pode superaquecer o spindle.
-3. Mantenha a ventilação livre de cavaco.
-4. Confira o sentido de rotação, sem fresa.
-5. Siga o amaciamento indicado pelo fabricante.
+1. **Antes de ligar o spindle**, copie para o inversor tensão, frequência e corrente da plaqueta. Veja a [parte 2](../maquina/2-eletrica.md).
+2. Confira o sentido de rotação, sem fresa.
+3. Confirme a refrigeração: na versão líquida, só ligue com o líquido circulando; na versão a ar, mantenha a ventilação livre.
+4. Configure aceleração suave.
+5. Todo dia, faça o pré-aquecimento sem carga: **50% por 2 min, 75% por 2 min e 100% por 1 min**.
+6. Não passe da rotação máxima da fresa. Para baixas rotações contínuas, consulte a Tecmaf.
+
+Limpe pinça, porca e eixo antes de montar a fresa.
 
 ## Fresas para ACM
 

@@ -1,6 +1,6 @@
 # Etapa 1: Segurança
 
-**Objetivo:** definir as proteções antes de construir, pois várias delas mudam o projeto.
+**Objetivo:** definir as proteções antes de construir, pois várias delas mudam o projeto. Os requisitos legais estão na [parte 4: NR-12](../maquina/4-nr12.md).
 
 ## Riscos principais
 
@@ -20,7 +20,7 @@
 ## Parada de emergência
 
 - Use botão tipo cogumelo, **com trava e contato normalmente fechado (NF)**, ao alcance de quem opera.
-- O botão deve atuar num circuito que remova a energia de movimento e comande a parada da ferramenta. Mandar apenas um sinal ao LinuxCNC não basta: o computador pode travar.
+- O botão deve atuar num circuito que remova a energia de movimento e comande a parada da ferramenta. Mandar apenas um sinal à DDCS não basta: ela não é um componente de segurança.
 - Soltar o botão **não** pode religar a máquina. O rearme deve ser uma ação separada.
 - Cortar a energia não freia o spindle: ele gira por inércia. Espere parar.
 - Verifique se o eixo Z cai ao desligar os motores. Se cair, preveja freio ou contrapeso.

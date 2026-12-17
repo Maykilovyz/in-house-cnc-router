@@ -14,16 +14,18 @@
 | Fuso | Eixo roscado que transforma giro em avanço |
 | G-code | Linguagem de comandos da máquina |
 | Cremalheira | Barra dentada por onde o pinhão anda |
+| DDCS V3.1 | Controladora que lê o G-code do pendrive e comanda a máquina |
 | DXF | Formato de desenho 2D levado do CAD ao CAM |
+| Helicoidal | Dente inclinado, mais suave; o pinhão precisa ter a hélice oposta |
 | Homing | Busca automática do zero da máquina |
 | Inversor (VFD) | Controla a rotação do spindle |
 | Mesa de sacrifício | Superfície descartável sob a peça |
-| Joint | Cada motor controlado; o Y usa dois |
-| LinuxCNC | Programa livre que lê o G-code e comanda a máquina |
+| Intertravamento | Dispositivo que só deixa a máquina operar com a proteção fechada |
 | Malha fechada | Motor com encoder, que informa a posição ao driver |
 | Micropasso | Divisão de um passo do motor em partes menores |
 | NF / NA | Contato normalmente fechado / aberto |
 | Módulo | Tamanho do dente; pinhão e cremalheira precisam ter o mesmo |
+| NPN / PNP | Tipo de saída do sensor; a DDCS V3.1 usa NPN |
 | Patim | Bloco que desliza sobre a guia |
 | Pinhão | Engrenagem que anda na cremalheira |
 | Pinça (collet) | Peça que prende a fresa |

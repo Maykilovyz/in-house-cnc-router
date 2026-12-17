@@ -1,12 +1,11 @@
 # Controle
 
-[`exemplo-portico.ini`](exemplo-portico.ini) traz só os trechos do pórtico com dois motores no Y. **Não é uma configuração completa nem foi testado.** Leia a [etapa 7](../docs/07-controle.md).
+Guarde aqui uma cópia do arquivo `setting` da DDCS V3.1 a cada mudança, como `setting-AAAA-MM-DD`. Veja a [etapa 7](../docs/07-controle.md).
 
-Depois de configurar a máquina, guarde aqui os arquivos `.ini`, `.hal` e `.tbl`, e registre:
-
-| Item | Versão |
+| Dado | Valor |
 |---|---|
-| LinuxCNC | |
-| Firmware da Mesa 7i96S | |
+| Versão da DDCS | V3.1, __ eixos |
+| Firmware | |
+| Pulsos por volta nos drivers | |
 
 [← Voltar ao início](../README.md)

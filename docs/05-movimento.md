@@ -2,7 +2,7 @@
 
 **Objetivo:** instalar guias, cremalheiras, fuso e motores sem pontos duros.
 
-## 1. Guias de 20 mm
+## 1. Guias lineares
 
 O Y usa uma linha de cerca de 6 m em cada lado; o X usa duas guias de cerca de 2 m.
 
@@ -21,18 +21,20 @@ O carro deve correr com a mesma força em todo o curso. Se prender, há desalinh
 3. Desencontre as emendas dos lados esquerdo e direito.
 4. Passe o patim devagar: não pode haver degrau nem batida.
 
-## 2. Cremalheiras de X e Y
+## 2. Cremalheira helicoidal de X e Y
 
-1. Instale a primeira peça paralela à guia.
-2. Na emenda, encaixe um pedaço de cremalheira **invertido sobre a junta** para manter o passo dos dentes.
+1. Confira se pinhão e cremalheira têm hélices opostas e o mesmo módulo.
+2. Instale a primeira peça paralela à guia. Na emenda, use como gabarito um pedaço de cremalheira com a hélice **oposta**, encaixado sobre a junta.
 3. Aperte e siga para a próxima peça.
-4. Monte motor, redutor e pinhão em uma placa ajustável.
+4. Trave o pinhão no sentido do eixo: a hélice o empurra de lado. Monte motor, redutor e pinhão em uma placa ajustável.
 5. Aproxime o pinhão até quase eliminar a folga, sem forçar. Um conjunto com mola pode manter o contato.
 6. Percorra todo o curso e procure pontos apertados, principalmente nas emendas.
 
 > Proteja pinhões e cremalheiras: eles puxam dedos, cabelo e roupa.
 
 ## 3. Esquadro do pórtico
+
+Os dois motores do Y recebem o mesmo comando, e a controladora não corrige o esquadro sozinha. Por isso, os batentes são a referência.
 
 1. Desengate os pinhões do Y e encoste o pórtico em batentes iguais nos dois lados.
 2. Confira o esquadro com as guias.
@@ -68,9 +70,9 @@ Em uma ponte tão larga, um lado adiantado pode travar ou danificar o conjunto. 
 
 - [ ] X e Y percorrerem todo o curso sem prender
 - [ ] Pinhões e emendas passarem sem batida
-- [ ] O Z não descer sozinho, com o freio acionado
+- [ ] O Z não descer sozinho, com a máquina desligada
 - [ ] Os desvios medidos estiverem no diário
 
 ---
 
-[← Etapa 4: Estrutura mecânica](04-estrutura.md) · [Início](../README.md) · [Etapa 6: Eletrônica →](06-eletronica.md)
+[← Etapa 4: Estrutura mecânica](04-estrutura.md) · [Início](../README.md) · [Etapa 6: Elétrica e ligações →](06-eletronica.md)

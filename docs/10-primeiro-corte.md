@@ -4,7 +4,7 @@
 
 ## 1. Teste no ar
 
-1. Carregue [`01-movimento-no-ar.nc`](../gcode/testes/01-movimento-no-ar.nc) e confira o caminho na tela.
+1. Copie os testes para o pendrive. Na DDCS, carregue [`01-movimento-no-ar.nc`](../gcode/testes/01-movimento-no-ar.nc) e confira o caminho na tela.
 2. **Sem fresa e com o spindle desligado**, defina o zero com pelo menos 30 mm livres abaixo e 110 mm livres em X+ e Y+.
 3. Execute com a mão no botão de emergência.
 
@@ -13,7 +13,7 @@
 1. Prenda um MDF de pelo menos 140 × 140 mm e 6 mm de espessura.
 2. Instale a fresa reta de 6 mm.
 3. Defina X0 Y0 a 20 mm do canto inferior esquerdo e Z0 no topo.
-4. Execute [`02-quadrado-100mm.nc`](../gcode/testes/02-quadrado-100mm.nc). O programa pausa para você confirmar a rotação de 16.000 rpm.
+4. Execute [`02-quadrado-100mm.nc`](../gcode/testes/02-quadrado-100mm.nc). O programa espera 10 s para o spindle chegar a 16.000 rpm. Se não chegar, pare.
 
 Meça o lado externo e o interno do sulco:
 
@@ -39,7 +39,7 @@ O esperado é 100 mm. Compare X com Y e as duas diagonais.
 3. **CAM:** use compensação **externa** no contorno e **interna** nos vazios, como o miolo do "A".
 4. Corte primeiro os vazios e depois o contorno.
 5. Adicione **pontes (tabs)** para a letra e o miolo não se soltarem.
-6. Escolha o pós-processador **LinuxCNC, em milímetros** e simule.
+6. Escolha o pós-processador compatível com a DDCS, em milímetros, e simule. Sem um próprio, teste um pós-processador genérico ou de Mach3 e confira o arquivo com os [cuidados de G-code](07-controle.md).
 7. Faça um ensaio com o Z zerado mais alto e o spindle desligado.
 8. Refaça o zero do Z e corte.
 9. Com tudo parado, solte as pontes e remova a rebarba.
@@ -57,11 +57,11 @@ O esperado é 100 mm. Compare X com Y e as duas diagonais.
 |---|---|
 | CAD | FreeCAD, SketchUp, Inkscape |
 | CAM | FreeCAD CAM, Fusion, Vectric |
-| Controle | LinuxCNC |
+| Controle | DDCS V3.1, com o arquivo no pendrive |
 
 ## Se algo der errado
 
-Para pausar, use a pausa do LinuxCNC. **Em perigo, use o botão de emergência.** Depois, refaça a referência e confira o zero.
+Para pausar, use a tecla de pausa da DDCS. **Em perigo, use o botão de emergência.** Depois, refaça a referência e confira o zero.
 
 ## Só avance quando
 

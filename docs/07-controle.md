@@ -1,75 +1,92 @@
-# Etapa 7: Controle com LinuxCNC
+# Etapa 7: Controle com DDCS V3.1
 
-**Objetivo:** mover cada eixo com segurança pelo LinuxCNC e pela placa Mesa 7i96S. Mantenha o spindle desligado e sem fresa.
+**Objetivo:** configurar a controladora e mover cada eixo com segurança. Mantenha o spindle desligado e sem fresa.
 
-> Use a documentação da versão instalada: [LinuxCNC](https://linuxcnc.org/docs/) e [manual da 7i96S](http://www.mesanet.com/pdf/parallel/7i96sman.pdf).
+> Siga o [manual da DDCS V3.1](https://download.robokits.co.in/downloads/rmcs_2410_DDCS_v3.1.pdf) e os nomes que aparecem na tela da sua unidade. Os parâmetros podem mudar com o firmware.
 
-## 1. Instalar
+## 1. Preparar
 
-1. Instale a imagem oficial do LinuxCNC em um computador dedicado.
-2. Rode o teste de latência por bastante tempo, usando o computador normalmente.
-3. Desative suspensão e economia de energia.
-4. Configure a porta Ethernet na mesma rede da placa, conforme o manual, e teste a resposta.
-5. Abra o LinuxCNC em uma **simulação** e aprenda a interface antes de ligar a máquina.
+1. Confira as duas fontes de 24 VCC.
+2. Ligue só a controladora, com os drivers desligados.
+3. Anote a versão do firmware, mostrada na tela principal.
+4. **Salve os parâmetros originais:** copie o arquivo `setting` da pasta do sistema para um pendrive.
 
-## 2. Criar a configuração
+Não atualize o firmware sem necessidade: a atualização pode substituir toda a configuração.
 
-Comece por uma configuração gerada para a 7i96S. Depois, ajuste-a para quatro *joints*: X, dois Y e Z.
+## 2. Ajuste inicial dos eixos
 
-O trecho [`controle/exemplo-portico.ini`](../controle/exemplo-portico.ini) mostra as partes próprias do pórtico. **Ele não é uma configuração completa.**
-
-| Eixo | Escala | Velocidade inicial | Aceleração inicial |
+| Eixo | Passos por mm no exemplo | Velocidade inicial | Aceleração inicial |
 |---|---|---|---|
-| X | 84,883 passos/mm | 16 mm/s | 50 mm/s² |
-| Y, dois lados | 84,883 passos/mm | 16 mm/s | 50 mm/s² |
-| Z | 320 passos/mm | 5 mm/s | 30 mm/s² |
+| X e Y | 80 | 1000 mm/min | 50 mm/s² |
+| Z | 320 | 300 mm/min | 30 mm/s² |
 
-No arquivo, use ponto decimal e velocidades em **mm por segundo**. Os dois lados do Y precisam ter valores idênticos, exceto o sinal da escala, se for preciso inverter um motor.
+Os **80** valem só para cremalheira módulo 1,5 a 19°31′42″, pinhão de 20 dentes, redução 5:1 e 1600 pulsos por volta. Os **320**, só para fuso de 5 mm por volta. Recalcule na [etapa 2](02-projeto.md) com as suas peças.
 
-## 3. Testar o movimento
+Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digitar o valor.
+
+## 3. Entradas
+
+1. Acione cada sensor à mão e veja se a entrada certa muda na tela.
+2. Ajuste o nível de acionamento conforme o sensor NF ou NA.
+3. Ative os limites físicos **antes** de mover os eixos.
+4. Teste a entrada `ESTOP`.
+
+## 4. Testar o movimento
 
 1. **Deixe os pinhões do Y desengatados.** Motores em sentidos opostos torcem o pórtico.
-2. Ligue a máquina e mova cada eixo 1 mm, devagar.
+2. Mova cada eixo 1 mm, devagar.
 3. Confira: X+ direita, Y+ fundo, Z+ para cima.
-4. Se precisar inverter, troque o sinal da escala.
-5. Marque os dois pinhões e confirme que ambos moveriam o pórtico no **mesmo sentido** e na mesma distância.
-6. Desligue, engate os pinhões e confira o esquadro.
+4. Marque os dois pinhões do Y e confirme que giram a mesma quantidade e moveriam o pórtico no **mesmo sentido**.
+5. Se só um lado estiver invertido, corrija **no driver daquele lado**. Inverter na controladora mudaria os dois.
+6. Desligue, alinhe o pórtico nos batentes e engate os pinhões.
 
-## 4. Emergência e alarmes
+## 5. Emergência e alarmes
 
-1. Acione cada sensor à mão e observe a entrada na tela.
-2. Acione cada botão de emergência: a energia dos motores deve cair, o freio do Z deve travar e o LinuxCNC deve sair do estado ligado.
-3. Simule o alarme de cada driver, um por vez. **Todos os eixos devem parar.**
+1. Acione cada botão: a energia de movimento deve cair, o Z deve ficar travado e a DDCS deve indicar a parada.
+2. Solte o botão: nada pode se mover ou religar sozinho.
+3. Simule o alarme de cada driver. **Os dois lados do Y devem parar.**
 
-## 5. Referência da máquina
+## 6. Referência da máquina
 
-1. Teste cada sensor antes de procurar a referência.
-2. Faça o Z subir **primeiro**.
-3. Referencie os dois lados do Y juntos. Um valor **negativo e igual** em `HOME_SEQUENCE` sincroniza o movimento final.
-4. Meça o esquadro e corrija a diferença entre os lados com `HOME_OFFSET`.
-5. Repita várias vezes e compare a posição.
-6. Configure os limites por software.
+1. Referencie o Z **primeiro**, para cima.
+2. Depois, X e Y, em baixa velocidade.
+3. Repita várias vezes e compare a posição.
+4. Configure os limites por software, dentro dos limites físicos.
 
-## 6. Aumentar a velocidade
+O homing do Y usa um sensor e move os dois lados juntos. Ele **não corrige o esquadro**: confira os batentes regularmente.
 
-Altere uma variável por vez. Observe o erro de posição dos drivers e teste ida e volta com o relógio comparador. Suba devagar até a meta de 10.000 mm/min (cerca de 167 mm/s) em X e Y.
+## 7. Spindle
 
-## 7. Integrar o spindle
+1. Parametrize o inversor pela plaqueta ([etapa 9](09-spindle-e-fresas.md)).
+2. Ligue `M3`, `VSO` e `COM-` conforme a [parte 2](../maquina/2-eletrica.md).
+3. Ajuste a rotação máxima na DDCS, igual à do inversor.
+4. Compare a rotação pedida com a do inversor em três pontos, sem fresa.
+5. Confira o parâmetro `#220`: em `1`, o spindle pode ligar ao iniciar o programa **mesmo sem comando no G-code**.
 
-1. Configure antes o inversor ([etapa 9](09-spindle-e-fresas.md)).
-2. Ligue o comando e a saída analógica da placa conforme os dois manuais.
-3. Teste `M3`, `M5` e a rotação **sem fresa**.
-4. Teste a emergência com o spindle girando sem fresa.
+## 8. Cuidados com o G-code da DDCS
+
+| Comando | Atenção |
+|---|---|
+| `G4 P` | O tempo é em **milissegundos**: `G4 P10000` são 10 s |
+| `M0` | Pode subir o Z e mexer no spindle, conforme os parâmetros |
+| `G41`, `G42`, `G43` | Compensação **não funciona**, segundo o manual; faça no CAM |
+| `G53` | Com defeito, segundo o manual; o equivalente é `G153` |
+
+Se a roda do manípulo continuar movendo a máquina depois de parar, veja o parâmetro `#448`: o valor `1` faz o eixo parar junto.
+
+## 9. Aumentar a velocidade
+
+Altere uma variável por vez. Observe os alarmes dos drivers e teste ida e volta com o relógio comparador.
 
 ## Só avance quando
 
 - [ ] Os eixos andarem no sentido certo
 - [ ] Os dois lados do Y andarem juntos
-- [ ] O alarme de um driver parar todos os eixos
+- [ ] O alarme de um driver parar os dois lados
 - [ ] A referência repetir a posição
 - [ ] Emergência, freio e limites funcionarem
-- [ ] Os arquivos estiverem salvos em [`controle/`](../controle/README.md)
+- [ ] O arquivo `setting` estiver salvo em [`controle/`](../controle/README.md)
 
 ---
 
-[← Etapa 6: Eletrônica](06-eletronica.md) · [Início](../README.md) · [Etapa 8: Calibração →](08-calibracao.md)
+[← Etapa 6: Elétrica e ligações](06-eletronica.md) · [Início](../README.md) · [Etapa 8: Calibração →](08-calibracao.md)

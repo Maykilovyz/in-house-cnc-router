@@ -15,10 +15,9 @@
 ```mermaid
 flowchart LR
     A["CAD<br/>desenho"] --> B["CAM<br/>caminho da fresa"]
-    B --> C["G-code<br/>arquivo"]
-    C --> D["LinuxCNC<br/>lê e executa"]
-    D --> E["Placa Mesa<br/>gera pulsos"]
-    E --> F["Drivers<br/>energia"]
+    B --> C["G-code<br/>no pendrive"]
+    C --> D["DDCS V3.1<br/>lê e gera pulsos"]
+    D --> F["Drivers<br/>energia"]
     F --> G["Motores<br/>movimento"]
 ```
 
@@ -28,8 +27,10 @@ flowchart LR
 |---|---|---|
 | Estrutura | Resistir às forças sem flexionar | Base, pórtico, mesa |
 | Movimento | Guiar e deslocar os eixos | Guias, cremalheiras, fuso, motores |
-| Controle | Transformar comandos em movimento | LinuxCNC, placa Mesa, drivers, fonte |
+| Controle | Transformar comandos em movimento | DDCS V3.1, drivers, sensores |
 | Corte | Remover o material | Spindle, inversor, fresas |
+
+Na prática, dividimos a construção em mecânica, elétrica, mecatrônica e NR-12. Veja [as quatro partes](../maquina/README.md).
 
 ## Os eixos neste projeto
 

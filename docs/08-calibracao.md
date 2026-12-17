@@ -12,7 +12,7 @@
 novo valor = valor atual × distância comandada ÷ distância medida
 ```
 
-Exemplo em X ou Y: 84,883 × 1000 ÷ 999 = **84,968**. Se o erro passar de 1%, procure antes erro de micropasso, relação do redutor, módulo ou pinhão solto.
+Exemplo em X ou Y: 80 × 1000 ÷ 999 = **80,080**. Se o erro passar de 1%, procure antes erro de micropasso, relação do redutor, módulo, ângulo da hélice ou pinhão solto. **Erro perto de 6%** indica conta de cremalheira reta em vez de helicoidal.
 
 Só altere se o erro for maior que a incerteza do seu instrumento.
 
@@ -22,7 +22,7 @@ Só altere se o erro for maior que a incerteza do seu instrumento.
 2. Avance 1 mm no sentido da ponta e zere.
 3. Avance mais 1 mm, volte 1 mm e leia a diferença.
 
-Essa diferença é a folga. Em X e Y, verifique o encaixe do pinhão, o redutor e os apertos; em Z, a castanha e os mancais. O LinuxCNC pode compensar parte dela, mas corrija a mecânica primeiro.
+Essa diferença é a folga. Em X e Y, verifique o encaixe do pinhão, o redutor e os apertos; em Z, a castanha e os mancais. A DDCS tem parâmetros para compensar parte dela, mas corrija a mecânica primeiro.
 
 Meça a folga no começo, no meio e no fim do Y, e perto das emendas.
 
@@ -61,4 +61,4 @@ Faça isso **depois do primeiro corte de teste** da etapa 10, com fresa de facea
 
 ---
 
-[← Etapa 7: Controle com LinuxCNC](07-controle.md) · [Início](../README.md) · [Etapa 9: Spindle e fresas →](09-spindle-e-fresas.md)
+[← Etapa 7: Controle com DDCS V3.1](07-controle.md) · [Início](../README.md) · [Etapa 9: Spindle e fresas →](09-spindle-e-fresas.md)

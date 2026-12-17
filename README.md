@@ -4,7 +4,16 @@ Documentação da construção, do zero, de uma CNC para cortar chapas de ACM (a
 
 O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são próprios desta máquina. Veja os [créditos](#créditos).
 
-> **Status:** 🔧 em produção. Os materiais já foram adquiridos. As especificações abaixo são uma **proposta provisória** e serão trocadas pelas peças reais conforme a construção avança. O que for decidido e montado de verdade fica registrado no [diário de construção](diario/README.md).
+> **Status:** 🔧 em produção. Os materiais já foram adquiridos. Os principais componentes já foram informados; **modelos e medidas ainda estão sendo confirmados**. Os valores calculados são provisórios. O que for decidido e montado de verdade fica registrado no [diário de construção](diario/README.md).
+
+## As quatro partes da máquina
+
+| Parte | Conteúdo |
+|---|---|
+| ⚙️ [1. Mecânica](maquina/1-mecanica.md) | Estrutura, guias lineares, patins, cremalheira helicoidal com pinhão e fusos |
+| ⚡ [2. Elétrica](maquina/2-eletrica.md) | Quadro elétrico, inversor de frequência e spindle Tecmaf de 3 CV |
+| 🤖 [3. Mecatrônica](maquina/3-mecatronica.md) | Motores de passo com encoder, drivers digitais, sensores e DDCS V3.1 |
+| 🛡️ [4. Adequação à NR-12](maquina/4-nr12.md) | Requisitos de segurança, item por item |
 
 ## O caminho
 
@@ -30,8 +39,8 @@ flowchart TD
 |---|---|---|
 | 4 | [Estrutura mecânica](docs/04-estrutura.md) | Base, pórtico e eixo Z no esquadro |
 | 5 | [Sistema de movimento](docs/05-movimento.md) | Eixos deslizando livres à mão |
-| 6 | [Eletrônica](docs/06-eletronica.md) | Painel ligado e testado por partes |
-| 7 | [Controle com LinuxCNC](docs/07-controle.md) | Máquina obedecendo ao computador |
+| 6 | [Elétrica e ligações](docs/06-eletronica.md) | Painel ligado e testado por partes |
+| 7 | [Controle com DDCS V3.1](docs/07-controle.md) | Máquina obedecendo à controladora |
 
 ### 🟠 Operação: calibrar e cortar
 
@@ -59,14 +68,16 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 | Material | Chapas de ACM |
 | Tipo | Pórtico móvel, mesa fixa |
 | Estrutura | Tubos de aço carbono |
-| Guias | Trilhos perfilados de 20 mm |
-| X e Y | Cremalheira módulo 1,5 com redução 5:1 |
-| Z | Fuso de esferas 1605 |
-| Motores | 4 de passo em malha fechada, 4 N·m, um deles com freio para o Z |
-| Controle | LinuxCNC com placa Mesa 7i96S, por Ethernet |
-| Ferramenta | Spindle de 2,2 kW, refrigerado a ar, com inversor |
+| Guias | Guias lineares com patins |
+| X e Y | Cremalheira helicoidal com pinhão |
+| Z | Fuso |
+| Motores | De passo com encoder: 1 no X, 2 no Y e 1 no Z |
+| Drivers | Digitais, para motor de passo com encoder |
+| Sensores | Fim de curso indutivos e capacitivos |
+| Controle | DDCS V3.1 |
+| Ferramenta | Spindle Tecmaf de 3 CV com inversor de frequência |
 
-Os motivos e as alternativas estão na [etapa 2](docs/02-projeto.md).
+Os cálculos estão na [etapa 2](docs/02-projeto.md).
 
 ## Progresso da construção
 
@@ -76,22 +87,24 @@ Os motivos e as alternativas estão na [etapa 2](docs/02-projeto.md).
 - [x] 3. Materiais comprados
 - [ ] 4. Estrutura montada
 - [ ] 5. Movimento instalado
-- [ ] 6. Eletrônica ligada
-- [ ] 7. LinuxCNC configurado
+- [ ] 6. Quadro e ligações prontos
+- [ ] 7. DDCS configurada
 - [ ] 8. Máquina calibrada
 - [ ] 9. Spindle pronto
 - [ ] 10. Primeiro corte feito
 - [ ] 11. Rotina de manutenção em uso
 - [ ] 12. Primeira melhoria avançada
+- [ ] Adequação à NR-12 concluída
 
 ## Organização do repositório
 
 | Pasta | Conteúdo |
 |---|---|
+| [`maquina/`](maquina/README.md) | As quatro partes: o que a máquina tem |
 | [`docs/`](docs/00-fundamentos.md) | Guias passo a passo |
 | [`diario/`](diario/README.md) | Registro do que foi feito, com fotos e erros |
 | [`hardware/`](hardware/README.md) | Lista de materiais, CAD e esquemas elétricos |
-| [`controle/`](controle/README.md) | Configurações do LinuxCNC |
+| [`controle/`](controle/README.md) | Parâmetros da DDCS |
 | [`gcode/`](gcode/README.md) | Programas de teste |
 | [`imagens/`](imagens/README.md) | Fotos e figuras |
 

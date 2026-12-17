@@ -8,7 +8,7 @@
 |---|---|
 | Troca de fresa demorada | Sonda de Z e sensor de ferramenta |
 | Vibração e acabamento ruim | Reforço do pórtico e do Z |
-| Folga na cremalheira | Pinhão com mola, redutor de menor folga, dentes helicoidais |
+| Folga na cremalheira | Pinhão com mola, redutor de menor folga |
 | Motores limitam a produção | Servomotores |
 | Pó em todo lugar | Dust shoe e enclausuramento |
 | Peças longas ou cilíndricas | Quarto eixo |
@@ -17,7 +17,7 @@
 
 ### Nível 1: produtividade
 
-- **Sonda de Z:** encontra o topo da peça com `G38.2`. A lista de entradas já reserva uma para ela. Desconte a espessura da placa e teste o contato antes de cada uso.
+- **Sonda de Z:** encontra o topo da peça usando a entrada `PROBE` e a função de sonda da DDCS. Desconte a espessura da placa e teste o contato antes de cada uso.
 - **Dust shoe:** escova e aspiração em volta da fresa. Cuide da eletricidade estática na mangueira.
 - **Mesa com fixações:** insertos, trilhos em T ou vácuo. Em uma mesa de 6 m, divida o vácuo em zonas.
 
@@ -30,7 +30,8 @@
 ### Nível 3: controle
 
 - Mapa de altura da mesa, para manter a profundidade do vinco
-- Botoeira sem fio para ajustar o zero longe do computador, sem substituir a emergência
+- Manípulo (MPG) para ajustar o zero perto da peça, sem substituir a emergência
+- Controladora com eixo duplo, para alinhar o pórtico pelo homing
 - Contador de horas do spindle e das fresas
 
 ### Nível 4: produção
@@ -53,7 +54,7 @@ Nunca misture cavaco de alumínio e pó de madeira no mesmo aspirador: há risco
 
 ### Nível 6: quarto eixo e automação
 
-Eixo rotativo exige mais uma saída: a placa Mesa 7i96S ainda terá uma livre. A troca automática de ferramentas exige outro spindle, ar comprimido e sensores próprios.
+Eixo rotativo usa a saída A, se a sua DDCS for de 4 eixos. A troca automática de ferramentas exige outro spindle, ar comprimido e sensores próprios.
 
 ## Como registrar uma melhoria
 

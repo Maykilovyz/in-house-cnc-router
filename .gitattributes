@@ -1,0 +1,2 @@
+# Arquivos .nc são G-code, não nesC
+*.nc linguist-language=G-code linguist-detectable

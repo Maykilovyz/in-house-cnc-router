@@ -18,9 +18,9 @@ Não atualize o firmware sem necessidade: a atualização pode substituir toda a
 | Eixo | Passos por mm no exemplo | Velocidade inicial | Aceleração inicial |
 |---|---|---|---|
 | X e Y | **33,333** | 1000 mm/min | 50 mm/s² |
-| Z, com redutor 4:1 | **1280** | 300 mm/min | 30 mm/s² |
+| Z, com redutor 10:1 | **4000** | 200 mm/min | 30 mm/s² |
 
-X e Y: pinhão de 24 dentes (120 mm por volta) e driver em **4000** pulsos por volta. Z: fuso 1605 (5 mm por volta), redutor **4:1** e driver em **1600**; com outra relação, multiplique 320 por ela. Não passe de 750 mm/min no Z. Se mudar as chaves do driver, recalcule na [etapa 2](02-projeto.md).
+X e Y: pinhão de 24 dentes (120 mm por volta) e driver em **4000** pulsos por volta. Z: fuso 1605 (5 mm por volta), redutor **10:1** e driver em **2000**; com outra relação, multiplique 400 por ela. Não passe de **300 mm/min** no Z, nem no movimento rápido nem no Aspire. Se mudar as chaves do driver, recalcule na [etapa 2](02-projeto.md).
 
 Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digitar o valor.
 

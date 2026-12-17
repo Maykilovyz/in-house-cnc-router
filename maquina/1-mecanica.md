@@ -75,7 +75,7 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | [Fuso de esferas 1605, 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399) | Subir e descer o spindle | ✅ |
 | Castanha e suporte | Ligar o fuso ao carro; vêm no conjunto | ✅ |
 | Mancais BK12 (fixo) e BF12 (apoio) | Segurar o fuso; vêm no conjunto | ✅ |
-| Redutor planetário NEMA 23 | Entre o motor e o fuso; 4:1 recomendado | 🔎 relação |
+| Redutor planetário NEMA 23 | Entre o motor e o fuso; **10:1** | ⚠️ [cuidados com a força](../docs/02-projeto.md#5-eixo-z-fuso) |
 | Acoplamento | Unir a saída do redutor à ponta de 10 mm do fuso | ➕ medir o eixo do redutor |
 | Suporte do motor NEMA 23 | Alinhar o conjunto com o BK12 | ➕ |
 

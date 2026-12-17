@@ -15,26 +15,26 @@ flowchart LR
 
 ## Componentes
 
-### Motores de passo com encoder
+### Motores de passo
 
 | Eixo | Quantidade | Situação |
 |---|---|---|
 | X | 1 de **12 N·m** | ✅ |
 | Y | 2 de **12 N·m**, um de cada lado | ✅ |
-| Z | 1 NEMA 23 de **1,5 N·m** com redutor planetário | 🔎 relação, corrente e encoder · ⚠️ sem freio definido |
+| Z | 1 NEMA 23 de **2,0 N·m**, sem encoder, com redutor planetário 10:1 | ✅ · 🔎 corrente na etiqueta · ⚠️ sem freio definido |
 
-| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: NEMA 23 |
+| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: [NEMA 23 de 4 fios](https://www.mercadolivre.com.br/motor-de-passo-nema-23-20kgfcm-4-fios/p/MLB2104029118) |
 |---|---|---|
-| Torque | **12 N·m, ou 120 kgf·cm** | **1,5 N·m, ou 15 kgf·cm** |
-| Corrente | 6 A | 🔎 |
-| Encoder | Sim | 🔎 |
-| Redutor | Nenhum | Planetário, 🔎 relação |
+| Torque | **12 N·m, ou 120 kgf·cm** | **2,0 N·m, ou 20 kgf·cm** |
+| Corrente | 6 A | Cerca de 3 A em um motor equivalente; 🔎 confirmar na etiqueta |
+| Encoder | Sim | **Não** |
+| Redutor | Nenhum | Planetário, **10:1** |
 
 O motor 34080, de 8 N·m, fica de **reserva**. Não o use no Y: os dois lados precisam ser iguais.
 
 > ⚠️ **O Z ainda pode descer sem energia.** Redutor planetário não é freio. [Veja a sugestão](../docs/02-projeto.md#5-eixo-z-fuso).
 
-O encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme.
+No X e no Y, o encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme. **No Z, sem encoder, uma perda de passos não é percebida.**
 
 ### Drivers digitais para motor com encoder
 
@@ -75,16 +75,53 @@ Ajuste com o driver **desligado**:
 
 #### Driver do Z
 
-> ⚠️ **Não ligue o NEMA 23 no HSS86.** Esse driver foi feito para motores NEMA 34 de 4, 8 ou 12 N·m. A corrente pode queimar o motor menor.
+O driver é o **Applied Motion STR8** (5000-158). Ele **serve** para este motor:
 
-| Motor do Z | Driver indicado | Tensão |
+| Item | STR8 | Situação |
 |---|---|---|
-| Sem encoder, até 3 A | [Tecmaf TMA-DMPE-542](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/driver-motor-de-passo/driver-para-motor-de-passo-4-2) | 18 a 50 VCC |
-| Com encoder | O do mesmo kit do motor | Conforme a etiqueta |
+| Alimentação | 24 a 75 VCC | ✅ a fonte de 48 V serve, com folga |
+| Sinais | 5 a 24 V, diferencial | ✅ liga direto na DDCS |
+| Corrente na posição `7` | 3,36 A de pico, para motor de 2,8 A | ✅ próxima de um motor de 3 A |
+| Encoder | Não lê | ⚠️ não percebe perda de passos |
 
-**Cuidado com os 48 V:** a fonte varia ± 5% e pode chegar a 50,4 V, acima dos 50 V desse driver. Meça a saída e, se a fonte tiver ajuste, deixe em 48 V ou um pouco menos.
+O seletor guarda ajustes de motores da própria marca. A posição `7` combina com o seu motor na **corrente**, mas não no torque nem na inércia, como o manual pede. Por isso, trate-a como ponto de partida e teste.
 
-Ajuste o driver do Z para a corrente da etiqueta do motor e para **1600 pulsos por volta**.
+> ⚠️ **Antes de ligar, leia a corrente na etiqueta do motor.** Abaixo de 2,5 A por fase, não use a posição `7` sem refazer a conta. As posições `3` a `6`, `8`, `9` e `A` a `F` passam mais corrente que a `7`: não use.
+
+Ajuste com o driver **desligado**:
+
+| Chave | Posição | Resultado |
+|---|---|---|
+| `MOTOR` (seletor) | **7** | 3,36 A de pico no máximo |
+| `SW1` e `SW2` | **on, on** | Corrente em 70%, cerca de 2,4 A de pico |
+| `SW3` | **off** | Carga leve para o motor |
+| `SW4` | **off** | 90% da corrente com o Z parado, indicado para carga vertical |
+| `SW5`, `SW6`, `SW7` | **on, on, off** | **2000** pulsos por volta |
+| `SW8` | **off** | Autoteste desligado |
+
+Com o redutor de 10:1, isso dá **4000 passos por mm**. Se a DDCS não aceitar esse número, use 400 pulsos suaves (`SW5` off, `SW6` off, `SW7` on), que dão 800 passos por mm.
+
+**Ligação**
+
+| STR8 | Ligar em |
+|---|---|
+| `V+` e `V-` | Fonte de 48 V, com fusível de 6,25 A no `V+` |
+| `A+`, `A-`, `B+`, `B-` | As duas bobinas do motor. Com o motor solto, os dois fios da mesma bobina dão continuidade |
+| `STEP+`, `STEP-` | `ZP+`, `ZP-` da DDCS |
+| `DIR+`, `DIR-` | `ZD+`, `ZD-` da DDCS |
+| `EN+`, `EN-` | Deixe sem ligar: acionar esta entrada **desliga** o motor |
+| `FAULT+`, `FAULT-` | Relé de interface do alarme: até 30 VCC e 80 mA, com diodo na bobina |
+
+- A saída `FAULT` **fecha** quando há defeito. Um fio solto não é percebido, então teste esse alarme.
+- Ela avisa tensão errada, excesso de corrente e bobina aberta, **não** perda de passos.
+- Primeiro teste: motor **fora do fuso** e `SW8` em on. Ele deve girar duas voltas para cada lado. Depois, volte `SW8` para off.
+- Se vibrar, perder passos ou passar de 80 °C na carcaça, pare e revise o ajuste.
+
+Fonte: [manual do STR4 e STR8](https://assets.omega.com/manuals/MSTR4_8_SERIES.pdf) e etiqueta do driver.
+
+**Outra opção:** [Tecmaf TMA-DMPE-542](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/driver-motor-de-passo/driver-para-motor-de-passo-4-2), com corrente ajustável de 1 a 3 A. Ele aceita no máximo 50 V, e a fonte de 48 V pode chegar a 50,4 V: meça antes.
+
+> ⚠️ **Não ligue o NEMA 23 no HSS86.** Esse driver é para motores NEMA 34 com encoder.
 
 ### Sensores de fim de curso
 
@@ -171,11 +208,12 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 
 - [x] Versão da DDCS: 4 eixos
 - [x] Etiquetas do motor e do driver
-- [x] Motores: 34120 no X e no Y; NEMA 23 com redutor no Z
+- [x] Motores: 34120 no X e no Y; NEMA 23 de 2,0 N·m com redutor 10:1 no Z
+- [x] Driver do Z: Applied Motion STR8
 - [x] Decisão: trocar os sensores por NPN NF
 - [ ] Modelo dos sensores novos
-- [ ] Motor do Z: relação do redutor, corrente, encoder e eixo duplo
-- [ ] Driver e freio do Z
+- [ ] Motor do Z: corrente na etiqueta e se tem eixo atrás
+- [ ] Freio do Z
 - [ ] Versão do firmware
 
 ## Como montar

@@ -176,30 +176,38 @@ Monte e meça sem redutor. Se o erro passar de 0,2 mm, o primeiro reforço é um
 
 ## 5. Eixo Z: fuso
 
-**Decisão:** motor **NEMA 23 de 15 kgf·cm (1,5 N·m) com redutor planetário**. Falta informar a relação do redutor; os números abaixo mostram as opções.
+**Decisão:** motor **NEMA 23 de 20 kgf·cm (2,0 N·m), de 4 fios, com redutor planetário 10:1** e driver **Applied Motion STR8**.
 
 ```
 passos/mm = pulsos por volta × redução ÷ 5
-com redutor 4:1: 1600 × 4 ÷ 5 = 1280
+com redutor 10:1: 2000 × 10 ÷ 5 = 4000
 ```
 
-| | Sem redutor | **4:1** | 10:1 |
+| Com o STR8 em 2000 pulsos | Sem redutor | 4:1 | **10:1** |
 |---|---|---|---|
-| Passos por mm, com 1600 pulsos | 320 | **1280** | 3200 |
-| Velocidade com o motor a 600 rpm | 3.000 mm/min | **750 mm/min** | 300 mm/min |
-| Força máxima no fuso | 1.700 N | **6.600 N** | 16.500 N |
+| Passos por mm | 400 | 1600 | **4000** |
+| Velocidade com o motor a 600 rpm | 3.000 mm/min | 750 mm/min | **300 mm/min** |
+| Força máxima no fuso, corrente em 100% | 2.100 N | 8.200 N | **20.500 N** |
+| Força máxima no fuso, corrente em 70% | 1.500 N | 5.700 N | **14.300 N** |
+
+As forças são estimativas, com o motor parado ou bem lento.
 
 Peça desta máquina: [fuso de esferas 1605 de 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399), com curso estimado de 160 mm. A conta do curso está na [parte 1](../maquina/1-mecanica.md#curso-real-do-z).
 
-### Qual relação usar
+### ⚠️ Cuidados com o redutor de 10:1
 
-- **4:1 é o limite recomendado.** A carga dinâmica de um fuso equivalente é de 7.600 N. Com 10:1, uma batida passaria desse valor, e o Z ficaria lento.
-- **O motor também funcionaria sem redutor:** para subir 20 kg são cerca de 200 N, e ele entrega perto de 850 N com metade do torque.
-- Referência: [redutor Tecmaf NEMA 23 de 4:1](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/redutor-planetario/redutor-planetario-nema-23-reducao-41-de-alta-precisao), folga de até 10 minutos de arco (0,002 mm neste fuso) e 1,4 kg.
+Funciona, mas tem dois custos:
+
+1. **Força demais.** A carga dinâmica de um fuso equivalente é de 7.600 N. Mesmo com a corrente em 70%, uma batida pode chegar a quase o dobro disso e danificar fuso, mancal ou acoplamento.
+2. **Z lento.** A 300 mm/min, subir 10 mm leva cerca de 2 s. Com muitos vincos, isso pesa no tempo de corte.
+
+Se mantiver 10:1: corrente em **70%**, velocidade de até 300 mm/min, aceleração baixa e os dois limites do Z testados antes do primeiro corte.
+
+**Recomendação:** se puder trocar, use **4:1** com a corrente em 70%. A força fica abaixo do limite do fuso e o Z anda 2,5 vezes mais rápido. Referência: [redutor Tecmaf NEMA 23 de 4:1](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/redutor-planetario/redutor-planetario-nema-23-reducao-41-de-alta-precisao). Sem redutor também atende: subir 20 kg pede cerca de 200 N.
 
 ### ⚠️ Redutor planetário não é freio
 
-Ele **pode girar ao contrário**. Com 4:1, o peso precisa vencer só cerca de 0,04 N·m no motor. O atrito talvez segure, mas a trepidação, o desgaste e a graxa mudam isso.
+Ele **pode girar ao contrário**. Com 10:1, um peso de 20 kg chega ao motor como cerca de 0,016 N·m. O atrito provavelmente segura, mas a trepidação, o desgaste e a graxa mudam isso.
 
 **O Z continua precisando de freio.** Sugestão para este conjunto:
 
@@ -215,7 +223,7 @@ Enquanto não houver freio, **ninguém põe a mão sob o Z sem um calço**, mesm
 
 ### Com ou sem encoder?
 
-Sem encoder, se o Z perder passos, a máquina **não percebe** e continua cortando na profundidade errada. No vinco, sobram só 0,8 mm de material. Prefira um motor com encoder, como o [Tecmaf de 3 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-3-0-nm-easy-servo-driver-17) com o driver [HSS60](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/driver-para-easy-servo-5-0-amp). Com ele, confirme se o redutor serve: esse motor é NEMA 24.
+**O conjunto escolhido não tem encoder:** o motor tem 4 fios e o STR8 não lê encoder. Se o Z perder passos, a máquina **não percebe** e continua cortando na profundidade errada. No vinco, sobram só 0,8 mm de material. Por isso, refaça o zero do Z no começo de cada chapa e confira a profundidade do vinco. Se isso virar problema, a troca é por um motor com encoder, como o [Tecmaf de 3 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-3-0-nm-easy-servo-driver-17) com o driver [HSS60](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/driver-para-easy-servo-5-0-amp). Com ele, confirme se o redutor serve: esse motor é NEMA 24.
 
 Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia. Fuso trapezoidal de avanço pequeno costuma segurar, mas tem mais folga. Teste o seu.
 
@@ -225,7 +233,7 @@ Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio qu
 |---|---|---|
 | Transmissão X e Y | Cremalheira helicoidal módulo 1,5 e pinhão de 24 dentes | Esforço lateral no pinhão; conta própria de passo |
 | Transmissão Z | Fuso de esferas 1605 de 300 mm | Precisa de freio; curso estimado de 160 mm |
-| Motores | De passo com encoder, X e Y: NEMA 34 de 12 N·m, sem redutor. Z: NEMA 23 de 1,5 N·m, com redutor | Driver com saída de alarme |
+| Motores | X e Y: NEMA 34 de 12 N·m com encoder, sem redutor. Z: NEMA 23 de 2,0 N·m, sem encoder, com redutor 10:1 | X e Y: HSS86. Z: STR8. Todos com saída de alarme |
 | Controle | DDCS V3.1 | Trabalha sem computador; os dois motores do Y dividem a mesma saída |
 | Spindle | Tecmaf 3 CV, 18.000 rpm, 300 Hz, 7,9 A em 220 V | Inversor mantido; medir a corrente em corte |
 | Inversor | WEG CFW500 de 7,3 A | Mantido após teste; não passar de 7,3 A |

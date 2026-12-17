@@ -12,7 +12,7 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 |---|---|
 | ⚙️ [1. Mecânica](maquina/1-mecanica.md) | Estrutura, guias lineares, patins, cremalheira helicoidal com pinhão e fusos |
 | ⚡ [2. Elétrica](maquina/2-eletrica.md) | Quadro elétrico, inversor de frequência e spindle Tecmaf de 3 CV |
-| 🤖 [3. Mecatrônica](maquina/3-mecatronica.md) | Motores de passo com encoder, drivers digitais, sensores e DDCS V3.1 |
+| 🤖 [3. Mecatrônica](maquina/3-mecatronica.md) | Motores de passo, drivers digitais, sensores e DDCS V3.1 |
 | 🛡️ [4. Adequação à NR-12](maquina/4-nr12.md) | Requisitos de segurança, item por item |
 
 ## ⚠️ Pendências antes de montar e ligar
@@ -21,7 +21,8 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 |---|---|
 | O cabo de emergência **não substitui** grade ou cortina de luz | Definir com o engenheiro: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
 | O Z pode descer sem energia | Redutor não é freio; sugestão na [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
-| O NEMA 23 do Z **não pode** usar o driver HSS86 | Comprar driver próprio: [parte 3](maquina/3-mecatronica.md#driver-do-z) |
+| O redutor de 10:1 dá ao Z força acima do limite do fuso | Corrente em 70% e limites testados, ou trocar por 4:1: [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
+| O Z não tem encoder | Conferir a profundidade a cada chapa: [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
 | O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
 | O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
 | O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
@@ -84,8 +85,8 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 | Guias | HGR20, com patins de aba HGW-20CC |
 | X e Y | Cremalheira helicoidal módulo 1,5 Q8 e pinhão de 24 dentes (120 mm por volta) |
 | Z | Fuso de esferas 1605 de 300 mm, com mancais BK12 e BF12 |
-| Motores | X (1) e Y (2): NEMA 34 de 12 N·m com encoder, sem redutor. Z (1): NEMA 23 de 1,5 N·m com redutor planetário |
-| Drivers | 3 Tecmaf TMA.DES.HSS86 no X e no Y; o do Z a definir |
+| Motores | X (1) e Y (2): NEMA 34 de 12 N·m com encoder, sem redutor. Z (1): NEMA 23 de 2,0 N·m, sem encoder, com redutor 10:1 |
+| Drivers | 3 Tecmaf TMA.DES.HSS86 no X e no Y; 1 Applied Motion STR8 no Z |
 | Fonte dos drivers | 48 VCC, 25 A |
 | Sensores | 6 indutivos NPN NF, dois por eixo |
 | Controle | DDCS V3.1 de 4 eixos; arquivos do Aspire 12 |

@@ -46,10 +46,10 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 | `ZP+`, `ZP-`, `ZD+`, `ZD-` | Passo e direção do driver Z |
 | Saídas do eixo A | Livres |
 
-1. Coloque a chave da fonte em **220 V** antes de energizar. Os HSS86 do X e do Y aceitam os 48 VCC dela. **O driver do Z é outro:** confira a tensão máxima na etiqueta.
+1. Coloque a chave da fonte em **220 V** antes de energizar. Os HSS86 do X e do Y aceitam os 48 VCC dela. O STR8 do Z aceita até 75 VCC e usa a mesma fonte, com fusível de 6,25 A.
 2. Os sinais do driver aceitam de 5 a 24 V: ligue direto nos 5 V da DDCS.
 3. Use pares trançados e blindados.
-4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 4000 pulsos; Z no [driver próprio](../maquina/3-mecatronica.md#driver-do-z), com 1600 pulsos.
+4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 4000 pulsos; Z no [STR8](../maquina/3-mecatronica.md#driver-do-z), com o seletor em `7` e 2000 pulsos.
 5. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
 6. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
 7. Ligue o freio do Z conforme a seção abaixo.

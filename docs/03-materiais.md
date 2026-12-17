@@ -42,7 +42,8 @@ A fonte de 25 A atende.
 ## O que falta comprar
 
 - [ ] 1 barra de 2 m da mesma cremalheira, para o X
-- [ ] 1 barra de metalon galvanizado 100 × 100 × 3 mm
+- [ ] Metalon galvanizado 100 × 100 × 3 mm: 2 barras para o [desenho atual](../hardware/cad/base-e-portico.md#quantidade-de-metalon) ou 3 com as correções
+- [ ] Tubo para os apoios da mesa: 3 barras, a confirmar com o engenheiro
 - [ ] 6 sensores indutivos NPN NF
 - [ ] Motor do Z com freio: [Kalatec KTC-HT23-401-BRAKE](https://www.kalatec.com.br/motor-de-passo-nema-23-com-freio/)
 - [ ] Para o Z: fusível de 6,25 A, 2 relés de 24 V e 1 temporizador de 1 s

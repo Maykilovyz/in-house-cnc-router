@@ -1,7 +1,8 @@
 Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situação
-1. Mecânica,Estrutura da base,"Metalon galvanizado 100 x 100 x 3 mm, barra de 6 m; base e pórtico; há 6, falta 1",7,barra,,,Comprado; falta parte
+1. Mecânica,Estrutura da base,"Metalon galvanizado 100 x 100 x 3 mm, barra de 6 m; base e pórtico; há 6, faltam 2 pelo desenho v01 ou 3 com as correções",9,barra,,,Comprado; falta parte
+1. Mecânica,Apoios da mesa,"Tubo de 100 x 50 mm em pé, um a cada 0,5 m; confirmar com o engenheiro",3,barra,,,A confirmar
 1. Mecânica,Barra chata de reforço,"8 a 10 mm de espessura, sob guias e cremalheiras do Y",12,m,,,A confirmar
-1. Mecânica,Pórtico: laterais e travessa,Mesmo metalon da base; travessa com 2 tubos sobrepostos,1,conjunto,,,Incluído na estrutura
+1. Mecânica,Pórtico: laterais e travessa,Mesmo metalon da base; recomendados 2 tubos sobrepostos na travessa,1,conjunto,,,Incluído na estrutura
 1. Mecânica,Carro do X e placa do Z,A informar,1,conjunto,,,Informado; falta modelo
 1. Mecânica,Mesa e chapa de sacrifício,A informar,1,conjunto,,,A confirmar
 1. Mecânica,Pés niveladores e fixação,Conforme projeto,14,un,,,A confirmar

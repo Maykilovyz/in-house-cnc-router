@@ -2,7 +2,7 @@
 
 **Objetivo:** montar a estrutura de aço carbono rígida, plana e no esquadro.
 
-> As seções finais dos tubos saem do CAD e da validação da estrutura, na [etapa 2](02-projeto.md).
+> O [desenho v01](../hardware/cad/base-e-portico.md) está em revisão. Corte e solde só depois das correções e da validação do engenheiro.
 
 > ⚠️ Esta base tem 2,20 × 6,10 m e é pesada. Use talha, cavaletes adequados e ajuda. Nunca trabalhe sob peça suspensa.
 
@@ -42,10 +42,10 @@ As longarinas têm 5,90 m, e as guias, 6,00 m. Esmerilhe a solda entre a longari
 ### 4. Montar o pórtico
 
 1. Solde os dois tubos da travessa, um sobre o outro, em trechos alternados.
-1. Monte laterais e travessa sobre superfície plana.
-2. Compare as alturas das duas laterais.
-3. Confira as diagonais e a perpendicularidade com a base.
-4. Aperte aos poucos. O ajuste final ocorre depois das guias.
+2. Monte laterais e travessa sobre superfície plana.
+3. Compare as alturas das duas laterais.
+4. Confira as diagonais e a perpendicularidade com a base.
+5. Aperte aos poucos. O ajuste final ocorre depois das guias.
 
 ### 5. Montar o suporte do Z e a mesa
 

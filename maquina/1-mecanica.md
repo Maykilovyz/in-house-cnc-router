@@ -1,6 +1,6 @@
 # Parte 1: Mecânica
 
-Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de frente × 6,10 m de comprimento**. A mesa fica a **0,70 m** do piso e o topo do pórtico, a **1,50 m**.
+Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de frente × 6,10 m de comprimento**. A base tem **0,70 m** de altura e o topo da placa do Z fica a **1,16 m** no [desenho v01](../hardware/cad/base-e-portico.md), ainda em revisão.
 
 ## Componentes
 
@@ -11,9 +11,9 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | Base (longarinas, travessas e pés) | Sustentar a mesa e as guias do Y | ✅ metalon galvanizado 100 × 100 × 3 mm |
 | Barra chata de reforço sob guias e cremalheiras | Dar apoio e rosca, que o tubo fino não oferece | ➕ |
 | Pés niveladores e fixação ao piso | Nivelar e impedir deslocamento | ➕ |
-| Laterais e travessa do pórtico | Levar o carro do X sobre a mesa | ✅ mesmo metalon; travessa com **dois tubos** |
+| Laterais e travessa do pórtico | Levar o carro do X sobre a mesa | ✅ mesmo metalon · ⚠️ o desenho tem um tubo; recomendados **dois** |
 | Carro do X e placa do Z | Unir X, Z e spindle | 🔎 |
-| Mesa e chapa de sacrifício | Apoiar o ACM por inteiro | 🔎 |
+| Mesa e chapa de sacrifício | Apoiar o ACM por inteiro | ⚠️ [faltam apoios a cada 0,5 m](../hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar) |
 | Batentes mecânicos nos dois fins de cada eixo | Segurar o eixo se o sensor falhar | ➕ |
 
 | Dado do metalon | Valor |
@@ -135,7 +135,8 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 
 - [x] Tubo da base
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
-- [ ] Comprar 1 barra de cremalheira para o X e 1 de metalon
+- [ ] Comprar 1 barra de cremalheira para o X e de 2 a 3 de metalon
+- [ ] Fechar as correções do [desenho v01](../hardware/cad/base-e-portico.md)
 - [x] Base: longarinas de 5,90 m e fechamentos nas pontas
 - [ ] Peso do pórtico completo, com spindle (6,5 kg) e motores (cerca de 19 kg no total)
 - [x] Guias e patins: 17 m e 12 un
@@ -144,7 +145,7 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 - [ ] Diâmetro do eixo do motor, para o furo do pinhão
 - [x] Diâmetro e passo do fuso
 - [ ] Curso real do Z e diâmetro da ponta do fuso
-- [x] Alturas: mesa a 0,70 m e topo a 1,50 m
+- [x] Altura da base: 0,70 m, sem os pés niveladores
 
 ## Como montar
 

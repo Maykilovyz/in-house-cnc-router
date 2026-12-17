@@ -22,7 +22,8 @@
 | Frente (X) | 2,20 m |
 | Comprimento (Y) | 6,10 m |
 | Altura da mesa | 0,70 m |
-| Altura total | 1,50 m |
+| Altura total | 1,16 m no [desenho v01](../hardware/cad/base-e-portico.md), sem o motor do Z |
+| Largura com os motores do Y | 2,34 m |
 
 ### Área útil estimada
 
@@ -38,9 +39,10 @@ Com isso, uma chapa de **1500 × 5000 mm** deve caber inteira. Uma de 2000 mm de
 | Medida | Valor |
 |---|---|
 | Altura da mesa | **0,70 m** |
-| Altura total, no topo do pórtico | **1,50 m** |
+| Topo da placa do Z, no desenho | **1,16 m** |
+| Vão livre sob a ponte, no desenho | **0,186 m** |
 
-São 0,80 m acima da mesa. Deixe nessa altura só o motor e a placa do Z e coloque a **travessa o mais baixo possível**: quanto mais alta, mais o conjunto balança. Para ACM, bastam cerca de 100 a 150 mm livres sob a travessa.
+O pórtico ficou mais baixo que o 1,50 m previsto no começo, e isso é bom: quanto mais alta a travessa, mais o conjunto balança. O motor do Z ainda vai acima da placa, então a altura final será maior que 1,16 m. Para ACM, bastam cerca de 100 a 150 mm livres sob a travessa.
 
 ### Por que pórtico móvel
 
@@ -77,31 +79,15 @@ A conta supõe apoio simples e **não inclui torção**. Um engenheiro precisa v
 
 ### Base
 
-Com metade de um pórtico de 120 kg entre pés a cada 1 m, a longarina cede cerca de **0,04 mm**. A barra chata sob as guias continua recomendada: 3 mm é pouco para rosca.
+Com metade de um pórtico de 120 kg entre pés a cada 1 m, a longarina cede no máximo **0,04 mm**. Com os 4 pés por lado do desenho v01, o vão é de quase 2 m e ela cede até **0,16 mm**: [coloque mais 3 por lado](../hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar). A barra chata sob as guias continua recomendada: 3 mm é pouco para rosca.
 
 **Temperatura:** com variação de 10 °C, 6 m de aço mudam cerca de 0,7 mm. Uma chapa de alumínio de 5 m mudaria cerca de 1,1 mm. Em peças longas, isso supera o erro de 0,2 mm.
 
 ### Quantidade de metalon
 
-| Peça | Corte | Quantidade |
-|---|---|---|
-| Longarinas | 5,90 m | 2 |
-| Fechamentos das pontas | 2,20 m | 2 |
-| Travessas internas, a cada 1 m | 2,00 m | 5 |
-| Travessa do pórtico, dupla | 2,20 m | 2 |
-| Laterais do pórtico, estimadas | 0,70 m | 4 |
-| Pés, estimados | 0,50 m | 14 |
+O desenho v01 tem um quadro em cima e outro embaixo, e gasta **8 barras de 6 m**. Com a ponte dupla e mais pés, são **9**. Há 6.
 
-**Plano de corte** (barras de 6 m, com 3 mm por corte):
-
-| Barra | Cortes | Sobra |
-|---|---|---|
-| 1 e 2 | 5,90 | 0,10 m cada |
-| 3 e 4 | 2,20 + 2,20 + 3 × 0,50 | 0,08 m cada |
-| 5 e 6 | 2,00 + 2,00 + 2 × 0,70 + 0,50 | 0,08 m cada |
-| 7 | 2,00 + 6 × 0,50 | 0,98 m |
-
-São **7 barras: falta 1**, pois há 6. Confirme no CAD a altura dos pés e das laterais antes de cortar.
+As peças e o plano de corte estão em [Base e pórtico: desenho v01](../hardware/cad/base-e-portico.md#quantidade-de-metalon). **Não corte antes de fechar as correções.**
 
 **Transporte:** soldada, a base vira uma peça só de 2,20 × 6,10 m. Confira portas e içamento antes de soldar.
 

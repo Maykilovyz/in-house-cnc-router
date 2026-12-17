@@ -24,7 +24,7 @@ O carro deve correr com a mesma força em todo o curso. Se prender, há desalinh
 ## 2. Cremalheira helicoidal de X e Y
 
 1. Confira se pinhão e cremalheira têm hélices opostas e o mesmo módulo: o pinhão desta máquina é de hélice **esquerda**, então a cremalheira deve ser **direita**.
-2. Instale a primeira peça paralela à guia. Na emenda, use como gabarito um pedaço de cremalheira com a hélice **oposta**, encaixado sobre a junta.
+2. No Y, a cremalheira vai **em cima** da longarina, com os dentes para fora, conforme o [desenho](../hardware/cad/base-e-portico.md#o-que-já-está-certo). Instale a primeira peça paralela à guia. Na emenda, use como gabarito um pedaço de cremalheira com a hélice **oposta**, encaixado sobre a junta.
 3. Aperte e siga para a próxima peça.
 4. Trave o pinhão no sentido do eixo: a hélice o empurra de lado. Monte motor e pinhão em uma placa ajustável.
 5. Aproxime o pinhão até quase eliminar a folga, sem forçar. Um conjunto com mola pode manter o contato.

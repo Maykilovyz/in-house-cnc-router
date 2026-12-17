@@ -37,7 +37,7 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 
 | Fase | Situação |
 |---|---|
-| Projeto e contas | 🔧 Principais decisões tomadas; falta a validação do engenheiro |
+| Projeto e contas | 🔧 [Primeiro desenho da estrutura](hardware/cad/base-e-portico.md) pronto e em revisão; falta a validação do engenheiro |
 | Compra das peças | 🔧 A maior parte já chegou; [veja o que falta](docs/03-materiais.md#o-que-falta-comprar) |
 | Estrutura soldada | ⬜ A fazer |
 | Guias, cremalheiras e fuso | ⬜ A fazer |
@@ -46,7 +46,12 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 | **Primeiro corte em ACM** | ⬜ A fazer |
 | Proteções da NR-12 | ⬜ A definir com o engenheiro |
 
-**Próximo passo:** comprar o motor do eixo Z, que precisa ter freio para a ferramenta não descer quando a energia cai.
+**Próximo passo:** corrigir o desenho da base, com mais apoios para a mesa e uma ponte mais firme, antes de cortar o metalon.
+
+<p align="center">
+  <a href="hardware/cad/base-e-portico.md"><img src="hardware/cad/conjunto-base-portico-v01.png" alt="Desenho técnico da base e do pórtico, visto de lado e de cima" width="640"></a><br>
+  <sub>Desenho v01 da base e do pórtico, de 17/12/2026</sub>
+</p>
 
 <details>
 <summary><strong>Ver as pendências técnicas antes de montar e ligar</strong></summary>
@@ -61,6 +66,7 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 | O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
 | O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
 | O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
+| O desenho da base precisa de correções | Fazer as [seis correções](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar) antes de cortar |
 | Faltam cremalheira do X, metalon e sensores NPN | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
 
 </details>
@@ -103,7 +109,7 @@ flowchart LR
 
 | Item | Escolha |
 |---|---|
-| **Medidas externas** | **2,20 m de frente × 6,10 m de comprimento**; mesa a 0,70 m e topo do pórtico a 1,50 m |
+| **Medidas externas** | **2,20 m de frente × 6,10 m de comprimento**; base com 0,70 m de altura e topo da placa do Z a 1,16 m, no desenho v01 |
 | Área útil estimada | 1650 × 5600 mm, a confirmar no CAD |
 | Material | Chapas de ACM de 1,5 × 5 m, com 5 mm; corte e vinco |
 | Erro aceitável | 0,2 mm |

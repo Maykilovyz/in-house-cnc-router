@@ -49,7 +49,7 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 1. Coloque a chave da fonte em **220 V** antes de energizar. O driver HSS86 aceita os 48 VCC dela.
 2. Os sinais do driver aceitam de 5 a 24 V: ligue direto nos 5 V da DDCS.
 3. Use pares trançados e blindados.
-4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): `SW1` em on, 4000 pulsos em X e Y e 1600 no Z.
+4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 4000 pulsos; Z com `SW1` em on e 1600 pulsos.
 5. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
 6. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
 7. Ligue o freio do Z por relé, de modo que ele trave sem energia.

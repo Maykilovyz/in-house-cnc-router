@@ -82,7 +82,7 @@ Ficou em dúvida com algum termo? Veja o [glossário](docs/glossario.md).
 | Guias | HGR20, com patins de aba HGW-20CC |
 | X e Y | Cremalheira helicoidal módulo 1,5 Q8 e pinhão de 24 dentes (120 mm por volta) |
 | Z | Fuso de esferas 1605 de 300 mm, com mancais BK12 e BF12 |
-| Motores | De passo com encoder, NEMA 34, 8 N·m, sem redutor: 1 no X, 2 no Y e 1 no Z |
+| Motores | De passo com encoder, NEMA 34, sem redutor: 12 N·m no X (1) e no Y (2); 8 N·m no Z (1) |
 | Drivers | 4 Tecmaf TMA.DES.HSS86 |
 | Fonte dos drivers | 48 VCC, 25 A |
 | Sensores | 6 indutivos NPN NF, dois por eixo |

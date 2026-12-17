@@ -19,21 +19,19 @@ flowchart LR
 
 | Eixo | Quantidade | Situação |
 |---|---|---|
-| X | 1 | ✅ |
-| Y | 2, um de cada lado | ✅ |
-| Z | 1, ligado ao fuso | ✅ · ⚠️ sem freio |
+| X | 1 de **12 N·m** | ✅ |
+| Y | 2 de **12 N·m**, um de cada lado | ✅ |
+| Z | 1 de **8 N·m**, ligado ao fuso | ✅ · ⚠️ sem freio |
 
-Etiqueta: **TMA.ES.34080**
+| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: [TMA-ES-34080](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver) |
+|---|---|---|
+| Torque | **12 N·m, ou 120 kgf·cm** | **8 N·m, ou 80 kgf·cm** |
+| Corrente | 6 A | 6 A |
+| Bobina | 0,45 Ω e 5,2 mH | 0,45 Ω e 3,7 mH |
+| Peso | 5,7 kg | 4,6 kg |
+| Redutor | Nenhum | Nenhum |
 
-| Dado | [Ficha da Tecmaf](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver) |
-|---|---|
-| Torque | **8 N·m, ou 80 kgf·cm** |
-| Corrente | 6 A |
-| Bobina | 0,45 Ω e 3,7 mH |
-| Peso | 4,6 kg |
-| Redutor | Nenhum |
-
-> ⚠️ **Não é o motor de 120 kgf·cm.** Esse tem o código **34120**. Confira a etiqueta dos **quatro** motores. Os dois do Y precisam ser iguais.
+Os motores são parecidos por fora: **leia a etiqueta antes de montar**. Trocar um do Y pelo do Z deixaria o pórtico com força desigual.
 
 > ⚠️ **O Z pode descer sem energia.** O fuso de esferas não segura o peso e o motor não tem freio. [Opções](../docs/02-projeto.md#5-eixo-z-fuso).
 
@@ -56,7 +54,7 @@ Ajuste com o driver **desligado**:
 
 | Chave | Função | X | Y esquerdo | Y direito | Z |
 |---|---|---|---|---|---|
-| `SW1` | Motor: on = 8 N·m; off = 12 N·m | **on** | **on** | **on** | **on** |
+| `SW1` | Motor: on = 8 N·m; off = 12 N·m | **off** | **off** | **off** | **on** |
 | `SW2` | Sentido: off = anti-horário; on = horário | Testar | off | on | Testar |
 | `SW3` | Pulsos por volta | on | on | on | on |
 | `SW4` | Pulsos por volta | off | off | off | off |
@@ -64,7 +62,7 @@ Ajuste com o driver **desligado**:
 | `SW6` | Pulsos por volta | **off** | **off** | **off** | **on** |
 | | **Resultado** | **4000** | **4000** | **4000** | **1600** |
 
-- `SW1` em on vale para o motor 34080. Se algum for 34120, use off nele.
+- **`SW1` é diferente no Z:** on para o motor 34080; off para os 34120 do X e do Y. Marque cada driver com o nome do eixo.
 - Os dois lados do Y costumam precisar de `SW2` opostos, pois os motores ficam espelhados. Teste com os pinhões desengatados.
 
 | Pulsos | SW3 | SW4 | SW5 | SW6 |
@@ -161,7 +159,7 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 
 - [x] Versão da DDCS: 4 eixos
 - [x] Etiquetas do motor e do driver
-- [ ] Etiqueta dos outros três motores
+- [x] Motores: 34120 no X e no Y; 34080 no Z
 - [x] Decisão: trocar os sensores por NPN NF
 - [ ] Modelo dos sensores novos
 - [ ] Solução para o Z não descer sem energia

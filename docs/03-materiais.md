@@ -14,7 +14,6 @@ Uma foto nítida da etiqueta costuma bastar.
 | Cremalheira | Sentido da hélice e dentes por barra |
 | Pinhão | Furo final, conforme o eixo do motor |
 | Fuso | Curso real e diâmetro da ponta |
-| Motores | Etiqueta dos quatro: 34080 ou 34120 |
 | Sensores novos | Modelo: indutivo, NPN, NF, 24 VCC |
 | DDCS V3.1 | Versão do firmware |
 | Spindle | Plaqueta completa e tensão da ventoinha |
@@ -28,7 +27,7 @@ Uma foto nítida da etiqueta costuma bastar.
 - ✅ **Fonte e driver:** o driver aceita de 30 a 110 VCC e a fonte é de 48 V e 25 A.
 - 🛒 **Sensor e DDCS:** os PNP serão trocados por NPN NF. [Detalhes](../maquina/3-mecatronica.md).
 - ⚠️ **Spindle e inversor:** 7,9 A contra 7,3 A. O inversor será mantido, com a corrente limitada e medida. [Detalhes](../maquina/2-eletrica.md).
-- ✅ **Motor e driver:** 34080 com HSS86, chave `SW1` em on.
+- ✅ **Motores e drivers:** 34120 no X e no Y (`SW1` em off) e 34080 no Z (`SW1` em on).
 - **DDCS:** duas fontes de 24 VCC, separadas da fonte dos drivers.
 
 Para estimar a fonte dos drivers:

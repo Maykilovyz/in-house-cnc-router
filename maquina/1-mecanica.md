@@ -112,7 +112,7 @@ Uma loja informa [210 mm de deslocamento máximo](https://www.casadomecanico.com
 ## Cuidados com a cremalheira helicoidal
 
 1. **Cremalheira e pinhão têm hélices de sentidos opostos**, com o mesmo módulo e o mesmo ângulo. Pinhão de dentes retos não serve.
-2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e, sem redutor, o esforço vai para o **eixo do motor**: cerca de 67 N quando o pinhão empurra com 188 N. Confirme com a Tecmaf a carga axial e radial que o motor aceita. Se passar do limite, apoie o pinhão em um mancal próprio.
+2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e, sem redutor, o esforço vai para o **eixo do motor**: cerca de 100 N quando o pinhão empurra com 283 N. Confirme com a Tecmaf a carga axial e radial que o motor aceita. Se passar do limite, apoie o pinhão em um mancal próprio.
 3. **Nas emendas**, use um pedaço de cremalheira com a hélice **oposta** como gabarito, encaixado sobre a junta.
 4. **O passo é diferente do de dentes retos** quando o módulo informado é o normal:
 
@@ -136,7 +136,7 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
 - [ ] Comprar 1 barra de cremalheira para o X e cerca de 2 de metalon
 - [ ] Confirmar a montagem de 6,10 m sem emenda
-- [ ] Peso do pórtico completo, com spindle (6,5 kg) e quatro motores (4,6 kg cada)
+- [ ] Peso do pórtico completo, com spindle (6,5 kg) e quatro motores (21,7 kg no total)
 - [ ] Quantas guias e patins há
 - [x] Módulo e número de dentes do pinhão
 - [ ] Hélice direita na cremalheira e 400 dentes por barra

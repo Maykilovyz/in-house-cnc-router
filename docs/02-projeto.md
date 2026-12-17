@@ -132,23 +132,23 @@ A 10.000 mm/min são 83 rpm e cerca de 5.600 pulsos/s com 4000 pulsos por volta.
 
 ### Motores de X e Y
 
-O motor da etiqueta é o [TMA-ES-34080, de 8 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver). Usando metade do torque, 90% de eficiência e raio de 19,1 mm:
+X e Y usam o motor [TMA-ES-34120, de 12 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21). Com metade do torque, 90% de eficiência e raio de 19,1 mm:
 
 ```
-força por lado = 4 × 0,9 ÷ 0,0191 ≈ 188 N
-dois lados     ≈ 377 N, contra 190 N estimados
+força por lado = 6 × 0,9 ÷ 0,0191 ≈ 283 N
+dois lados     ≈ 565 N, contra 190 N estimados
 ```
 
-A força atende, com o dobro do necessário. Comece com aceleração baixa e refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **25 kg**.
+A força atende, com cerca do triplo do necessário. Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **28 kg**.
 
-**Velocidade com 48 V:** pela estimativa, o motor mantém metade do torque até cerca de 400 rpm, ou 48.000 mm/min. A fonte não limita X e Y.
+**Velocidade com 48 V:** pela estimativa, o motor mantém metade do torque até cerca de 275 rpm, ou 33.000 mm/min. A fonte não limita X e Y.
 
 ### ⚠️ Dá para chegar a 0,2 mm?
 
 | Fonte de erro | Valor aproximado |
 |---|---|
 | Resolução, com 4000 pulsos por volta | 0,03 mm |
-| Motor cedendo com 50 N de corte por lado | 0,05 mm |
+| Motor cedendo com 50 N de corte por lado | 0,03 mm |
 | Folga entre pinhão e cremalheira | Medir; depende do ajuste |
 | Flexão da travessa dupla | 0,05 mm |
 | Temperatura, chapa de 5 m e 10 °C | 1,1 mm |
@@ -176,7 +176,7 @@ com 8 N·m: 2 × π × 8 × 0,9 ÷ 0,005 ≈ 9.000 N
 
 A carga dinâmica de um fuso equivalente é de 7.600 N. Em uma batida, o motor pode danificar fuso, mancais ou spindle antes de parar. Para sustentar um conjunto de 15 kg, bastam cerca de **0,13 N·m**.
 
-**Decisão:** manter o NEMA 34 no Z. Então:
+**Decisão:** usar no Z o motor menor, [TMA-ES-34080](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-8-0-nm-easy-servo-driver), de 8 N·m. Ele ainda é forte para o fuso. Então:
 
 1. Acelere devagar e mantenha os limites por software ativos.
 2. Use batentes com amortecimento.
@@ -196,7 +196,7 @@ Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio qu
 |---|---|---|
 | Transmissão X e Y | Cremalheira helicoidal módulo 1,5 e pinhão de 24 dentes | Esforço lateral no pinhão; conta própria de passo |
 | Transmissão Z | Fuso de esferas 1605 de 300 mm | Precisa de freio; curso estimado de 160 mm |
-| Motores | De passo com encoder, NEMA 34, 8 N·m, sem redutor | Driver com saída de alarme |
+| Motores | De passo com encoder, NEMA 34, sem redutor: 12 N·m no X e no Y, 8 N·m no Z | Driver com saída de alarme |
 | Controle | DDCS V3.1 | Trabalha sem computador; os dois motores do Y dividem a mesma saída |
 | Spindle | Tecmaf 3 CV, 18.000 rpm, 300 Hz, 7,9 A em 220 V | Inversor mantido; medir a corrente em corte |
 | Inversor | WEG CFW500 de 7,3 A | Mantido após teste; não passar de 7,3 A |

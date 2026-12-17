@@ -28,7 +28,7 @@ Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situa�
 2. Elétrica,Inversor de frequência,"WEG CFW500B07P3B2DB20G2: 220 V, 7,3 A; mantido, limitar a corrente",1,un,,Mercado Livre,Modelo informado
 2. Elétrica,Spindle Tecmaf 3 CV,"TVS-47-2.2-20: 2,2 kW, 18.000 rpm, 300 Hz, 7,9 A em 220 V, ER20, ar forçado",1,un,,Tecmaf,Modelo informado
 2. Elétrica,"Cabos, bornes e aterramento",Conforme projeto,1,conjunto,,,A confirmar
-3. Mecatrônica,Motor de passo com encoder (X e Y),"Tecmaf TMA.ES.34080, NEMA 34, 8 N.m, 6 A",3,un,,Tecmaf,Modelo informado
+3. Mecatrônica,Motor de passo com encoder (X e Y),"Tecmaf TMA.ES.34120, NEMA 34, 12 N.m, 6 A",3,un,,Tecmaf,Modelo informado
 3. Mecatrônica,Motor de passo com encoder (Z),"Tecmaf TMA.ES.34080, NEMA 34, 8 N.m; sem freio",1,un,,Tecmaf,Modelo informado
 3. Mecatrônica,Freio do Z,"24 VCC, trava sem energia",1,un,,,A comprar
 3. Mecatrônica,Driver digital para motor com encoder,"Tecmaf TMA.DES.HSS86, 30 a 110 VCC",4,un,,Tecmaf,Modelo informado

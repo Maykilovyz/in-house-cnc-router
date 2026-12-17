@@ -75,8 +75,8 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | [Fuso de esferas 1605, 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399) | Subir e descer o spindle | ✅ |
 | Castanha e suporte | Ligar o fuso ao carro; vêm no conjunto | ✅ |
 | Mancais BK12 (fixo) e BF12 (apoio) | Segurar o fuso; vêm no conjunto | ✅ |
-| Redutor planetário NEMA 23 | Entre o motor e o fuso; **10:1** | ⚠️ [cuidados com a força](../docs/02-projeto.md#5-eixo-z-fuso) |
-| Acoplamento | Unir a saída do redutor à ponta de 10 mm do fuso | ➕ medir o eixo do redutor |
+| Motor | Direto no fuso, sem redutor, com freio | 🛒 [eixo Z](eixo-z.md) |
+| Acoplamento | Unir o eixo de 6,35 mm do motor à ponta de 10 mm do fuso | 🛒 |
 | Suporte do motor NEMA 23 | Alinhar o conjunto com o BK12 | ➕ |
 
 | Dado | Valor | Situação |
@@ -137,7 +137,7 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
 - [ ] Comprar 1 barra de cremalheira para o X e 1 de metalon
 - [x] Base: longarinas de 5,90 m e fechamentos nas pontas
-- [ ] Peso do pórtico completo, com spindle (6,5 kg) e motores (cerca de 20 kg no total, com o redutor do Z)
+- [ ] Peso do pórtico completo, com spindle (6,5 kg) e motores (cerca de 19 kg no total)
 - [x] Guias e patins: 17 m e 12 un
 - [x] Módulo e número de dentes do pinhão
 - [ ] Hélice direita na cremalheira e 400 dentes por barra

@@ -12,7 +12,7 @@
 novo valor = valor atual × distância comandada ÷ distância medida
 ```
 
-Exemplo em X ou Y: 33,333 × 1000 ÷ 999 = **33,366**. Se o erro passar de 1%, procure antes erro nas chaves de pulsos do driver, módulo, ângulo da hélice ou pinhão solto. **Erro perto de 6%** indica conta de cremalheira reta em vez de helicoidal.
+Exemplo em X ou Y: 66,667 × 1000 ÷ 999 = **66,734**. Se o erro passar de 1%, procure antes erro nas chaves de pulsos do driver, módulo, ângulo da hélice ou pinhão solto. **Erro perto de 6%** indica conta de cremalheira reta em vez de helicoidal.
 
 Só altere se o erro for maior que a incerteza do seu instrumento.
 

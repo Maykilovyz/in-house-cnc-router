@@ -21,18 +21,19 @@ flowchart LR
 |---|---|---|
 | X | 1 de **12 N·m** | ✅ |
 | Y | 2 de **12 N·m**, um de cada lado | ✅ |
-| Z | 1 NEMA 23 de **2,0 N·m**, sem encoder, com redutor planetário 10:1 | ✅ · 🔎 corrente na etiqueta · ⚠️ sem freio definido |
+| Z | 1 NEMA 23 de **1,9 N·m**, com freio e sem encoder | 🛒 comprar |
 
-| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: [NEMA 23 de 4 fios](https://www.mercadolivre.com.br/motor-de-passo-nema-23-20kgfcm-4-fios/p/MLB2104029118) |
+| Dado | X e Y: [TMA-ES-34120](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-easy-servo-driver-21) | Z: [HT23-401-BRAKE](https://www.kalatec.com.br/motor-de-passo-nema-23-com-freio/) |
 |---|---|---|
-| Torque | **12 N·m, ou 120 kgf·cm** | **2,0 N·m, ou 20 kgf·cm** |
-| Corrente | 6 A | Cerca de 3 A em um motor equivalente; 🔎 confirmar na etiqueta |
+| Torque | **12 N·m, ou 120 kgf·cm** | **1,9 N·m, ou 19 kgf·cm** |
+| Corrente | 6 A | 4,2 A, em ligação paralela |
 | Encoder | Sim | **Não** |
-| Redutor | Nenhum | Planetário, **10:1** |
+| Freio | Não | **24 VCC, 2 N·m**, trava sem energia |
+| Redutor | Nenhum | Nenhum |
 
-O motor 34080, de 8 N·m, fica de **reserva**. Não o use no Y: os dois lados precisam ser iguais.
+Ficam de **reserva:** o 34080 de 8 N·m, o NEMA 23 de 20 kgf·cm e o redutor de 10:1. Não use o 34080 no Y: os dois lados precisam ser iguais.
 
-> ⚠️ **O Z ainda pode descer sem energia.** Redutor planetário não é freio. [Veja a sugestão](../docs/02-projeto.md#5-eixo-z-fuso).
+> ⚠️ **Sem o motor com freio, o Z pode descer.** Não deixe ninguém pôr a mão embaixo dele sem um calço.
 
 No X e no Y, o encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme. **No Z, sem encoder, uma perda de passos não é percebida.**
 
@@ -56,11 +57,12 @@ Ajuste com o driver **desligado**:
 | `SW1` | Motor: on = 8 N·m; off = 12 N·m | **off** | **off** | **off** |
 | `SW2` | Sentido: off = anti-horário; on = horário | Testar | off | on |
 | `SW3` | Pulsos por volta | on | on | on |
-| `SW4` | Pulsos por volta | off | off | off |
-| `SW5` | Pulsos por volta | on | on | on |
+| `SW4` | Pulsos por volta | on | on | on |
+| `SW5` | Pulsos por volta | off | off | off |
 | `SW6` | Pulsos por volta | off | off | off |
-| | **Resultado** | **4000** | **4000** | **4000** |
+| | **Resultado** | **8000** | **8000** | **8000** |
 
+- São 8000 pulsos porque a DDCS só aceita 50 passos por mm ou mais. Com 4000, seriam 33,333.
 - O quarto HSS86 fica de reserva, já ajustado igual.
 - Os dois lados do Y costumam precisar de `SW2` opostos, pois os motores ficam espelhados. Teste com os pinhões desengatados.
 
@@ -75,53 +77,18 @@ Ajuste com o driver **desligado**:
 
 #### Driver do Z
 
-O driver é o **Applied Motion STR8** (5000-158). Ele **serve** para este motor:
+O Z usa o **Applied Motion STR8**, com o seletor em **`6`**, posição feita para o motor HT23-401:
 
 | Item | STR8 | Situação |
 |---|---|---|
-| Alimentação | 24 a 75 VCC | ✅ a fonte de 48 V serve, com folga |
+| Alimentação | 24 a 75 VCC | ✅ a fonte de 48 V serve |
 | Sinais | 5 a 24 V, diferencial | ✅ liga direto na DDCS |
-| Corrente na posição `7` | 3,36 A de pico, para motor de 2,8 A | ✅ próxima de um motor de 3 A |
-| Encoder | Não lê | ⚠️ não percebe perda de passos |
+| Pulsos por volta | 2000, que dão 400 passos por mm | ✅ |
+| Falha | Fecha a saída `FAULT` em defeito; não percebe perda de passos | ⚠️ |
 
-O seletor guarda ajustes de motores da própria marca. A posição `7` combina com o seu motor na **corrente**, mas não no torque nem na inércia, como o manual pede. Por isso, trate-a como ponto de partida e teste.
+**Chaves, ligação, freio e testes:** [Eixo Z pronto para montar](eixo-z.md).
 
-> ⚠️ **Antes de ligar, leia a corrente na etiqueta do motor.** Abaixo de 2,5 A por fase, não use a posição `7` sem refazer a conta. As posições `3` a `6`, `8`, `9` e `A` a `F` passam mais corrente que a `7`: não use.
-
-Ajuste com o driver **desligado**:
-
-| Chave | Posição | Resultado |
-|---|---|---|
-| `MOTOR` (seletor) | **7** | 3,36 A de pico no máximo |
-| `SW1` e `SW2` | **on, on** | Corrente em 70%, cerca de 2,4 A de pico |
-| `SW3` | **off** | Carga leve para o motor |
-| `SW4` | **off** | 90% da corrente com o Z parado, indicado para carga vertical |
-| `SW5`, `SW6`, `SW7` | **on, on, off** | **2000** pulsos por volta |
-| `SW8` | **off** | Autoteste desligado |
-
-Com o redutor de 10:1, isso dá **4000 passos por mm**. Se a DDCS não aceitar esse número, use 400 pulsos suaves (`SW5` off, `SW6` off, `SW7` on), que dão 800 passos por mm.
-
-**Ligação**
-
-| STR8 | Ligar em |
-|---|---|
-| `V+` e `V-` | Fonte de 48 V, com fusível de 6,25 A no `V+` |
-| `A+`, `A-`, `B+`, `B-` | As duas bobinas do motor. Com o motor solto, os dois fios da mesma bobina dão continuidade |
-| `STEP+`, `STEP-` | `ZP+`, `ZP-` da DDCS |
-| `DIR+`, `DIR-` | `ZD+`, `ZD-` da DDCS |
-| `EN+`, `EN-` | Deixe sem ligar: acionar esta entrada **desliga** o motor |
-| `FAULT+`, `FAULT-` | Relé de interface do alarme: até 30 VCC e 80 mA, com diodo na bobina |
-
-- A saída `FAULT` **fecha** quando há defeito. Um fio solto não é percebido, então teste esse alarme.
-- Ela avisa tensão errada, excesso de corrente e bobina aberta, **não** perda de passos.
-- Primeiro teste: motor **fora do fuso** e `SW8` em on. Ele deve girar duas voltas para cada lado. Depois, volte `SW8` para off.
-- Se vibrar, perder passos ou passar de 80 °C na carcaça, pare e revise o ajuste.
-
-Fonte: [manual do STR4 e STR8](https://assets.omega.com/manuals/MSTR4_8_SERIES.pdf) e etiqueta do driver.
-
-**Outra opção:** [Tecmaf TMA-DMPE-542](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/driver-motor-de-passo/driver-para-motor-de-passo-4-2), com corrente ajustável de 1 a 3 A. Ele aceita no máximo 50 V, e a fonte de 48 V pode chegar a 50,4 V: meça antes.
-
-> ⚠️ **Não ligue o NEMA 23 no HSS86.** Esse driver é para motores NEMA 34 com encoder.
+> ⚠️ **Não ligue motor NEMA 23 no HSS86.** Esse driver é para motores NEMA 34 com encoder.
 
 ### Sensores de fim de curso
 
@@ -208,12 +175,11 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 
 - [x] Versão da DDCS: 4 eixos
 - [x] Etiquetas do motor e do driver
-- [x] Motores: 34120 no X e no Y; NEMA 23 de 2,0 N·m com redutor 10:1 no Z
+- [x] Motores: 34120 no X e no Y; NEMA 23 com freio no Z, sem redutor
 - [x] Driver do Z: Applied Motion STR8
 - [x] Decisão: trocar os sensores por NPN NF
 - [ ] Modelo dos sensores novos
-- [ ] Motor do Z: corrente na etiqueta e se tem eixo atrás
-- [ ] Freio do Z
+- [ ] Comprar o motor com freio, o acoplamento e o suporte do Z
 - [ ] Versão do firmware
 
 ## Como montar

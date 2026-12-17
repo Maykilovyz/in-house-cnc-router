@@ -47,7 +47,7 @@ Em uma ponte tão larga, um lado adiantado pode travar ou danificar o conjunto. 
 1. Instale as guias do Z. Use quatro patins, afastados entre si.
 2. Monte o fuso com o mancal fixo (**BK12**) no lado do motor e o de apoio (**BF12**) no outro. **Não tire a castanha do fuso:** as esferas caem.
 3. Alinhe a castanha nos dois extremos antes de apertar.
-4. Una motor e fuso com o acoplamento, sem esforço lateral. Confira os furos: a ponta do fuso costuma ter 10 mm; meça o eixo de saída do redutor.
+4. Una motor e fuso com o acoplamento, sem esforço lateral. O eixo do motor tem 6,35 mm e a ponta do fuso costuma ter 10 mm: meça os dois. Sequência completa em [Eixo Z pronto para montar](../maquina/eixo-z.md).
 5. **Apoie o Z por baixo** ao instalar o spindle. Desligado, ele pode cair.
 
 > Não mova os eixos rapidamente à mão com os motores ligados aos drivers: o motor funciona como gerador e pode danificá-los.

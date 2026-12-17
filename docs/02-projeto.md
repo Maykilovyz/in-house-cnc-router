@@ -132,10 +132,12 @@ Os motores são ligados **direto ao pinhão, sem redutor**:
 | Pulsos por volta | Passos por mm | Menor movimento |
 |---|---|---|
 | 1600 | 13,333 | 0,075 mm |
-| **4000 (recomendado)** | **33,333** | **0,03 mm** |
-| 8000 | 66,667 | 0,015 mm |
+| 4000 | 33,333 | 0,03 mm |
+| **8000 (usar este)** | **66,667** | **0,015 mm** |
 
-A 10.000 mm/min são 83 rpm e cerca de 5.600 pulsos/s com 4000 pulsos por volta. A DDCS chega a 500.000.
+> A DDCS só aceita **50 passos por mm ou mais**. Por isso, 1600 e 4000 pulsos não servem nesta máquina.
+
+A 10.000 mm/min são 83 rpm e cerca de 11.000 pulsos/s com 8000 pulsos por volta. A DDCS chega a 500.000.
 
 ### Motores de X e Y
 
@@ -156,7 +158,7 @@ A força atende, com cerca do triplo do necessário. **O limite pode ser o eixo 
 
 No uso normal, atende; no pico, passa do limite. Comece com aceleração baixa e **apoie o pinhão em um mancal próprio**, se houver espaço. Confirme os limites do 34120 com a Tecmaf.
 
-Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **26 kg**, já com o redutor do Z.
+Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **25 kg**.
 
 **Velocidade com 48 V:** pela estimativa, o motor mantém metade do torque até cerca de 275 rpm, ou 33.000 mm/min. A fonte não limita X e Y.
 
@@ -164,7 +166,7 @@ Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca d
 
 | Fonte de erro | Valor aproximado |
 |---|---|
-| Resolução, com 4000 pulsos por volta | 0,03 mm |
+| Resolução, com 8000 pulsos por volta | 0,015 mm |
 | Motor cedendo com 50 N de corte por lado | 0,03 mm |
 | Folga entre pinhão e cremalheira | Medir; depende do ajuste |
 | Flexão da travessa dupla | 0,05 mm |
@@ -176,64 +178,34 @@ Monte e meça sem redutor. Se o erro passar de 0,2 mm, o primeiro reforço é um
 
 ## 5. Eixo Z: fuso
 
-**Decisão:** motor **NEMA 23 de 20 kgf·cm (2,0 N·m), de 4 fios, com redutor planetário 10:1** e driver **Applied Motion STR8**.
+**Decisão:** motor **NEMA 23 de 1,9 N·m com freio de fábrica** ([Kalatec HT23-401-BRAKE](https://www.kalatec.com.br/motor-de-passo-nema-23-com-freio/)), ligado **direto no fuso**, com o driver **STR8**.
 
 ```
-passos/mm = pulsos por volta × redução ÷ 5
-com redutor 10:1: 2000 × 10 ÷ 5 = 4000
+passos/mm = pulsos por volta ÷ 5 = 2000 ÷ 5 = 400
 ```
 
-| Com o STR8 em 2000 pulsos | Sem redutor | 4:1 | **10:1** |
-|---|---|---|---|
-| Passos por mm | 400 | 1600 | **4000** |
-| Velocidade com o motor a 600 rpm | 3.000 mm/min | 750 mm/min | **300 mm/min** |
-| Força máxima no fuso, corrente em 100% | 2.100 N | 8.200 N | **20.500 N** |
-| Força máxima no fuso, corrente em 70% | 1.500 N | 5.700 N | **14.300 N** |
+| | **Direto no fuso** | Com redutor 10:1 |
+|---|---|---|
+| Passos por mm | **400** | 4000 |
+| Velocidade com o motor a 600 rpm | **3.000 mm/min** | 300 mm/min |
+| Força máxima no fuso, corrente em 80% | **1.700 N** | 17.000 N |
+| Limite do fuso (carga dinâmica) | 7.600 N | 7.600 N |
 
-As forças são estimativas, com o motor parado ou bem lento.
+- **O redutor saiu** porque deixava o Z lento e com força para danificar o fuso.
+- **O freio é obrigatório:** fuso de esferas não segura o peso sozinho. Sem energia, o Z desce.
+- **Não há encoder:** faça o *home* ao ligar e confira a profundidade do vinco a cada chapa. No vinco, sobram só 0,8 mm de material.
 
 Peça desta máquina: [fuso de esferas 1605 de 300 mm](https://www.mercadolivre.com.br/fuso-esfera-1605-x-300mm---castanha--suporte--bkbf-12/up/MLBU3101159399), com curso estimado de 160 mm. A conta do curso está na [parte 1](../maquina/1-mecanica.md#curso-real-do-z).
 
-### ⚠️ Cuidados com o redutor de 10:1
-
-Funciona, mas tem dois custos:
-
-1. **Força demais.** A carga dinâmica de um fuso equivalente é de 7.600 N. Mesmo com a corrente em 70%, uma batida pode chegar a quase o dobro disso e danificar fuso, mancal ou acoplamento.
-2. **Z lento.** A 300 mm/min, subir 10 mm leva cerca de 2 s. Com muitos vincos, isso pesa no tempo de corte.
-
-Se mantiver 10:1: corrente em **70%**, velocidade de até 300 mm/min, aceleração baixa e os dois limites do Z testados antes do primeiro corte.
-
-**Recomendação:** se puder trocar, use **4:1** com a corrente em 70%. A força fica abaixo do limite do fuso e o Z anda 2,5 vezes mais rápido. Referência: [redutor Tecmaf NEMA 23 de 4:1](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/redutor-planetario/redutor-planetario-nema-23-reducao-41-de-alta-precisao). Sem redutor também atende: subir 20 kg pede cerca de 200 N.
-
-### ⚠️ Redutor planetário não é freio
-
-Ele **pode girar ao contrário**. Com 10:1, um peso de 20 kg chega ao motor como cerca de 0,016 N·m. O atrito provavelmente segura, mas a trepidação, o desgaste e a graxa mudam isso.
-
-**O Z continua precisando de freio.** Sugestão para este conjunto:
-
-| Item | Especificação |
-|---|---|
-| Motor | NEMA 23 de **eixo duplo**, para montar o freio atrás |
-| Freio | 24 VCC, do tipo que **trava sem energia** |
-| Torque do freio | 0,5 N·m ou mais, já com folga de mais de dez vezes |
-
-A [Kalatec](https://www.kalatec.com.br/wp-content/uploads/2019/09/Catalogo-Motores-de-Passo-Kalatec.pdf) cita o eixo duplo justamente para encoder ou freio. Outra saída é comprar o motor já com freio de fábrica. Se o motor que você tem só tem eixo na frente, o freio teria de ficar entre o motor e o redutor ou exigir outro motor.
-
-Enquanto não houver freio, **ninguém põe a mão sob o Z sem um calço**, mesmo com a máquina desligada.
-
-### Com ou sem encoder?
-
-**O conjunto escolhido não tem encoder:** o motor tem 4 fios e o STR8 não lê encoder. Se o Z perder passos, a máquina **não percebe** e continua cortando na profundidade errada. No vinco, sobram só 0,8 mm de material. Por isso, refaça o zero do Z no começo de cada chapa e confira a profundidade do vinco. Se isso virar problema, a troca é por um motor com encoder, como o [Tecmaf de 3 N·m](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-3-0-nm-easy-servo-driver-17) com o driver [HSS60](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/driver-para-easy-servo-5-0-amp). Com ele, confirme se o redutor serve: esse motor é NEMA 24.
-
-Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia. Fuso trapezoidal de avanço pequeno costuma segurar, mas tem mais folga. Teste o seu.
+**Peças, ligação, parâmetros e testes:** [Eixo Z pronto para montar](../maquina/eixo-z.md).
 
 ## 6. Componentes definidos
 
 | Item | Escolha | Consequência no projeto |
 |---|---|---|
 | Transmissão X e Y | Cremalheira helicoidal módulo 1,5 e pinhão de 24 dentes | Esforço lateral no pinhão; conta própria de passo |
-| Transmissão Z | Fuso de esferas 1605 de 300 mm | Precisa de freio; curso estimado de 160 mm |
-| Motores | X e Y: NEMA 34 de 12 N·m com encoder, sem redutor. Z: NEMA 23 de 2,0 N·m, sem encoder, com redutor 10:1 | X e Y: HSS86. Z: STR8. Todos com saída de alarme |
+| Transmissão Z | Fuso de esferas 1605 de 300 mm | Freio no motor; curso estimado de 160 mm |
+| Motores | X e Y: NEMA 34 de 12 N·m com encoder, sem redutor. Z: NEMA 23 de 1,9 N·m com freio, sem encoder e sem redutor | X e Y: HSS86. Z: STR8. Todos com saída de alarme |
 | Controle | DDCS V3.1 | Trabalha sem computador; os dois motores do Y dividem a mesma saída |
 | Spindle | Tecmaf 3 CV, 18.000 rpm, 300 Hz, 7,9 A em 220 V | Inversor mantido; medir a corrente em corte |
 | Inversor | WEG CFW500 de 7,3 A | Mantido após teste; não passar de 7,3 A |

@@ -49,7 +49,7 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 1. Coloque a chave da fonte em **220 V** antes de energizar. Os HSS86 do X e do Y aceitam os 48 VCC dela. O STR8 do Z aceita até 75 VCC e usa a mesma fonte, com fusível de 6,25 A.
 2. Os sinais do driver aceitam de 5 a 24 V: ligue direto nos 5 V da DDCS.
 3. Use pares trançados e blindados.
-4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 4000 pulsos; Z no [STR8](../maquina/3-mecatronica.md#driver-do-z), com o seletor em `7` e 2000 pulsos.
+4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 8000 pulsos; Z no [STR8](../maquina/eixo-z.md#3-chaves-do-str8), com o seletor em `6` e 2000 pulsos.
 5. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
 6. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
 7. Ligue o freio do Z conforme a seção abaixo.
@@ -58,7 +58,7 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 
 ## Freio do Z
 
-O freio **solta com 24 VCC e trava sem energia**. A lógica, a ser fechada no projeto do quadro:
+O freio **solta com 24 VCC e trava sem energia**. O esquema com os relés está em [Eixo Z pronto para montar](../maquina/eixo-z.md#4-ligar-o-freio). A lógica:
 
 | Momento | O que precisa acontecer |
 |---|---|

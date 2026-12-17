@@ -6,8 +6,8 @@ Guarde aqui uma cópia do arquivo `setting` da DDCS V3.1 a cada mudança, como `
 |---|---|
 | Versão da DDCS | V3.1, 4 eixos |
 | Firmware | |
-| Pulsos por volta nos drivers | X e Y: 4000; Z: 1600 |
-| Passos por mm calculados | X e Y: 33,333; Z: 4000, com redutor 10:1 |
+| Pulsos por volta nos drivers | X e Y: 8000; Z: 2000 |
+| Passos por mm calculados | X e Y: 66,667; Z: 400 |
 | Passos por mm após calibrar | |
 | Rotação máxima do spindle | 18.000 rpm = 10 V = 300 Hz |
 

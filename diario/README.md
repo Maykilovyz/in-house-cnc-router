@@ -22,3 +22,4 @@ Aqui fica o que aconteceu de verdade: decisões, medidas, fotos, gastos e erros.
 | 2026-12-16 | 2 | [Base, freio do Z e cabo de emergência](2026-12-16-base-freio-cabo.md) |
 | 2026-12-16 | 2 | [Novo motor do Z](2026-12-16-motor-z.md) |
 | 2026-12-16 | 2 | [Driver e redutor do Z](2026-12-16-driver-z.md) |
+| 2026-12-16 | 2 | [Projeto final do Z e correção do X e do Y](2026-12-16-eixo-z-final.md) |

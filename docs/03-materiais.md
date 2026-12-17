@@ -27,14 +27,14 @@ Uma foto nítida da etiqueta costuma bastar.
 - 🛒 **Sensor e DDCS:** os PNP serão trocados por NPN NF. [Detalhes](../maquina/3-mecatronica.md).
 - ⚠️ **Spindle e inversor:** 7,9 A contra 7,3 A. O inversor será mantido, com a corrente limitada e medida. [Detalhes](../maquina/2-eletrica.md).
 - ✅ **Motores e drivers do X e do Y:** 34120 com HSS86, `SW1` em off.
-- ✅ **Motor do Z e STR8:** compatíveis, com o seletor em `7`; confirme a corrente na etiqueta do motor. O HSS86 não serve. [Detalhes](../maquina/3-mecatronica.md#driver-do-z).
+- ✅ **Motor do Z e STR8:** o HT23-401 tem posição própria no driver, a `6`. [Detalhes](../maquina/eixo-z.md).
 - **DDCS:** duas fontes de 24 VCC, separadas da fonte dos drivers.
 
 Para estimar a fonte dos drivers:
 
 ```
 corrente estimada = soma das correntes por fase × 0,67
-3 motores de 6 A e 1 de até 3 A: (18 + 3) × 0,67 ≈ 14 A
+3 motores de 6 A e 1 de 4,2 A: (18 + 4,2) × 0,67 ≈ 15 A
 ```
 
 A fonte de 25 A atende.
@@ -44,10 +44,10 @@ A fonte de 25 A atende.
 - [ ] 1 barra de 2 m da mesma cremalheira, para o X
 - [ ] 1 barra de metalon galvanizado 100 × 100 × 3 mm
 - [ ] 6 sensores indutivos NPN NF
-- [ ] Freio de 24 V para o Z, que trave sem energia
-- [ ] Fusível de 6,25 A e relé de interface para o STR8
+- [ ] Motor do Z com freio: [Kalatec KTC-HT23-401-BRAKE](https://www.kalatec.com.br/motor-de-passo-nema-23-com-freio/)
+- [ ] Para o Z: fusível de 6,25 A, 2 relés de 24 V e 1 temporizador de 1 s
 - [ ] Cabo de emergência: 2 chaves WEG CEC-ME31A, 2 kits de 10 m e 2 molas de segurança
-- [ ] Acoplamento e suporte do motor do Z
+- [ ] Acoplamento flexível de 6,35 × 10 mm e suporte NEMA 23, para o Z
 - [ ] Barra chata de 8 a 10 mm, para as guias e cremalheiras
 - [ ] Proteções definidas pelo engenheiro
 

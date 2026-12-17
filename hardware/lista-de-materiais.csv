@@ -16,7 +16,7 @@ Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situa�
 1. Mecânica,Suporte ajustável do pinhão,Com trava axial,3,un,,,A confirmar
 1. Mecânica,Fuso do Z com castanha,"Esferas 1605 x 300 mm, com suporte da castanha; avanço de 5 mm",1,conjunto,,Mercado Livre,Modelo informado
 1. Mecânica,Mancais do fuso,"BK12 e BF12, do mesmo conjunto",1,conjunto,,Mercado Livre,Modelo informado
-1. Mecânica,Acoplamento e suporte do motor do Z,Saída do redutor para a ponta de 10 mm do fuso; medir,1,conjunto,,,A confirmar
+1. Mecânica,Acoplamento e suporte do motor do Z,"Acoplamento flexível 6,35 x 10 mm, 2 N.m ou mais; suporte NEMA 23",1,conjunto,,,A comprar
 1. Mecânica,Batentes mecânicos,Dois por eixo; dois por lado no Y,8,un,,,A confirmar
 1. Mecânica,Esteiras porta-cabos,X e Y,2,un,,,A confirmar
 1. Mecânica,Coifa e aspiração,Para cavaco de alumínio e plástico,1,conjunto,,,A confirmar
@@ -30,11 +30,12 @@ Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situa�
 2. Elétrica,Spindle Tecmaf 3 CV,"TVS-47-2.2-20: 2,2 kW, 18.000 rpm, 300 Hz, 7,9 A em 220 V, ER20, ar forçado",1,un,,Tecmaf,Modelo informado
 2. Elétrica,"Cabos, bornes e aterramento",Conforme projeto,1,conjunto,,,A confirmar
 3. Mecatrônica,Motor de passo com encoder (X e Y),"Tecmaf TMA.ES.34120, NEMA 34, 12 N.m, 6 A",3,un,,Tecmaf,Modelo informado
-3. Mecatrônica,Motor de passo do Z,"NEMA 23, 20 kgf.cm (2,0 N.m), 4 fios, sem encoder; confirmar corrente e eixo duplo",1,un,,Mercado Livre,Modelo informado
-3. Mecatrônica,Redutor planetário do Z,"NEMA 23, 10:1",1,un,,,Informado; falta modelo
-3. Mecatrônica,Freio do Z,"24 VCC, trava sem energia, 0,5 N.m ou mais, no eixo traseiro do motor",1,un,,,A confirmar
+3. Mecatrônica,Motor de passo do Z,"KTC-HT23-401-BRAKE: NEMA 23, 1,9 N.m, 8 fios, 4,2 A em paralelo, com freio de 24 V",1,un,,Kalatec,A comprar
+3. Mecatrônica,Motor NEMA 23 de 20 kgf.cm,"4 fios, sem freio; reserva",1,un,,Mercado Livre,Reserva
+3. Mecatrônica,Redutor planetário 10:1,"NEMA 23; fora do projeto do Z",1,un,,,Reserva
+3. Mecatrônica,Temporizador do freio do Z,"24 VCC, 1 s ao ligar",1,un,,,A comprar
 3. Mecatrônica,Driver digital para motor com encoder,"Tecmaf TMA.DES.HSS86, 30 a 110 VCC; 3 em uso no X e no Y",3,un,,Tecmaf,Modelo informado
-3. Mecatrônica,Driver do Z,"Applied Motion STR8 (5000-158), 24 a 75 VCC, até 8 A de pico; usar o seletor em 7",1,un,,Applied Motion,Modelo informado
+3. Mecatrônica,Driver do Z,"Applied Motion STR8 (5000-158), 24 a 75 VCC, até 8 A de pico; usar o seletor em 6",1,un,,Applied Motion,Modelo informado
 3. Mecatrônica,Fusível do driver do Z,"6,25 A, no V+ do STR8",1,un,,,A comprar
 3. Mecatrônica,Sensor indutivo,"NPN, NF, 24 VCC, 4 mm (M12) ou 8 mm (M18); substitui os PNP",6,un,,,A comprar
 3. Mecatrônica,Controladora DDCS V3.1,4 eixos,1,un,,,Modelo informado

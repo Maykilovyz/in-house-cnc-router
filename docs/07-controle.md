@@ -17,12 +17,14 @@ Não atualize o firmware sem necessidade: a atualização pode substituir toda a
 
 | Eixo | Passos por mm no exemplo | Velocidade inicial | Aceleração inicial |
 |---|---|---|---|
-| X e Y | **33,333** | 1000 mm/min | 50 mm/s² |
-| Z, com redutor 10:1 | **4000** | 200 mm/min | 30 mm/s² |
+| X e Y (`#34` e `#35`) | **66,667** | 1000 mm/min | 50 mm/s² |
+| Z (`#36`) | **400** | 600 mm/min | 100 mm/s² |
 
-X e Y: pinhão de 24 dentes (120 mm por volta) e driver em **4000** pulsos por volta. Z: fuso 1605 (5 mm por volta), redutor **10:1** e driver em **2000**; com outra relação, multiplique 400 por ela. Não passe de **300 mm/min** no Z, nem no movimento rápido nem no Aspire. Se mudar as chaves do driver, recalcule na [etapa 2](02-projeto.md).
+X e Y: pinhão de 24 dentes (120 mm por volta) e driver em **8000** pulsos por volta. Z: fuso 1605 (5 mm por volta), sem redutor e driver em **2000**. Todos os parâmetros do Z estão em [Eixo Z pronto para montar](../maquina/eixo-z.md#5-parâmetros-da-ddcs). Se mudar as chaves do driver, recalcule na [etapa 2](02-projeto.md).
 
-Confira na tela a unidade do parâmetro de equivalência de pulsos antes de digitar o valor.
+- A DDCS só aceita **50 passos por mm ou mais**.
+- Coloque o `#15` em `0`. Em `1`, que vem de fábrica, ela **ignora a velocidade do programa** e usa uma velocidade fixa.
+- Confira o nome do parâmetro na tela antes de mudar: o número pode variar com o firmware.
 
 ## 3. Entradas
 

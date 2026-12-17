@@ -16,6 +16,8 @@ flowchart LR
 | [3. Mecatrônica](3-mecatronica.md) | Motores com encoder, drivers digitais, sensores e controladora DDCS V3.1 |
 | [4. Adequação à NR-12](4-nr12.md) | Requisitos de segurança e situação de cada um |
 
+🔧 **Para montar o Z:** [Eixo Z pronto para montar](eixo-z.md), com peças, ligação, parâmetros e testes.
+
 Cada página diz **o que** a máquina tem. O **como montar** está nos [guias passo a passo](../docs/00-fundamentos.md).
 
 **Situação das peças:** ✅ confirmada · 🔎 falta o modelo ou a medida · ➕ complemento sugerido, ainda não confirmado

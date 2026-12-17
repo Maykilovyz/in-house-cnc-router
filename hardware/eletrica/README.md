@@ -12,7 +12,7 @@ Guarde aqui o esquema real do painel, a tabela de fios e os ajustes dos drivers.
 
 | Eixo | Modelo | Corrente | Pulsos por volta |
 |---|---|---|---|
-| X | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 4000 |
-| Y esquerdo | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 4000 |
-| Y direito | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 4000 |
-| Z | Applied Motion STR8 | Seletor em `7`, 70%: cerca de 2,4 A de pico | 2000 |
+| X | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 8000 |
+| Y esquerdo | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 8000 |
+| Y direito | TMA.DES.HSS86 | Motor de 6 A, `SW1` off | 8000 |
+| Z | Applied Motion STR8 | Seletor em `6`, 80%: 4 A de pico | 2000 |

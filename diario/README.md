@@ -19,3 +19,4 @@ Aqui fica o que aconteceu de verdade: decisões, medidas, fotos, gastos e erros.
 | 2026-12-16 | 2 | [Tubo da estrutura](2026-12-16-tubo-estrutura.md) |
 | 2026-12-16 | 6 | [Fonte dos drivers](2026-12-16-fonte-drivers.md) |
 | 2026-12-16 | 2 | [Decisões do projeto](2026-12-16-decisoes.md) |
+| 2026-12-16 | 2 | [Base, freio do Z e cabo de emergência](2026-12-16-base-freio-cabo.md) |

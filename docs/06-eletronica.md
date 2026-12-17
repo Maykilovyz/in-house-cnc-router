@@ -52,9 +52,23 @@ Sem a segunda fonte, as entradas e saídas não funcionam.
 4. Ajuste as chaves dos drivers pela [tabela da parte 3](../maquina/3-mecatronica.md#chaves-do-driver): X e Y com `SW1` em off e 4000 pulsos; Z com `SW1` em on e 1600 pulsos.
 5. Antes de ligar os dois drivers do Y juntos, confirme a corrente da saída ou use um distribuidor de sinal.
 6. Leve os alarmes ao circuito de parada. **Se um lado do Y parar, o outro precisa parar também.**
-7. Ligue o freio do Z por relé, de modo que ele trave sem energia.
+7. Ligue o freio do Z conforme a seção abaixo.
 
 > Nunca conecte ou desconecte um motor com o driver energizado.
+
+## Freio do Z
+
+O freio **solta com 24 VCC e trava sem energia**. A lógica, a ser fechada no projeto do quadro:
+
+| Momento | O que precisa acontecer |
+|---|---|
+| Ligar | O driver energiza o motor **primeiro**; o freio solta depois, com cerca de 1 s de atraso |
+| Emergência ou falta de energia | O freio trava na hora |
+| Alarme do driver do Z | O freio trava na hora |
+
+- Alimente o freio pela fonte de 24 V, por contato de relé, nunca pela saída da DDCS.
+- Coloque supressor (diodo ou varistor) na bobina e some a corrente dela à da fonte.
+- **Teste com o Z apoiado em um calço:** desligue a energia e confira se ele não desce.
 
 ## Spindle e inversor
 

@@ -20,9 +20,10 @@ O ponto de partida foi um TCC da UNAMA; medidas, peças e cálculos são própri
 | Pendência | O que fazer |
 |---|---|
 | O cabo de emergência **não substitui** grade ou cortina de luz | Definir com o engenheiro: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
-| O Z pode descer sem energia | Acrescentar freio: [etapa 2](docs/02-projeto.md#5-eixo-z-fuso) |
+| O Z pode descer sem energia | Motor com freio, modelo sugerido: [etapa 2](docs/02-projeto.md#freio-do-z-modelo-sugerido) |
 | O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
 | O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
+| O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
 | Faltam cremalheira do X, metalon e sensores NPN | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
 
 ## O caminho

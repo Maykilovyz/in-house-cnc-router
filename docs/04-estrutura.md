@@ -33,6 +33,8 @@ Proteja o aço contra ferrugem, mas não pinte as faces de apoio das guias nem o
 
 ### 3. Preparar o apoio das guias
 
+As longarinas têm 5,90 m, e as guias, 6,00 m. Esmerilhe a solda entre a longarina e os fechamentos, para não ficar degrau.
+
 1. Solde uma barra chata de 8 a 10 mm ao longo das guias e das cremalheiras. A rosca vai nela, **não na parede do tubo**.
 2. Verifique se as duas faces de apoio estão no mesmo plano. Se puder, usine as barras depois da solda.
 3. Corrija com calços, nunca forçando a guia com o parafuso.

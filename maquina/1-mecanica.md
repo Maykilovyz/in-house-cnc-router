@@ -34,16 +34,16 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 
 | Eixo | Guias | Patins | Situação |
 |---|---|---|---|
-| X | 2, de cerca de 2 m | 4 | ✅ modelo · 🔎 quantidade |
-| Y | 2 linhas de 6 m: 4 m + 2 m cada | 4 | ✅ modelo · 🔎 quantidade |
-| Z | 2, conforme o curso | 4 | 🔎 mesmo modelo? |
+| X | 2 de 2 m | 4 | ✅ |
+| Y | 2 linhas de 6 m: 4 m + 2 m cada | 4 | ✅ |
+| Z | 2 de 0,50 m | 4 | ✅ |
 
 | Peça | Dados |
 |---|---|
 | [Guia HGR20](https://loja.tecmaf.com.br/movimentacao-linear/guia-linear-patim/guia-linear-20mm-hgr20-barra-de-4-metros) | 20 mm, barras de até 4 m, parafusos **M5**, 2,21 kg/m |
 | [Patim com aba HGW-20CC](https://loja.tecmaf.com.br/movimentacao-linear/patim-com-aba/patim-com-aba-20mm-blindado) | Blindado, com bico para graxa |
 
-**Para comprar ou conferir:** X e Y pedem cerca de 16 m de guia (4 barras de 4 m) e 8 patins. O Z pede mais 4 patins e dois pedaços de guia.
+**Há 17 m de guia e 12 patins:** 4 m no X, 12 m no Y e 1 m no Z, com 4 patins em cada eixo. As quantidades estão completas.
 
 **Emendas do Y:** monte um lado com 4 + 2 m e o outro com 2 + 4 m, para as emendas não ficarem uma em frente à outra.
 
@@ -112,7 +112,7 @@ Uma loja informa [210 mm de deslocamento máximo](https://www.casadomecanico.com
 ## Cuidados com a cremalheira helicoidal
 
 1. **Cremalheira e pinhão têm hélices de sentidos opostos**, com o mesmo módulo e o mesmo ângulo. Pinhão de dentes retos não serve.
-2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e, sem redutor, o esforço vai para o **eixo do motor**: cerca de 100 N quando o pinhão empurra com 283 N. Confirme com a Tecmaf a carga axial e radial que o motor aceita. Se passar do limite, apoie o pinhão em um mancal próprio.
+2. **A hélice empurra o pinhão de lado.** O pinhão precisa de trava axial, e, sem redutor, o esforço vai para o **eixo do motor**: cerca de 100 N quando o pinhão empurra com 283 N. Um motor parecido aceita só 60 N nesse sentido: [veja a conta](../docs/02-projeto.md#motores-de-x-e-y) e prefira apoiar o pinhão em um mancal próprio.
 3. **Nas emendas**, use um pedaço de cremalheira com a hélice **oposta** como gabarito, encaixado sobre a junta.
 4. **O passo é diferente do de dentes retos** quando o módulo informado é o normal:
 
@@ -134,10 +134,10 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 
 - [x] Tubo da base
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
-- [ ] Comprar 1 barra de cremalheira para o X e cerca de 2 de metalon
-- [ ] Confirmar a montagem de 6,10 m sem emenda
+- [ ] Comprar 1 barra de cremalheira para o X e 1 de metalon
+- [x] Base: longarinas de 5,90 m e fechamentos nas pontas
 - [ ] Peso do pórtico completo, com spindle (6,5 kg) e quatro motores (21,7 kg no total)
-- [ ] Quantas guias e patins há
+- [x] Guias e patins: 17 m e 12 un
 - [x] Módulo e número de dentes do pinhão
 - [ ] Hélice direita na cremalheira e 400 dentes por barra
 - [ ] Diâmetro do eixo do motor, para o furo do pinhão

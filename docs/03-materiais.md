@@ -10,7 +10,6 @@ Uma foto nítida da etiqueta costuma bastar.
 
 | Peça | Anotar |
 |---|---|
-| Guias e patins | Quantidade |
 | Cremalheira | Sentido da hélice e dentes por barra |
 | Pinhão | Furo final, conforme o eixo do motor |
 | Fuso | Curso real e diâmetro da ponta |
@@ -42,9 +41,10 @@ A fonte de 25 A atende.
 ## O que falta comprar
 
 - [ ] 1 barra de 2 m da mesma cremalheira, para o X
-- [ ] Cerca de 2 barras de metalon 100 × 100 × 3 mm
+- [ ] 1 barra de metalon galvanizado 100 × 100 × 3 mm
 - [ ] 6 sensores indutivos NPN NF
-- [ ] Freio para o Z
+- [ ] Motor com freio para o Z: sugestão, Tecmaf TMA-ES-34120F
+- [ ] Cabo de emergência: 2 chaves WEG CEC-ME31A, 2 kits de 10 m e 2 molas de segurança
 - [ ] Acoplamento e suporte do motor do Z
 - [ ] Barra chata de 8 a 10 mm, para as guias e cremalheiras
 - [ ] Proteções definidas pelo engenheiro

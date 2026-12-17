@@ -33,7 +33,7 @@ flowchart LR
 
 Os motores são parecidos por fora: **leia a etiqueta antes de montar**. Trocar um do Y pelo do Z deixaria o pórtico com força desigual.
 
-> ⚠️ **O Z pode descer sem energia.** O fuso de esferas não segura o peso e o motor não tem freio. [Opções](../docs/02-projeto.md#5-eixo-z-fuso).
+> ⚠️ **O Z pode descer sem energia.** O fuso de esferas não segura o peso e o motor não tem freio. **Sugestão:** trocar pelo [34120F, com freio](../docs/02-projeto.md#freio-do-z-modelo-sugerido). Nesse caso, o `SW1` do Z também fica em off.
 
 O encoder permite ao driver perceber e corrigir atraso. Se o erro passar do limite, o driver entra em alarme.
 
@@ -162,7 +162,7 @@ Reúna as saídas de alarme dos drivers, por relés de interface, em um circuito
 - [x] Motores: 34120 no X e no Y; 34080 no Z
 - [x] Decisão: trocar os sensores por NPN NF
 - [ ] Modelo dos sensores novos
-- [ ] Solução para o Z não descer sem energia
+- [ ] Confirmar a troca do motor do Z pelo 34120F, com freio
 - [ ] Versão do firmware
 
 ## Como montar

@@ -1,17 +1,18 @@
 Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situação
-1. Mecânica,Estrutura da base,"Metalon galvanizado 100 x 100 x 3 mm, barra de 6 m; base e pórtico; há 6, faltam cerca de 2",8,barra,,,Comprado; falta parte
+1. Mecânica,Estrutura da base,"Metalon galvanizado 100 x 100 x 3 mm, barra de 6 m; base e pórtico; há 6, falta 1",7,barra,,,Comprado; falta parte
 1. Mecânica,Barra chata de reforço,"8 a 10 mm de espessura, sob guias e cremalheiras do Y",12,m,,,A confirmar
 1. Mecânica,Pórtico: laterais e travessa,Mesmo metalon da base; travessa com 2 tubos sobrepostos,1,conjunto,,,Incluído na estrutura
 1. Mecânica,Carro do X e placa do Z,A informar,1,conjunto,,,Informado; falta modelo
 1. Mecânica,Mesa e chapa de sacrifício,A informar,1,conjunto,,,A confirmar
 1. Mecânica,Pés niveladores e fixação,Conforme projeto,14,un,,,A confirmar
 1. Mecânica,"Parafusos, porcas e arruelas",Conforme projeto,1,conjunto,,,A confirmar
-1. Mecânica,Guia linear do X,"HGR20, 2 de cerca de 2 m; parafusos M5",4,m,,Tecmaf,Modelo informado
-1. Mecânica,Guia linear do Y,"HGR20, 4 m + 2 m por lado",12,m,,Tecmaf,Modelo informado
-1. Mecânica,Guia linear do Z,Conforme curso,2,un,,,Informado; falta modelo
-1. Mecânica,Patins,"HGW-20CC com aba, blindado; 4 em X, 4 em Y e 4 em Z",12,un,,Tecmaf,Modelo informado
+1. Mecânica,Guia linear do X,"HGR20, 2 de 2 m; parafusos M5",4,m,,Tecmaf,Comprado
+1. Mecânica,Guia linear do Y,"HGR20, 4 m + 2 m por lado",12,m,,Tecmaf,Comprado
+1. Mecânica,Guia linear do Z,"HGR20, 2 de 0,50 m",1,m,,Tecmaf,Comprado
+1. Mecânica,Patins,"HGW-20CC com aba, blindado; 4 por eixo",12,un,,Tecmaf,Comprado
 1. Mecânica,Cremalheira helicoidal,"Tecmaf TMA-CHF-M1.5-Q8: módulo 1,5, 17 x 17 x 2000 mm; há 6 para o Y, falta 1 para o X",7,barra,,Tecmaf,Comprado; falta parte
 1. Mecânica,Pinhão helicoidal,"Tecmaf TMA-PH-M1.5-Z24: 24 dentes, hélice esquerda, furo de 10 mm a abrir",3,un,,Tecmaf,Modelo informado
+1. Mecânica,Mancal de apoio do pinhão,Para aliviar o eixo do motor; definir no CAD,3,un,,,A confirmar
 1. Mecânica,Suporte ajustável do pinhão,Com trava axial,3,un,,,A confirmar
 1. Mecânica,Fuso do Z com castanha,"Esferas 1605 x 300 mm, com suporte da castanha; avanço de 5 mm",1,conjunto,,Mercado Livre,Modelo informado
 1. Mecânica,Mancais do fuso,"BK12 e BF12, do mesmo conjunto",1,conjunto,,Mercado Livre,Modelo informado
@@ -30,7 +31,7 @@ Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situa�
 2. Elétrica,"Cabos, bornes e aterramento",Conforme projeto,1,conjunto,,,A confirmar
 3. Mecatrônica,Motor de passo com encoder (X e Y),"Tecmaf TMA.ES.34120, NEMA 34, 12 N.m, 6 A",3,un,,Tecmaf,Modelo informado
 3. Mecatrônica,Motor de passo com encoder (Z),"Tecmaf TMA.ES.34080, NEMA 34, 8 N.m; sem freio",1,un,,Tecmaf,Modelo informado
-3. Mecatrônica,Freio do Z,"24 VCC, trava sem energia",1,un,,,A comprar
+3. Mecatrônica,Freio do Z,"Sugestão: trocar o motor do Z pelo Tecmaf TMA-ES-34120F, com freio de 24 VCC",1,un,,Tecmaf,A confirmar
 3. Mecatrônica,Driver digital para motor com encoder,"Tecmaf TMA.DES.HSS86, 30 a 110 VCC",4,un,,Tecmaf,Modelo informado
 3. Mecatrônica,Sensor indutivo,"NPN, NF, 24 VCC, 4 mm (M12) ou 8 mm (M18); substitui os PNP",6,un,,,A comprar
 3. Mecatrônica,Controladora DDCS V3.1,4 eixos,1,un,,,Modelo informado
@@ -39,7 +40,9 @@ Grupo,Item,Especificação,Quantidade,Unidade,Preço unitário,Fornecedor,Situa�
 4. NR-12,"Apreciação de riscos, projeto e ART",Profissional legalmente habilitado,1,serviço,,,A confirmar
 4. NR-12,Painel de segurança Safety Box,"SDS Automação: relé de segurança, 2 contatores, 1 emergência e 1 sensor magnético; até 2 CV em 220 V",1,un,,Mercado Livre,Modelo informado; incompatível
 4. NR-12,Botão de emergência,"Com trava; um em cada ponta, no mínimo",2,un,,,A confirmar
-4. NR-12,Cabo de emergência com chaves,"Chave tracionada própria para emergência, ligada ao relé de segurança",1,conjunto,,,A confirmar
+4. NR-12,Cabo de emergência com chaves,"WEG CEC-ME31A: 3 NF + 1 NA, IP67; uma por lado",2,un,,Mercado Livre,A comprar
+4. NR-12,Kit do cabo de emergência,"WEG ACEC-K10G: cabo de 10 m, 5 olhais e tensionador",2,un,,,A comprar
+4. NR-12,Mola de segurança do cabo,WEG ACEC-SI,2,un,,,A comprar
 4. NR-12,Relé ou controlador de segurança,Há um no Safety Box; confirmar categoria e entradas,1,un,,,A confirmar
 4. NR-12,Contatoras de segurança,Dimensionadas para inversor e drivers; conforme apreciação de riscos,2,un,,,A confirmar
 4. NR-12,Botão de rearme,Fora da zona de perigo,1,un,,,A confirmar

@@ -52,15 +52,14 @@ Uma mesa móvel de 6 m pediria cerca de 12 m de espaço. Com pórtico móvel, a 
 
 ### 6,10 m sem emenda
 
-A barra tem 6,00 m. Dá para chegar a 6,10 m sem emendar a longarina, com um tubo atravessado na ponta:
+**Decisão:** longarinas de 5,90 m, com um tubo de 2,20 m atravessado em cada ponta:
 
 ```
-longarina de 6,00 m + 1 tubo de fechamento de 0,10 m = 6,10 m
+0,10 m (fechamento) + 5,90 m (longarina) + 0,10 m (fechamento) = 6,10 m
 ```
 
-As guias e as três barras de cremalheira de cada lado ficam nos 6,00 m da longarina.
-
-- [ ] Confirmar se é essa a montagem
+- Os fechamentos vão **na mesma altura** das longarinas. A guia e a cremalheira têm 6,00 m: centralizadas, passam 5 cm sobre o tubo de cada ponta.
+- Esmerilhe a solda dessa junta e leve a barra chata por cima dela, para as guias não encontrarem degrau.
 
 ### Travessa do pórtico
 
@@ -84,17 +83,25 @@ Com metade de um pórtico de 120 kg entre pés a cada 1 m, a longarina cede cerc
 
 ### Quantidade de metalon
 
-| Uso | Metros |
-|---|---|
-| 2 longarinas de 6,00 m | 12,0 |
-| 1 fechamento de 2,20 m | 2,2 |
-| 6 travessas de 2,00 m | 12,0 |
-| 14 pés de cerca de 0,50 m | 7,0 |
-| Travessa do pórtico: 2 tubos de 2,20 m | 4,4 |
-| Laterais do pórtico: 4 tubos de cerca de 0,70 m | 2,8 |
-| **Total** | **cerca de 40 m** |
+| Peça | Corte | Quantidade |
+|---|---|---|
+| Longarinas | 5,90 m | 2 |
+| Fechamentos das pontas | 2,20 m | 2 |
+| Travessas internas, a cada 1 m | 2,00 m | 5 |
+| Travessa do pórtico, dupla | 2,20 m | 2 |
+| Laterais do pórtico, estimadas | 0,70 m | 4 |
+| Pés, estimados | 0,50 m | 14 |
 
-Há **6 barras, ou 36 m**. Com as perdas de corte, preveja **mais 2 barras**. Três travessas de 2,00 m não saem de uma barra de 6 m, porque o corte da serra também consome material: use 1,99 m ou redistribua os cortes.
+**Plano de corte** (barras de 6 m, com 3 mm por corte):
+
+| Barra | Cortes | Sobra |
+|---|---|---|
+| 1 e 2 | 5,90 | 0,10 m cada |
+| 3 e 4 | 2,20 + 2,20 + 3 × 0,50 | 0,08 m cada |
+| 5 e 6 | 2,00 + 2,00 + 2 × 0,70 + 0,50 | 0,08 m cada |
+| 7 | 2,00 + 6 × 0,50 | 0,98 m |
+
+São **7 barras: falta 1**, pois há 6. Confirme no CAD a altura dos pés e das laterais antes de cortar.
 
 **Transporte:** soldada, a base vira uma peça só de 2,20 × 6,10 m. Confira portas e içamento antes de soldar.
 
@@ -139,7 +146,17 @@ força por lado = 6 × 0,9 ÷ 0,0191 ≈ 283 N
 dois lados     ≈ 565 N, contra 190 N estimados
 ```
 
-A força atende, com cerca do triplo do necessário. Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **28 kg**.
+A força atende, com cerca do triplo do necessário. **O limite pode ser o eixo do motor.** O pinhão helicoidal, montado direto nele, empurra nos dois sentidos:
+
+| Situação | Para o lado (radial) | Ao longo do eixo (axial) |
+|---|---|---|
+| Uso normal, 95 N por lado | 102 N | 34 N |
+| Pico, 283 N por lado | **303 N** | **100 N** |
+| Limite de um [motor NEMA 34 parecido](https://kalatec.com.br/motor-de-passo-90kg-cm) | 220 N | 60 N |
+
+No uso normal, atende; no pico, passa do limite. Comece com aceleração baixa e **apoie o pinhão em um mancal próprio**, se houver espaço. Confirme os limites do 34120 com a Tecmaf.
+
+Refaça a conta com o peso real: só o spindle e os quatro motores somam cerca de **28 kg**.
 
 **Velocidade com 48 V:** pela estimativa, o motor mantém metade do torque até cerca de 275 rpm, ou 33.000 mm/min. A fonte não limita X e Y.
 
@@ -180,13 +197,26 @@ A carga dinâmica de um fuso equivalente é de 7.600 N. Em uma batida, o motor p
 
 1. Acelere devagar e mantenha os limites por software ativos.
 2. Use batentes com amortecimento.
-3. **Resolva a queda do Z sem energia.** O motor informado não tem freio:
+3. **Trave o Z sem energia.** O motor 34080 não tem freio.
 
-| Opção | Observação |
+### Freio do Z: modelo sugerido
+
+**Trocar o motor do Z pelo [Tecmaf TMA-ES-34120F](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-com-freio-eletromagnetico-easy-servo-driver-13)**, com freio eletromagnético de fábrica.
+
+| Dado | Valor |
 |---|---|
-| [NEMA 34 de 12 N·m com freio de 24 VCC](https://loja.tecmaf.com.br/motores-de-passo-e-componentes-cnc/easy-servo-com-encoder/motor-de-passo-com-encoder-12-0-nm-com-freio-eletromagnetico-easy-servo-driver-13) | Mesmo driver, com a chave `SW1` em off; força ainda maior sobre o fuso |
-| Freio separado no fuso | Mantém o motor atual |
-| Mola a gás ou contrapeso | Reduz a queda, mas não trava |
+| Torque | 12 N·m, 6 A |
+| Freio | 24 VCC; segura quando está **sem energia** |
+| Driver | O mesmo HSS86, com `SW1` em **off** |
+| Peso | 6,3 kg |
+
+**Por que este:** o freio já vem alinhado com o eixo, e o driver que você tem serve. Um freio separado exigiria outra ponta no fuso, porque a do lado do BF12 termina dentro do mancal. O 34080 fica de reserva.
+
+**Cuidado:** ele é mais forte que o 34080 e aumenta o risco em uma batida. Limites, batentes e aceleração baixa ficam ainda mais importantes.
+
+**Força necessária:** um conjunto de 20 kg pede só cerca de 0,16 N·m no fuso. Confirme com a Tecmaf o torque do freio; 2 N·m já sobram.
+
+**Alternativa:** motor de 8,8 N·m com freio da [Kalatec](https://kalatec.com.br/motor-de-passo-90kg-cm), indicado por ela para eixo vertical com fuso. Consulte se há versão com freio **e** encoder e se funciona com o HSS86.
 
 Fuso de esferas **não segura o peso sozinho**: o motor do Z precisa de freio que trave sem energia. Fuso trapezoidal de avanço pequeno costuma segurar, mas tem mais folga. Teste o seu.
 
@@ -224,7 +254,7 @@ Monte em CAD (FreeCAD, SketchUp ou Fusion) com as medidas reais das peças. Conf
 
 - [x] A tabela de uso estiver preenchida
 - [x] A altura de 70 cm estiver esclarecida: é a da mesa
-- [ ] A montagem de 6,10 m sem emenda estiver confirmada no CAD
+- [x] A montagem de 6,10 m sem emenda estiver definida
 - [ ] A estrutura estiver validada por profissional
 - [ ] Peso do pórtico e margem dos motores estiverem calculados
 - [ ] O CAD mostrar os cursos sem colisão

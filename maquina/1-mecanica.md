@@ -52,7 +52,7 @@ Tudo o que sustenta, guia e transmite o movimento. Medidas externas: **2,20 m de
 | Item | Quantidade esperada | Situação |
 |---|---|---|
 | [Cremalheira helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/cremalheira-helicoidal/cremalheira-helicoidal-furada-modulo-1-5-q8) do Y | 6 barras de 2 m, 3 por lado | ✅ |
-| A mesma cremalheira no X | 1 barra de 2 m | ❌ **falta comprar** |
+| A mesma cremalheira no X | 1 barra de 2 m | ✅ |
 | [Pinhão helicoidal](https://loja.tecmaf.com.br/movimentacao-linear/engrenagem-helicoidal/engrenagem-helicoidal-modulo-1-5-24-dentes) | 3: um no X, dois no Y | ✅ modelo · 🔎 quantidade |
 | Redutor no X e no Y | Não usa | ✅ motor direto no pinhão |
 | Suporte ajustável do pinhão | 3 | ➕ |
@@ -135,7 +135,7 @@ Usar a conta errada daria um erro de cerca de 6% nas peças. O ângulo vem de ou
 
 - [x] Tubo da base
 - [x] Quantidade: 6 barras de metalon e 6 de cremalheira
-- [ ] Comprar 1 barra de cremalheira para o X e 3 de metalon
+- [x] Comprar 1 barra de cremalheira para o X e 3 de metalon
 - [x] Correções do [desenho v01](../hardware/cad/base-e-portico.md) aprovadas
 - [ ] Desenho v02
 - [x] Base: longarinas de 5,90 m e fechamentos nas pontas

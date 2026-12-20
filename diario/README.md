@@ -24,3 +24,4 @@ Aqui fica o que aconteceu de verdade: decisões, medidas, fotos, gastos e erros.
 | 2026-12-16 | 2 | [Driver e redutor do Z](2026-12-16-driver-z.md) |
 | 2026-12-16 | 2 | [Projeto final do Z e correção do X e do Y](2026-12-16-eixo-z-final.md) |
 | 2026-12-17 | 2 | [Primeiro desenho da base e do pórtico](2026-12-17-desenho-base.md) |
+| 2026-12-20 | 3 | [Compras da estrutura e dos sensores](2026-12-20-compras.md) |

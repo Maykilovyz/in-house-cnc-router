@@ -85,7 +85,7 @@ Com metade de um pórtico de 120 kg entre pés a cada 1 m, a longarina cede no m
 
 ### Quantidade de metalon
 
-O desenho v01 tem um quadro em cima e outro embaixo, com travessas internas nos dois. Com a ponte dupla e mais pés, já aprovados, são **9 barras de 6 m**. Há 6: **faltam 3**.
+O desenho v01 tem um quadro em cima e outro embaixo, com travessas internas nos dois. Com a ponte dupla e mais pés, já aprovados, são **9 barras de 6 m**. As 3 que faltavam **já foram compradas**.
 
 As peças e o plano de corte estão em [Base e pórtico: desenho v01](../hardware/cad/base-e-portico.md#quantidade-de-metalon). **Não corte antes da versão v02.**
 

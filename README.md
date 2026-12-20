@@ -16,6 +16,7 @@
 
 <p align="center">
   <a href="#em-que-pé-está">Andamento</a> ·
+  <a href="#o-que-ainda-falta-comprar">Compras</a> ·
   <a href="#o-que-o-projeto-já-ensinou">Aprendizados</a> ·
   <a href="#a-máquina">A máquina</a> ·
   <a href="#guias-passo-a-passo">Guias</a> ·
@@ -35,18 +36,29 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 
 ## Em que pé está
 
-| Fase | Situação |
-|---|---|
-| Projeto e contas | 🔧 [Primeiro desenho da estrutura](hardware/cad/base-e-portico.md) revisado; faltam a versão v02 e a validação do engenheiro |
-| Compra das peças | 🔧 A maior parte já chegou; [veja o que falta](docs/03-materiais.md#o-que-falta-comprar) |
-| Estrutura soldada | ⬜ A fazer |
-| Guias, cremalheiras e fuso | ⬜ A fazer |
-| Quadro elétrico | ⬜ A fazer |
-| Configuração e calibração | ⬜ A fazer |
-| **Primeiro corte em ACM** | ⬜ A fazer |
-| Proteções da NR-12 | ⬜ A definir com o engenheiro |
+| Fase | Progresso | Agora |
+|---|---|---|
+| 📐 Projeto | 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ 70% | Desenho v01 revisado; falta a v02 |
+| 🛒 Compras | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ 60% | 6 de 10 itens comprados; [o que falta](#o-que-ainda-falta-comprar) |
+| 🔥 Estrutura | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Espera a v02 |
+| ⚙️ Movimento | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Guias, cremalheiras e fuso |
+| ⚡ Elétrica | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Quadro e ligações |
+| 🎯 Calibração | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Ajustes e testes |
+| ✂️ **Primeiro corte** | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | A meta |
+| 🛡️ NR-12 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 30% | Proteções definidas pelo engenheiro; falta instalar |
 
-**Próximo passo:** desenhar a v02 da base, com mais apoios para a mesa e uma ponte mais firme, antes de cortar o metalon.
+**Próximo passo:** desenhar a v02 da base, com as [6 correções aprovadas](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar).
+
+### O que ainda falta comprar
+
+| | Item |
+|---|---|
+| ⬜ | Motor do Z com freio |
+| ⬜ | Fusível, 2 relés e 1 temporizador do Z |
+| ⬜ | Cabo de emergência |
+| ⬜ | Barra chata para guias e cremalheiras |
+
+✅ Já chegou: cremalheira do X, 3 barras de metalon, tubos da mesa, 6 sensores NPN, acoplamento e suporte do Z.
 
 <p align="center">
   <a href="hardware/cad/base-e-portico.md"><img src="hardware/cad/conjunto-base-portico-v01.png" alt="Desenho técnico da base e do pórtico, visto de lado e de cima" width="640"></a><br>
@@ -60,14 +72,14 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 
 | Pendência | O que fazer |
 |---|---|
-| O cabo de emergência **não substitui** grade ou cortina de luz | Definir com o engenheiro: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
+| O cabo de emergência **não substitui** grade ou cortina de luz | Proteções já definidas pelo engenheiro; registrar quais são: [parte 4](maquina/4-nr12.md#cabo-de-emergência) |
 | O Z pode descer sem energia | Comprar o motor com freio e seguir [Eixo Z pronto para montar](maquina/eixo-z.md) |
 | O Z não tem encoder | Conferir a profundidade a cada chapa |
 | O painel Safety Box suporta 2 CV e o spindle tem 3 CV | Não passar a potência por ele: [parte 4](maquina/4-nr12.md#painel-de-segurança-safety-box) |
 | O inversor de 7,3 A foi mantido para o spindle de 7,9 A | Limitar e medir a corrente em corte: [parte 2](maquina/2-eletrica.md) |
 | O pinhão pode sobrecarregar o eixo dos motores | Mancal de apoio e aceleração baixa: [etapa 2](docs/02-projeto.md#motores-de-x-e-y) |
 | O desenho da base precisa de correções | Incluir na v02 as [seis correções aprovadas](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar) antes de cortar |
-| Faltam cremalheira do X, metalon e sensores NPN | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
+| Faltam motor do Z, peças do freio, cabo de emergência e barra chata | [Lista do que comprar](docs/03-materiais.md#o-que-falta-comprar) |
 
 </details>
 

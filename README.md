@@ -113,6 +113,7 @@ flowchart LR
 | 🤖 [Mecatrônica](maquina/3-mecatronica.md) | Motores, drivers, sensores e controladora |
 | 🛡️ [Segurança NR-12](maquina/4-nr12.md) | Os requisitos da norma, item por item |
 | 🔩 [Eixo Z](maquina/eixo-z.md) | Um eixo completo: peças, ligação, parâmetros e testes |
+| 🔄 [Mapa de fluxo de valor](docs/mapa-fluxo-valor.md) | Do pedido à entrega: onde o trabalho agrega valor e onde espera |
 
 <details>
 <summary><strong>Ver a ficha técnica completa</strong></summary>

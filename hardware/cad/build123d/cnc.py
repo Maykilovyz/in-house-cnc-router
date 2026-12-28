@@ -1,7 +1,7 @@
 """Modelo paramétrico da CNC em build123d, versão v02.
 
     python cnc.py         gera saida/cnc.step e saida/cnc.glb
-    python cnc.py --ver   mostra no visualizador (deixe "python -m ocp_vscode" aberto)
+    python cnc.py --ver   mostra no visualizador (deixe "python -m ocp_viewer" aberto)
     python conferir.py    procura colisões e confere medidas e cortes
 
 Medidas em mm. X = largura (2200), Y = comprimento (6100), Z = altura.
@@ -372,7 +372,7 @@ def montar():
 if __name__ == "__main__":
     cnc = montar()
     if "--ver" in sys.argv:
-        from ocp_vscode import show
+        from ocp_viewer import show
         show(cnc)
     else:
         saida = Path(__file__).parent / "saida"

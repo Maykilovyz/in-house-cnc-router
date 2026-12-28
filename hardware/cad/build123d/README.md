@@ -22,7 +22,7 @@ python3 -m venv .venv
 
 | Comando | Resultado |
 |---|---|
-| `.venv/bin/python -m ocp_vscode` | Abre o visualizador; veja em <http://127.0.0.1:3939/viewer> |
+| `.venv/bin/python -m ocp_viewer` | Abre o visualizador; veja em <http://127.0.0.1:3939/viewer> |
 | `.venv/bin/python cnc.py --ver` | Mostra a máquina nele (rode em outro terminal) |
 | `.venv/bin/python cnc.py` | Gera o STEP e o GLB |
 | `.venv/bin/python conferir.py` | Procura colisões e confere medidas e cortes |

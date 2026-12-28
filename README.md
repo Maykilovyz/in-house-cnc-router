@@ -38,27 +38,25 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 
 | Fase | Progresso | Agora |
 |---|---|---|
-| 📐 Projeto | 🟩🟩🟩🟩🟩🟩🟩⬜⬜⬜ 70% | Desenho v01 revisado; falta a v02 |
-| 🛒 Compras | 🟩🟩🟩🟩🟩🟩⬜⬜⬜⬜ 60% | 6 de 10 itens comprados; [o que falta](#o-que-ainda-falta-comprar) |
-| 🔥 Estrutura | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Espera a v02 |
-| ⚙️ Movimento | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Guias, cremalheiras e fuso |
-| ⚡ Elétrica | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Quadro e ligações |
-| 🎯 Calibração | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | Ajustes e testes |
-| ✂️ **Primeiro corte** | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | A meta |
-| 🛡️ NR-12 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 30% | Proteções definidas pelo engenheiro; falta instalar |
+| Projeto | 70% | Desenho v01 revisado; falta a v02 |
+| Compras | 60% | 6 de 10 itens comprados; [o que falta](#o-que-ainda-falta-comprar) |
+| Estrutura | 0% | Espera a v02 |
+| Movimento | 0% | Guias, cremalheiras e fuso |
+| Elétrica | 0% | Quadro e ligações |
+| Calibração | 0% | Ajustes e testes |
+| **Primeiro corte** | 0% | A meta |
+| NR-12 | 30% | Proteções definidas pelo engenheiro; falta instalar |
 
 **Próximo passo:** conferir a v02 no [modelo 3D em build123d](hardware/cad/build123d/), que já tem as [6 correções aprovadas](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar).
 
 ### O que ainda falta comprar
 
-| | Item |
-|---|---|
-| ⬜ | Motor do Z com freio |
-| ⬜ | Fusível, 2 relés e 1 temporizador do Z |
-| ⬜ | Cabo de emergência |
-| ⬜ | Barra chata para guias e cremalheiras |
+- Motor do Z com freio
+- Fusível, 2 relés e 1 temporizador do Z
+- Cabo de emergência
+- Barra chata para guias e cremalheiras
 
-✅ Já chegou: cremalheira do X, 3 barras de metalon, tubos da mesa, 6 sensores NPN, acoplamento e suporte do Z.
+**Já chegou:** cremalheira do X, 3 barras de metalon, tubos da mesa, 6 sensores NPN, acoplamento e suporte do Z.
 
 <p align="center">
   <a href="hardware/cad/build123d/README.md"><img src="hardware/cad/build123d/vista-3d.png" alt="Modelo 3D da máquina completa, proposta v02" width="640"></a><br>
@@ -110,12 +108,12 @@ flowchart LR
 
 | Parte | O que você encontra |
 |---|---|
-| ⚙️ [Mecânica](maquina/1-mecanica.md) | Estrutura de metalon, guias, cremalheiras e fuso |
-| ⚡ [Elétrica](maquina/2-eletrica.md) | Quadro, inversor WEG e spindle de 3 CV |
-| 🤖 [Mecatrônica](maquina/3-mecatronica.md) | Motores, drivers, sensores e controladora |
-| 🛡️ [Segurança NR-12](maquina/4-nr12.md) | Os requisitos da norma, item por item |
-| 🔩 [Eixo Z](maquina/eixo-z.md) | Um eixo completo: peças, ligação, parâmetros e testes |
-| 🔄 [Mapa de fluxo de valor](docs/mapa-fluxo-valor.md) | Do pedido à entrega: onde o trabalho agrega valor e onde espera |
+| [Mecânica](maquina/1-mecanica.md) | Estrutura de metalon, guias, cremalheiras e fuso |
+| [Elétrica](maquina/2-eletrica.md) | Quadro, inversor WEG e spindle de 3 CV |
+| [Mecatrônica](maquina/3-mecatronica.md) | Motores, drivers, sensores e controladora |
+| [Segurança NR-12](maquina/4-nr12.md) | Os requisitos da norma, item por item |
+| [Eixo Z](maquina/eixo-z.md) | Um eixo completo: peças, ligação, parâmetros e testes |
+| [Mapa de fluxo de valor](docs/mapa-fluxo-valor.md) | Do pedido à entrega: onde o trabalho agrega valor e onde espera |
 
 <details>
 <summary><strong>Ver a ficha técnica completa</strong></summary>
@@ -153,15 +151,15 @@ São 13 etapas, do primeiro conceito às melhorias. **Nunca viu uma CNC por dent
 
 | Fase | Guias |
 |---|---|
-| 🟢 **Entender e planejar** | 0. [Fundamentos](docs/00-fundamentos.md)<br>1. [Segurança](docs/01-seguranca.md)<br>2. [Projeto e decisões](docs/02-projeto.md)<br>3. [Lista de materiais](docs/03-materiais.md) |
-| 🟡 **Montar e ligar** | 4. [Estrutura mecânica](docs/04-estrutura.md)<br>5. [Sistema de movimento](docs/05-movimento.md)<br>6. [Elétrica e ligações](docs/06-eletronica.md)<br>7. [Controle com DDCS V3.1](docs/07-controle.md) |
-| 🟠 **Calibrar e cortar** | 8. [Calibração](docs/08-calibracao.md)<br>9. [Spindle e fresas](docs/09-spindle-e-fresas.md)<br>10. [Do desenho ao primeiro corte](docs/10-primeiro-corte.md)<br>11. [Manutenção e problemas](docs/11-manutencao.md) |
-| 🔴 **Medir e melhorar** | 12. [Melhorias avançadas](docs/12-avancado.md) |
+| **Entender e planejar** | 0. [Fundamentos](docs/00-fundamentos.md)<br>1. [Segurança](docs/01-seguranca.md)<br>2. [Projeto e decisões](docs/02-projeto.md)<br>3. [Lista de materiais](docs/03-materiais.md) |
+| **Montar e ligar** | 4. [Estrutura mecânica](docs/04-estrutura.md)<br>5. [Sistema de movimento](docs/05-movimento.md)<br>6. [Elétrica e ligações](docs/06-eletronica.md)<br>7. [Controle com DDCS V3.1](docs/07-controle.md) |
+| **Calibrar e cortar** | 8. [Calibração](docs/08-calibracao.md)<br>9. [Spindle e fresas](docs/09-spindle-e-fresas.md)<br>10. [Do desenho ao primeiro corte](docs/10-primeiro-corte.md)<br>11. [Manutenção e problemas](docs/11-manutencao.md) |
+| **Medir e melhorar** | 12. [Melhorias avançadas](docs/12-avancado.md) |
 
 ## Acompanhe e participe
 
 - **Para receber as novidades:** clique em **Watch**, no topo da página.
-- **Para apoiar:** deixe uma ⭐. Ajuda outras pessoas a encontrar o projeto.
+- **Para apoiar:** deixe uma estrela. Ajuda outras pessoas a encontrar o projeto.
 - **Achou um erro ou já fez algo parecido?** [Abra uma issue](https://github.com/Maykilovyz/in-house-cnc-router/issues/new). Correções são muito bem-vindas.
 - **Quer ver os bastidores?** O [diário de construção](diario/README.md) mostra cada decisão, com os problemas encontrados.
 
@@ -182,7 +180,7 @@ São 13 etapas, do primeiro conceito às melhorias. **Nunca viu uma CNC por dent
 
 </details>
 
-## ⚠️ Antes de copiar esta máquina
+## Antes de copiar esta máquina
 
 Uma CNC tem tensão de rede, partes que esmagam e uma ferramenta em alta rotação. Os valores daqui **ainda não foram testados em uma máquina real**. Leia a [etapa de segurança](docs/01-seguranca.md) antes de comprar ou ligar qualquer coisa. A parte elétrica deve ser feita ou revisada por um profissional qualificado.
 

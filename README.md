@@ -61,6 +61,8 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 ✅ Já chegou: cremalheira do X, 3 barras de metalon, tubos da mesa, 6 sensores NPN, acoplamento e suporte do Z.
 
 <p align="center">
+  <a href="hardware/cad/build123d/README.md"><img src="hardware/cad/build123d/vista-3d.png" alt="Modelo 3D da máquina completa, proposta v02" width="640"></a><br>
+  <sub>Proposta v02 em 3D, feita com build123d</sub><br><br>
   <a href="hardware/cad/base-e-portico.md"><img src="hardware/cad/conjunto-base-portico-v01.png" alt="Desenho técnico da base e do pórtico, visto de lado e de cima" width="640"></a><br>
   <sub>Desenho v01 da base e do pórtico, de 17/12/2026 · <a href="hardware/cad/conjunto-base-portico-v01.dwg">baixar o DWG</a></sub>
 </p>

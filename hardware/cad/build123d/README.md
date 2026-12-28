@@ -1,49 +1,82 @@
 # Modelo 3D em build123d
 
-A máquina inteira escrita em Python com [build123d](https://build123d.readthedocs.io/en/latest/). Cada peça sai de uma medida em `Parametros`, no início de [`cnc.py`](cnc.py): mudou o número, rodou de novo, o modelo todo se ajusta.
+A máquina escrita em Python com [build123d](https://build123d.readthedocs.io/en/latest/). As medidas ficam em `Parametros`, no início de [`cnc.py`](cnc.py): mude o número, rode de novo e o modelo se ajusta.
 
-![Vista 3D da base com o pórtico e o eixo Z](vista-3d.png)
+![Máquina completa](vista-3d.png)
 
-*Na imagem, a mesa de MDF está escondida para mostrar a estrutura.*
+| Pórtico | Carro do X e eixo Z |
+|---|---|
+| ![Pórtico](vista-portico.png) | ![Carro](vista-carro.png) |
 
-## Como usar
+> ⚠️ **Proposta v02: não corte nem solde por ela.** Há medidas supostas, listadas abaixo, e a estrutura precisa da validação do engenheiro.
+
+## Preciso instalar?
+
+- **Só para olhar:** não. Baixe [`saida/cnc.step`](saida/cnc.step) e abra em um CAD, como o FreeCAD ou o Fusion.
+- **Para mudar as peças:** sim. É preciso ter o Python e instalar uma vez:
 
 ```bash
-pip install -r requirements.txt
-python cnc.py      # gera saida/cnc.step e saida/cnc.stl
-python render.py   # gera vista-3d.png
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
 ```
 
-O `cnc.step` abre no FreeCAD, Fusion, SolidWorks e outros programas, com as peças separadas por grupo e cor.
-
-## O que já está modelado (versão v02)
-
-Já entram as **6 correções aprovadas em 2026-12-17**:
-
-| Grupo | Conteúdo |
+| Comando | Resultado |
 |---|---|
-| Base | 2 quadros de metalon 100 × 100 × 3, **7 pés por lado**, 2 travessas embaixo, **11 apoios da mesa a cada 0,5 m** |
-| Mesa | MDF de 18 mm |
-| Guias do Y | HGR20 em cima das longarinas, **a 50 mm de cada ponta** |
-| Pórtico | 2 patins por lado (**77,5 mm**), chapas de 300 × 170 × 10, laterais de 150 mm, **ponte de dois tubos** |
-| Guias do X | Uma em cada tubo da ponte, **10 mm para dentro da borda** |
-| Eixo Z | Patins, placa de 300 × 300 × 10, spindle de Ø80 e motor NEMA 23 com freio (formas simples) |
+| `.venv/bin/python -m ocp_vscode` | Abre o visualizador; veja em <http://127.0.0.1:3939/viewer> |
+| `.venv/bin/python cnc.py --ver` | Mostra a máquina nele (rode em outro terminal) |
+| `.venv/bin/python cnc.py` | Gera o STEP e o GLB |
+| `.venv/bin/python conferir.py` | Procura colisões e confere medidas e cortes |
+| `blender -b -P render.py -- saida/cnc.glb .` | Refaz as imagens; precisa do Blender |
 
-Resultado: **2270 × 6100 × 1250 mm** no total e **190 mm** de vão livre sob a ponte.
+Para ver os eixos andarem, mude `pos_x`, `pos_y` e `pos_z`.
 
-## Medidas que ainda são suposições
+## Resultado da conferência
 
-Confira e me passe os valores reais:
+Sem colisão entre as peças no centro e nos 8 extremos dos eixos.
 
-- Quantidade de travessas do quadro de baixo (`travessas_baixo = 2`)
-- Altura da barra chata sob as guias (`barra_chata_h = 0`)
-- Tamanho real do patim HGW-20CC: medir a peça
-- Diâmetro e comprimento do spindle
-- Tamanho dos apoios da mesa (100 × 50 mm em pé)
+| Medida | Valor |
+|---|---|
+| Largura total | **2340 mm**, igual ao desenho v01 |
+| Altura | 1335 mm com o Z embaixo e 1350 mm em cima, sem niveladores |
+| Vão sob a ponte | 200 mm acima da base, 182 mm acima do MDF |
+| Curso, sem descontar batentes e sensores | X **1792**, Y **5712**, Z **150 mm** |
+| Metalon 100 × 100 | 52,1 m, igual ao plano de corte |
+| Tubo 100 × 50 | 18 m, igual às 3 barras compradas |
+| Maior distância entre apoios da mesa | 508 mm |
 
-## Falta modelar
+## O que o modelo mostrou
 
-- [ ] Cremalheiras e pinhões do X e do Y
-- [ ] Suportes dos motores do Y e o motor do X
-- [ ] Fuso 1605 e guias do Z
-- [ ] Pés niveladores, sensores, esteiras e proteções
+1. **A cremalheira do X precisa ficar deslocada 100 mm** em relação às guias, para o lado do motor. Centralizada, o pinhão sairia dela no fim do curso.
+2. **Os parafusos do patim de trás do Y ficam embaixo do motor.** Use cabeça escareada na chapa lateral.
+3. **O motor do X fica recuado** em um suporte, para o eixo alcançar a cremalheira.
+4. **O Z precisa de calços de 15 mm** nos patins, porque os mancais BK12 e BF12 têm 43 mm e o patim, só 30 mm.
+5. **As guias do Z foram cortadas** de 500 para 400 mm.
+6. **O patim do Y passa a 1,5 mm da cremalheira.** Confira com as peças na mão.
+
+O arranjo do carro do X e do Z é uma proposta: não estava no desenho v01.
+
+## Medidas supostas: meça e corrija em `Parametros`
+
+| Peça | Usado |
+|---|---|
+| Spindle: largura, profundidade e altura do corpo | 90 × 105 × 245 mm |
+| Motor 34120: comprimento e eixo | 150 mm e Ø 14 mm |
+| Motor do Z com freio: comprimento | 110 mm |
+| Pinhão: largura | 20 mm |
+| Barra chata do Y | 75 × 10 mm |
+| Parede do tubo 100 × 50 | 2 mm |
+| MDF da mesa | 18 mm |
+| Niveladores | 60 mm |
+| Travessas do quadro de baixo | 2 |
+
+Patins, BK12, BF12 e suporte da castanha usam medidas usuais desses modelos: confira com as suas peças.
+
+## Simplificado ou ainda fora
+
+- Dentes de cremalheiras e pinhões: só a linha de contato.
+- Furos das guias e da cremalheira, parafusos e soldas.
+- Mancais de apoio dos pinhões, sensores, batentes, esteiras, coifa e proteções da NR-12.
+
+---
+
+[← Base e pórtico](../base-e-portico.md) · [CAD](../README.md)

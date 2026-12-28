@@ -47,7 +47,7 @@ ACM é a chapa de alumínio composto usada em letreiros, logomarcas e fachadas. 
 | ✂️ **Primeiro corte** | ⬜⬜⬜⬜⬜⬜⬜⬜⬜⬜ 0% | A meta |
 | 🛡️ NR-12 | 🟩🟩🟩⬜⬜⬜⬜⬜⬜⬜ 30% | Proteções definidas pelo engenheiro; falta instalar |
 
-**Próximo passo:** desenhar a v02 da base, com as [6 correções aprovadas](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar).
+**Próximo passo:** conferir a v02 no [modelo 3D em build123d](hardware/cad/build123d/), que já tem as [6 correções aprovadas](hardware/cad/base-e-portico.md#o-que-corrigir-antes-de-cortar).
 
 ### O que ainda falta comprar
 

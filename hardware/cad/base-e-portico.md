@@ -8,6 +8,8 @@ Primeiro desenho da estrutura, de 2026-12-17. As medidas abaixo foram lidas no a
 
 > ⚠️ **Não corte nem solde por esta versão.** Veja antes as [correções](#o-que-corrigir-antes-de-cortar). A estrutura ainda precisa da validação do engenheiro.
 
+> 🧊 A v02 está sendo feita no [modelo 3D em build123d](build123d/), com as correções já aplicadas.
+
 ## Medidas do desenho
 
 | Medida | Valor |
